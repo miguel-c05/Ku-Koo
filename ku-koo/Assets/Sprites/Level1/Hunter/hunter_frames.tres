@@ -1,0 +1,61 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_chop_up.png" id="1_up"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_chop_mid.png" id="2_mid"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_chop_down.png" id="3_down"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_look.png" id="4_look"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_down")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mid")
+}, {
+"duration": 2.0,
+"texture": ExtResource("1_up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mid")
+}],
+"loop": false,
+"name": &"chop",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_down")
+}],
+"loop": false,
+"name": &"pause",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_look")
+}],
+"loop": false,
+"name": &"look",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_look")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_down")
+}],
+"loop": false,
+"name": &"turn",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_look")
+}],
+"loop": false,
+"name": &"reach",
+"speed": 5.0
+}]

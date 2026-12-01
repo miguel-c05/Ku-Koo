@@ -7,8 +7,11 @@ extends Node2D
 ## turns back. While he looks, a pigeon standing in a [LightZone] and not in a
 ## [HidingSpot] is caught.
 ##
-## Placeholder drawing in _draw(). For real art, add an AnimatedSprite2D as
-## [member sprite] with animations: chop, pause, look, turn, reach.
+## Art: an AnimatedSprite2D as [member sprite] with animations chop, pause,
+## look, turn and reach (Assets/Sprites/Level1/Hunter/hunter_frames.tres).
+## "chop" is one swing starting at the impact frame and is restarted on every
+## chop, so it stays in sync with the cleaver sound. Without a sprite, a
+## placeholder is drawn in _draw().
 
 signal phase_changed(phase: Phase)
 signal caught_pigeon(pigeon: Pigeon)
@@ -55,6 +58,7 @@ func _physics_process(delta: float) -> void:
 			if _chop_timer <= 0.0:
 				_chop_timer = chop_interval
 				_arm = 1.0
+				_restart_chop_animation()
 				if chop_sound:
 					chop_sound.play_event()
 			if _timer <= 0.0:
@@ -109,8 +113,25 @@ func _set_phase(new_phase: Phase, duration: float) -> void:
 	if sprite and sprite.sprite_frames:
 		var anim: StringName = [&"chop", &"pause", &"look", &"turn", &"reach"][new_phase]
 		if sprite.sprite_frames.has_animation(anim):
+			sprite.speed_scale = 1.0
 			sprite.play(anim)
 	phase_changed.emit(new_phase)
+
+
+func _restart_chop_animation() -> void:
+	if sprite == null or sprite.sprite_frames == null:
+		return
+	if not sprite.sprite_frames.has_animation(&"chop"):
+		return
+	# Stretch one swing to fill the chop interval.
+	var frames := sprite.sprite_frames
+	var length := 0.0
+	for i in frames.get_frame_count(&"chop"):
+		length += frames.get_frame_duration(&"chop", i)
+	length /= maxf(frames.get_animation_speed(&"chop"), 0.001)
+	sprite.speed_scale = length / maxf(chop_interval, 0.05)
+	sprite.stop()
+	sprite.play(&"chop")
 
 
 func _draw() -> void:
