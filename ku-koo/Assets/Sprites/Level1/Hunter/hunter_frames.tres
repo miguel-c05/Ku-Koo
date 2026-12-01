@@ -1,24 +1,25 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_chop_up.png" id="1_up"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_chop_mid.png" id="2_mid"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_chop_down.png" id="3_down"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/hunter_look.png" id="4_look"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_1.png" id="1_cut1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_2.png" id="2_cut2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_3.png" id="3_cut3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_4.png" id="4_cut4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_5.png" id="5_cut5"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_down")
+"texture": ExtResource("3_cut3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_mid")
+"texture": ExtResource("2_cut2")
 }, {
 "duration": 2.0,
-"texture": ExtResource("1_up")
+"texture": ExtResource("1_cut1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_mid")
+"texture": ExtResource("2_cut2")
 }],
 "loop": false,
 "name": &"chop",
@@ -26,7 +27,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_down")
+"texture": ExtResource("4_cut4")
 }],
 "loop": false,
 "name": &"pause",
@@ -34,7 +35,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_look")
+"texture": ExtResource("5_cut5")
 }],
 "loop": false,
 "name": &"look",
@@ -42,10 +43,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_look")
+"texture": ExtResource("5_cut5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_down")
+"texture": ExtResource("4_cut4")
 }],
 "loop": false,
 "name": &"turn",
@@ -53,7 +54,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_look")
+"texture": ExtResource("5_cut5")
 }],
 "loop": false,
 "name": &"reach",

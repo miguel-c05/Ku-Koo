@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp81fgvavhvqo"
-path="res://.godot/imported/hunter_chop_down.png-4ca24cea0a2502d7bc23a8e1b0726f6e.ctex"
+uid="uid://8aqyx187csqu"
+path="res://.godot/imported/Animation_Hunter_Cut_1.png-d91ae7f5bd1bbcba8397feefe2b21b55.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Level1/Hunter/hunter_chop_down.png"
-dest_files=["res://.godot/imported/hunter_chop_down.png-4ca24cea0a2502d7bc23a8e1b0726f6e.ctex"]
+source_file="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_1.png"
+dest_files=["res://.godot/imported/Animation_Hunter_Cut_1.png-d91ae7f5bd1bbcba8397feefe2b21b55.ctex"]
 
 [params]
 

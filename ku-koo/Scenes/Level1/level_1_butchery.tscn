@@ -46,8 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://bwtk34eckkq88" path="res://Assets/Sprites/Level1/Rooms/r1_hanging_room.png" id="t_r1"]
 [ext_resource type="Texture2D" uid="uid://c50moovrpm5pk" path="res://Assets/Sprites/Level1/Rooms/r2_door_hallway.png" id="t_r2"]
 [ext_resource type="Texture2D" uid="uid://sr47fpsjxvev" path="res://Assets/Sprites/Level1/Rooms/r3_weapons_room.png" id="t_r3"]
-[ext_resource type="Texture2D" uid="uid://1ng7y72is85h" path="res://Assets/Sprites/Level1/Rooms/r4_hunter_hallway.png" id="t_r4"]
-[ext_resource type="Texture2D" uid="uid://dfyu48gcndin8" path="res://Assets/Sprites/Level1/Rooms/r4_workroom_beyond.png" id="t_r4_beyond"]
+[ext_resource type="Texture2D" uid="uid://bv4lshfin263l" path="res://Assets/Sprites/Level1/Rooms/workroom_dark.png" id="t_r4_beyond"]
 [ext_resource type="Texture2D" uid="uid://b42th0ryycbna" path="res://Assets/Sprites/Level1/Rooms/r5_entrance_dark.png" id="t_r5"]
 [ext_resource type="Texture2D" uid="uid://de8tga6q21lr" path="res://Assets/Sprites/Level1/Rooms/r5_entrance_light.png" id="t_r5_light"]
 [ext_resource type="Texture2D" uid="uid://cdxx3x4j0ihew" path="res://Assets/Sprites/Level1/Props/hanging_rabbit_fg.png" id="t_rabbit_fg"]
@@ -63,8 +62,8 @@
 [ext_resource type="Texture2D" uid="uid://cocdauq8grgyf" path="res://Assets/Sprites/Level1/Props/shutter_hint.png" id="t_shutter_hint"]
 [ext_resource type="Texture2D" uid="uid://c4e8f0tcacw2k" path="res://Assets/Sprites/Level1/Props/wall_post.png" id="t_wall_post"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
-[ext_resource type="Script" path="res://Scripts/World/tiled_wall.gd" id="tiled_wall"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/door_double.png" id="t_door_double"]
+[ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="placeholder_art"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/shelf.png" id="t_shelf"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/bucket_light.png" id="t_bucket_light"]
 
@@ -551,20 +550,23 @@ room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
 segment = 1
 
-[node name="Wall" type="Node2D" parent="HunterHallway" unique_id=435735241]
+[node name="WallPlaceholder" type="Node2D" parent="HunterHallway" unique_id=435735241]
 z_index = -50
 position = Vector2(0, -360.99)
-script = ExtResource("tiled_wall")
-texture = ExtResource("t_r4")
-source_rect = Rect2(1100, 0, 745, 1080)
-texture_scale = 0.378
-width = 725.8
+script = ExtResource("placeholder_art")
+size = Vector2(725.8, 408.24)
+label = "PLACEHOLDER
+Falta: corredor
+do caçador SEM porta
+(parede, tecto, chão)"
+label_center = Vector2(100, 110)
+font_size = 11
 holes = Array[Rect2]([Rect2(260, 77, 208, 281)])
 
 [node name="HunterDoor" type="Sprite2D" parent="HunterHallway" unique_id=1488201733]
 modulate = Color(0.45, 0.45, 0.5, 1)
 z_index = -49
-position = Vector2(195.5, -330.75)
+position = Vector2(-69.1, -360.99)
 scale = Vector2(0.378, 0.378)
 texture = ExtResource("t_door_double")
 centered = false
@@ -604,7 +606,7 @@ chop_time = Vector2(2.2, 3.2)
 look_time = 1.8
 
 [node name="Sprite" type="AnimatedSprite2D" parent="HunterHallway/Hunter" unique_id=1203948571]
-position = Vector2(-104.33, -306.78)
+position = Vector2(-381.78, -363.1)
 scale = Vector2(0.378, 0.378)
 sprite_frames = ExtResource("hunter_frames")
 animation = &"chop"

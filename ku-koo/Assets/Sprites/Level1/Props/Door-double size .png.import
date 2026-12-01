@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6cp5nhx2rbrk"
-path="res://.godot/imported/hunter_chop_mid.png-0c1ce76716e27cc1c8a459731a193bca.ctex"
+uid="uid://cwv86tj1g4axn"
+path="res://.godot/imported/Door-double size .png-db73e6fc222120af045b06d6dbc5fc65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Level1/Hunter/hunter_chop_mid.png"
-dest_files=["res://.godot/imported/hunter_chop_mid.png-0c1ce76716e27cc1c8a459731a193bca.ctex"]
+source_file="res://Assets/Sprites/Level1/Props/Door-double size .png"
+dest_files=["res://.godot/imported/Door-double size .png-db73e6fc222120af045b06d6dbc5fc65.ctex"]
 
 [params]
 
