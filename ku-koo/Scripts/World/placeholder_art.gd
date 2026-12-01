@@ -4,7 +4,8 @@ extends Node2D
 ## Stand-in for art that does not exist yet: a loud magenta checkerboard with
 ## a label naming the missing asset. Openings in [member holes] stay empty so
 ## whatever is behind (e.g. through a doorway) shows through.
-## Origin = top-left corner. Delete this node once the real asset is in.
+## Origin = top-left corner (or the centre when [member centered]).
+## Delete this node once the real asset is in.
 
 @export var size: Vector2 = Vector2(256, 256):
 	set(value):
@@ -19,6 +20,12 @@ extends Node2D
 	set(value):
 		holes = value
 		queue_redraw()
+## Draw around the origin instead of from it, so a negative scale.x (an
+## actor turning round) mirrors it in place.
+@export var centered: bool = false:
+	set(value):
+		centered = value
+		queue_redraw()
 @export var cell: float = 24.0
 @export var color_a: Color = Color(1.0, 0.0, 1.0)
 @export var color_b: Color = Color(0.45, 0.0, 0.45)
@@ -30,7 +37,22 @@ extends Node2D
 		queue_redraw()
 
 
+var _mirrored: bool = false
+
+
+func _ready() -> void:
+	set_notify_local_transform(true)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED and (scale.x < 0.0) != _mirrored:
+		_mirrored = scale.x < 0.0
+		queue_redraw()
+
+
 func _draw() -> void:
+	if centered:
+		draw_set_transform(-size * 0.5)
 	var pieces: Array[Rect2] = [Rect2(Vector2.ZERO, size)]
 	for hole in holes:
 		var next: Array[Rect2] = []
@@ -43,6 +65,11 @@ func _draw() -> void:
 		var font := ThemeDB.fallback_font
 		var lines := label.split("\n")
 		var center := label_center if label_center != Vector2.ZERO else size * 0.5
+		# Keep the text readable when the node is mirrored.
+		var sx := -1.0 if scale.x < 0.0 else 1.0
+		var origin := -size * 0.5 if centered else Vector2.ZERO
+		draw_set_transform(origin + Vector2(center.x, 0), 0.0, Vector2(sx, 1))
+		center.x = 0.0
 		var y := center.y - (lines.size() - 1) * (font_size + 10) * 0.5
 		for line in lines:
 			var w := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x

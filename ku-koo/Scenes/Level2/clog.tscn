@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://Scripts/Interaction/pushable_body.gd" id="1_push"]
 [ext_resource type="Script" path="res://Scripts/Interaction/grab_interactable.gd" id="2_grab"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Placeholders/clog.png" id="3_tex"]
 [ext_resource type="Script" path="res://Scripts/Audio/event_sound.gd" id="4_sound"]
 [ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/wood_scrape.wav" id="5_scrape"]
+[ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="ph_art"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(44, 26)
@@ -17,10 +17,14 @@ collision_layer = 4
 collision_mask = 37
 script = ExtResource("1_push")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -14)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_tex")
+[node name="Sprite2D" type="Node2D" parent="."]
+position = Vector2(0.00, -14.00)
+script = ExtResource("ph_art")
+size = Vector2(48.00, 28.00)
+label = ""
+centered = true
+cell = 7.0
+font_size = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -13)

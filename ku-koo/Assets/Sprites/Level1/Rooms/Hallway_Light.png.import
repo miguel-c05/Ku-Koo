@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfenrs34db8n3"
-path="res://.godot/imported/keys.png-311d995dfaa1ccf3380ae0ea2f2f47a6.ctex"
+uid="uid://14r8831i40gj"
+path="res://.godot/imported/Hallway_Light.png-c3ccbb1c192e3b7b3933bf5d8e9fe35a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Level2/Placeholders/keys.png"
-dest_files=["res://.godot/imported/keys.png-311d995dfaa1ccf3380ae0ea2f2f47a6.ctex"]
+source_file="res://Assets/Sprites/Level1/Rooms/Hallway_Light.png"
+dest_files=["res://.godot/imported/Hallway_Light.png-c3ccbb1c192e3b7b3933bf5d8e9fe35a.ctex"]
 
 [params]
 
