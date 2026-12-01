@@ -63,6 +63,10 @@
 [ext_resource type="Texture2D" uid="uid://cocdauq8grgyf" path="res://Assets/Sprites/Level1/Props/shutter_hint.png" id="t_shutter_hint"]
 [ext_resource type="Texture2D" uid="uid://c4e8f0tcacw2k" path="res://Assets/Sprites/Level1/Props/wall_post.png" id="t_wall_post"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
+[ext_resource type="Script" path="res://Scripts/World/tiled_wall.gd" id="tiled_wall"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/door_double.png" id="t_door_double"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/shelf.png" id="t_shelf"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/bucket_light.png" id="t_bucket_light"]
 
 [sub_resource type="CircleShape2D" id="Shape_cord"]
 radius = 12.0
@@ -547,11 +551,22 @@ room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
 segment = 1
 
-[node name="Painting" type="Sprite2D" parent="HunterHallway" unique_id=435735241]
+[node name="Wall" type="Node2D" parent="HunterHallway" unique_id=435735241]
 z_index = -50
 position = Vector2(0, -360.99)
-scale = Vector2(0.378, 0.378)
+script = ExtResource("tiled_wall")
 texture = ExtResource("t_r4")
+source_rect = Rect2(1100, 0, 745, 1080)
+texture_scale = 0.378
+width = 725.8
+holes = Array[Rect2]([Rect2(260, 77, 208, 281)])
+
+[node name="HunterDoor" type="Sprite2D" parent="HunterHallway" unique_id=1488201733]
+modulate = Color(0.45, 0.45, 0.5, 1)
+z_index = -49
+position = Vector2(195.5, -330.75)
+scale = Vector2(0.378, 0.378)
+texture = ExtResource("t_door_double")
 centered = false
 
 [node name="Floor" type="AnimatableBody2D" parent="HunterHallway" unique_id=59854872]
@@ -571,14 +586,14 @@ position = Vector2(62.37, 0)
 
 [node name="WorkroomBeyond" type="Sprite2D" parent="HunterHallway" unique_id=818656750]
 z_index = -60
-position = Vector2(-140.99, -297.48)
+position = Vector2(27.01, -297.48)
 scale = Vector2(0.3024, 0.3024)
 texture = ExtResource("t_r4_beyond")
 centered = false
 
 [node name="Hunter" type="Node2D" parent="HunterHallway" unique_id=809628835 node_paths=PackedStringArray("pigeon", "sprite", "chop_sound", "turn_sound")]
 z_index = -55
-position = Vector2(164.43, -7)
+position = Vector2(332.43, -7)
 scale = Vector2(0.8, 0.8)
 script = ExtResource("hunter")
 pigeon = NodePath("../../Pigeon")
@@ -605,7 +620,7 @@ stream = ExtResource("hunter_step")
 script = ExtResource("sound")
 
 [node name="CaughtSound" type="AudioStreamPlayer2D" parent="HunterHallway" unique_id=1554474666]
-position = Vector2(164.43, -96.39)
+position = Vector2(332.43, -96.39)
 stream = ExtResource("caught_sting")
 script = ExtResource("sound")
 
@@ -621,7 +636,7 @@ texture_scale = 0.1
 [node name="BrokenShelf" type="Sprite2D" parent="HunterHallway" unique_id=2099581394]
 modulate = Color(0.55, 0.45, 0.4, 1)
 z_index = -49
-position = Vector2(453.6, -153.85)
+position = Vector2(540, -153.85)
 scale = Vector2(0.3969, 0.3969)
 texture = ExtResource("t_shelf_broken")
 centered = false
@@ -634,14 +649,22 @@ show_placeholder = false
 one_way = true
 
 [node name="BrokenShelfTop" type="AnimatableBody2D" parent="HunterHallway" unique_id=1631585015]
-position = Vector2(458.14, -145.53)
+position = Vector2(544.54, -145.53)
 script = ExtResource("block")
 size = Vector2(137.21, 3.78)
 show_placeholder = false
 one_way = true
 
+[node name="WallShelfSprite" type="Sprite2D" parent="HunterHallway" unique_id=1739920144]
+modulate = Color(0.6, 0.5, 0.45, 1)
+z_index = -49
+position = Vector2(575, -222.5)
+scale = Vector2(0.406, 0.406)
+texture = ExtResource("t_shelf")
+centered = false
+
 [node name="WallShelf" type="AnimatableBody2D" parent="HunterHallway" unique_id=932782257]
-position = Vector2(265.36, -220.37)
+position = Vector2(575, -220.37)
 script = ExtResource("block")
 size = Vector2(149.69, 3.78)
 show_placeholder = false
@@ -690,6 +713,21 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("hide")
 size = Vector2(54, 40)
+
+[node name="BucketShadow" type="Sprite2D" parent="HunterHallway" unique_id=1066358214]
+modulate = Color(1, 1, 1, 0.85)
+z_index = -6
+position = Vector2(322.81, 1.5)
+scale = Vector2(0.2, 0.15)
+texture = ExtResource("t_shadow")
+
+[node name="Bucket" type="Sprite2D" parent="HunterHallway" unique_id=1580264097]
+modulate = Color(0.6, 0.55, 0.52, 1)
+z_index = -5
+position = Vector2(322.81, 2)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("t_bucket_light")
+offset = Vector2(0, -100)
 
 [node name="BarrelShadow" type="Sprite2D" parent="HunterHallway" unique_id=1111917868]
 modulate = Color(1, 1, 1, 0.85)
@@ -859,7 +897,7 @@ position = Vector2(124.74, -264.22)
 
 [node name="FollowCamera" type="Camera2D" parent="." unique_id=1811089370 node_paths=PackedStringArray("target")]
 position = Vector2(362.9, -150)
-zoom = Vector2(2.7167, 2.7167)
+zoom = Vector2(3.1, 3.1)
 script = ExtResource("camera")
 target = NodePath("../Pigeon")
 look_ahead = 50.0
