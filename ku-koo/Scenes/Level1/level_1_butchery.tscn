@@ -45,6 +45,8 @@
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
 [ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="placeholder_art"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
+[ext_resource type="Script" path="res://Scripts/World/hole_mask.gd" id="hole_mask"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway-Dark-sem objetos.png" id="t_hallway_empty"]
 
 [sub_resource type="CircleShape2D" id="Shape_cord"]
 radius = 12.0
@@ -509,18 +511,17 @@ room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
 segment = 1
 
-[node name="WallPlaceholder" type="Node2D" parent="HunterHallway" unique_id=435735241]
+[node name="Wall" type="Node2D" parent="HunterHallway"]
 z_index = -50
 position = Vector2(0, -360.99)
-script = ExtResource("placeholder_art")
+script = ExtResource("hole_mask")
 size = Vector2(725.8, 408.24)
-label = "PLACEHOLDER
-Falta: corredor
-do caçador SEM porta
-(parede, tecto, chão)"
-label_center = Vector2(100, 110)
-font_size = 11
 holes = Array[Rect2]([Rect2(260, 77, 208, 281)])
+
+[node name="Painting" type="Sprite2D" parent="HunterHallway/Wall"]
+scale = Vector2(0.378, 0.378)
+texture = ExtResource("t_hallway_empty")
+centered = false
 
 [node name="HunterDoor" type="Sprite2D" parent="HunterHallway" unique_id=1488201733]
 modulate = Color(0.45, 0.45, 0.5, 1)
