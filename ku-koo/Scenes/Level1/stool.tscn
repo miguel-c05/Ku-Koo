@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://Scripts/Interaction/grab_interactable.gd" id="2_grab"]
 [ext_resource type="Script" path="res://Scripts/Audio/event_sound.gd" id="4_sound"]
 [ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/wood_scrape.wav" id="5_scrape"]
-[ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="6_ph"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Stool_props version 2.png" id="fill_0"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(66, 55)
@@ -17,13 +17,11 @@ collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_push")
 
-[node name="Sprite2D" type="Node2D" parent="."]
-position = Vector2(-36.59, -55.00)
-script = ExtResource("6_ph")
-size = Vector2(73.18, 54.99)
-label = "FALTA: banco"
-cell = 8.0
-font_size = 8
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-43.86, -68.19)
+scale = Vector2(0.4545, 0.4545)
+texture = ExtResource("fill_0")
+centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -27.5)

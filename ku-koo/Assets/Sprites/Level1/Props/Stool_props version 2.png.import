@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g7uk3ugbewpe"
-path="res://.godot/imported/hanging_room.png-5d7a4bef4548301c9432df9e6aa09219.ctex"
+uid="uid://daiivmrytdoca"
+path="res://.godot/imported/Stool_props version 2.png-cda06aaa7effa958e32b6fc19bd3fa21.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Level1/Rooms/hanging_room.png"
-dest_files=["res://.godot/imported/hanging_room.png-5d7a4bef4548301c9432df9e6aa09219.ctex"]
+source_file="res://Assets/Sprites/Level1/Props/Stool_props version 2.png"
+dest_files=["res://.godot/imported/Stool_props version 2.png-cda06aaa7effa958e32b6fc19bd3fa21.ctex"]
 
 [params]
 

@@ -34,10 +34,10 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Barrels_props.png" id="t_barrel"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Crates_props.png" id="t_crate"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/hanging_room.png" id="t_r1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hanging Room_Dark.png" id="t_r1"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_r2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/workroom_dark.png" id="t_r3"]
-[ext_resource type="Texture2D" uid="uid://bv4lshfin263l" path="res://Assets/Sprites/Level1/Rooms/workroom_dark.png" id="t_r4_beyond"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r4_beyond"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Entrance_Dark.png" id="t_r5"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Entrance_Light.png" id="t_r5_light"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_Normal.png" id="t_shutter"]
@@ -47,6 +47,14 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
 [ext_resource type="Script" path="res://Scripts/World/hole_mask.gd" id="hole_mask"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway-Dark-sem objetos.png" id="t_hallway_empty"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Haging pigeon_Png.png" id="fill_0"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Rabbit_Hanging Animal.png" id="fill_1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Birds_Hanging Animal.png" id="fill_2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Lebre_Hanging Animal.png" id="fill_3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Door.png" id="fill_4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
 
 [sub_resource type="CircleShape2D" id="Shape_cord"]
 radius = 12.0
@@ -162,14 +170,12 @@ release_offset = 14.0
 stream = ExtResource("rope_creak")
 script = ExtResource("sound")
 
-[node name="HangingPigeon" type="Node2D" parent="HangingRoom" unique_id=1996395950]
+[node name="HangingPigeon" type="Sprite2D" parent="HangingRoom" unique_id=1996395950]
 z_index = -49
-position = Vector2(555.66, -239.27)
-script = ExtResource("placeholder_art")
-size = Vector2(38.56, 58.97)
-label = ""
-cell = 9.6
-font_size = 8
+position = Vector2(208.27, -390.10)
+scale = Vector2(0.3780, 0.3780)
+texture = ExtResource("fill_0")
+centered = false
 
 [node name="Flies" type="Node2D" parent="HangingRoom" unique_id=1342518427]
 z_index = 2
@@ -203,14 +209,12 @@ script = ExtResource("sway")
 amplitude_degrees = 2.5
 period = 3.8
 
-[node name="Art" type="Node2D" parent="HangingRoom/Foreground/Rabbit" unique_id=2145365202]
+[node name="Art" type="Sprite2D" parent="HangingRoom/Foreground/Rabbit" unique_id=2145365202]
 modulate = Color(0.2, 0.16, 0.14, 1)
-position = Vector2(-38.70, 0.44)
-script = ExtResource("placeholder_art")
-size = Vector2(77.84, 175.48)
-label = "FALTA: coelho pendurado (frente)"
-cell = 12.0
-font_size = 8
+position = Vector2(-44.09, -28.81)
+scale = Vector2(0.8863, 0.8863)
+texture = ExtResource("fill_1")
+centered = false
 
 [node name="Birds" type="Node2D" parent="HangingRoom/Foreground" unique_id=734877138]
 position = Vector2(351.54, -364.77)
@@ -219,14 +223,12 @@ amplitude_degrees = 3.5
 period = 3.1
 phase = 1.7
 
-[node name="Art" type="Node2D" parent="HangingRoom/Foreground/Birds" unique_id=1457916716]
+[node name="Art" type="Sprite2D" parent="HangingRoom/Foreground/Birds" unique_id=1457916716]
 modulate = Color(0.2, 0.16, 0.14, 1)
-position = Vector2(-27.17, 0.31)
-script = ExtResource("placeholder_art")
-size = Vector2(54.66, 123.83)
-label = "FALTA: passaros pendurados (frente)"
-cell = 12.0
-font_size = 8
+position = Vector2(-30.02, -18.98)
+scale = Vector2(0.6223, 0.6223)
+texture = ExtResource("fill_2")
+centered = false
 
 [node name="Hare" type="Node2D" parent="HangingRoom/Foreground" unique_id=1579319979]
 position = Vector2(638.82, -364.77)
@@ -235,14 +237,12 @@ amplitude_degrees = 2.0
 period = 4.4
 phase = 3.4
 
-[node name="Art" type="Node2D" parent="HangingRoom/Foreground/Hare" unique_id=63657594]
+[node name="Art" type="Sprite2D" parent="HangingRoom/Foreground/Hare" unique_id=63657594]
 modulate = Color(0.2, 0.16, 0.14, 1)
-position = Vector2(-34.98, 0.39)
-script = ExtResource("placeholder_art")
-size = Vector2(57.38, 174.49)
-label = "FALTA: lebre pendurada (frente)"
-cell = 12.0
-font_size = 8
+position = Vector2(-40.79, -10.71)
+scale = Vector2(0.7931, 0.7931)
+texture = ExtResource("fill_3")
+centered = false
 
 [node name="Ledge" type="AnimatableBody2D" parent="HangingRoom" unique_id=1383471662]
 position = Vector2(669.82, -172.75)
@@ -351,14 +351,13 @@ monitorable = false
 script = ExtResource("trigger")
 zone_size = Vector2(30, 400)
 
-[node name="DoorClosed" type="Node2D" parent="DoorHallway" unique_id=187532167]
+[node name="DoorClosed" type="Sprite2D" parent="DoorHallway" unique_id=187532167]
+modulate = Color(0.45, 0.45, 0.5, 1)
 z_index = -49
-position = Vector2(469.10, -338.69)
-script = ExtResource("placeholder_art")
-size = Vector2(245.70, 333.02)
-label = "FALTA: porta fechada"
-cell = 12.0
-font_size = 8
+position = Vector2(462.58, -356.65)
+scale = Vector2(0.4855, 0.4855)
+texture = ExtResource("fill_4")
+centered = false
 
 [node name="Door" type="AnimatableBody2D" parent="DoorHallway" unique_id=961380357 node_paths=PackedStringArray("visual")]
 position = Vector2(529.2, -247.59)
@@ -594,15 +593,13 @@ monitorable = false
 script = ExtResource("s_nest")
 texture_scale = 0.1
 
-[node name="BrokenShelf" type="Node2D" parent="HunterHallway" unique_id=2099581394]
+[node name="BrokenShelf" type="Sprite2D" parent="HunterHallway" unique_id=2099581394]
 modulate = Color(0.55, 0.45, 0.4, 1)
 z_index = -49
-position = Vector2(540.79, -152.66)
-script = ExtResource("placeholder_art")
-size = Vector2(143.68, 50.01)
-label = "FALTA: prateleira partida"
-cell = 12.0
-font_size = 8
+position = Vector2(536.42, -162.19)
+scale = Vector2(0.3969, 0.3969)
+texture = ExtResource("fill_5")
+centered = false
 
 [node name="BarrelTop" type="AnimatableBody2D" parent="HunterHallway" unique_id=408084045]
 position = Vector2(491.4, -62.37)
@@ -618,15 +615,13 @@ size = Vector2(137.21, 3.78)
 show_placeholder = false
 one_way = true
 
-[node name="WallShelfSprite" type="Node2D" parent="HunterHallway" unique_id=1739920144]
+[node name="WallShelfSprite" type="Sprite2D" parent="HunterHallway" unique_id=1739920144]
 modulate = Color(0.6, 0.5, 0.45, 1)
 z_index = -49
-position = Vector2(575.81, -221.69)
-script = ExtResource("placeholder_art")
-size = Vector2(148.19, 46.69)
-label = "FALTA: prateleira"
-cell = 11.7
-font_size = 8
+position = Vector2(571.34, -231.03)
+scale = Vector2(0.4060, 0.4060)
+texture = ExtResource("fill_6")
+centered = false
 
 [node name="WallShelf" type="AnimatableBody2D" parent="HunterHallway" unique_id=932782257]
 position = Vector2(575, -220.37)
@@ -699,15 +694,6 @@ monitorable = false
 script = ExtResource("hide")
 size = Vector2(48, 40)
 
-[node name="SeamPost" type="Node2D" parent="HunterHallway" unique_id=367718487]
-z_index = -49
-position = Vector2(-4.16, -360.99)
-script = ExtResource("placeholder_art")
-size = Vector2(31.00, 356.08)
-label = ""
-cell = 7.7
-font_size = 8
-
 [node name="PromptShadow" type="Area2D" parent="HunterHallway" unique_id=1534784728 groups=["shadow_prompt"]]
 z_index = 50
 position = Vector2(322.81, 0)
@@ -762,15 +748,12 @@ scale = Vector2(0.378, 0.378)
 texture = ExtResource("t_r5_light")
 centered = false
 
-[node name="Shaft" type="Node2D" parent="Entrance/Daylight" unique_id=298754627]
+[node name="Shaft" type="Sprite2D" parent="Entrance/Daylight" unique_id=298754627]
 modulate = Color(1, 1, 1, 0.5)
-position = Vector2(94.33, -247.59)
-script = ExtResource("placeholder_art")
-size = Vector2(127.35, 266.02)
-label = "FALTA:
-raio de luz"
-cell = 10.0
-font_size = 8
+position = Vector2(79.90, -247.59)
+scale = Vector2(0.2882, 0.2882)
+texture = ExtResource("fill_7")
+centered = false
 
 [node name="TableTop" type="AnimatableBody2D" parent="Entrance" unique_id=367162191]
 position = Vector2(15.12, -109.62)
