@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Interaction/carryable_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://Scripts/Interaction/pickup_interactable.gd" id="2_pickup"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Placeholders/keys.png" id="3_tex"]
+[ext_resource type="Script" path="res://Scripts/World/glint.gd" id="4_glint"]
+[ext_resource type="Script" path="res://Scripts/Audio/event_sound.gd" id="5_sound"]
+[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/keys_clink.wav" id="6_clink"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_pick"]
+size = Vector2(22, 16)
+
+[node name="Keys" type="RigidBody2D"]
+collision_layer = 8
+collision_mask = 5
+mass = 0.2
+lock_rotation = true
+script = ExtResource("1_item")
+item_id = &"keys"
+display_name = "Chaves"
+carry_offset = Vector2(5, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_body")
+
+[node name="Pickup" type="Area2D" parent="."]
+script = ExtResource("2_pickup")
+prompt = "apanhar as chaves"
+marker_offset = Vector2(0, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickup"]
+shape = SubResource("Shape_pick")
+
+[node name="Glint" type="Node2D" parent="."]
+position = Vector2(3, -4)
+script = ExtResource("4_glint")
+
+[node name="Clink" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_clink")
+script = ExtResource("5_sound")
+
+[connection signal="dropped" from="." to="Clink" method="play_event"]

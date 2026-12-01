@@ -1420,7 +1420,7 @@ text = "Fim da demo · a casa fica para lá\n(a companheira chama de lá)"
 [node name="FollowCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("camera")
 position = Vector2(1056.0, 668.0)
-zoom = Vector2(2.2, 2.2)
+zoom = Vector2(3.6667, 3.6667)
 target = NodePath("../World/Pigeon")
 look_ahead = 20.0
 vertical_bias = -20.0

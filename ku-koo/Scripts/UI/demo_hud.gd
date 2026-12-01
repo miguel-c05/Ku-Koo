@@ -66,7 +66,7 @@ func _on_partner_called(from_position: Vector2) -> void:
 	var on_right := dir.x >= 0.0
 	partner_cue.text = ("ku-koo  >>" if on_right else "<<  ku-koo")
 	partner_cue.reset_size()
-	var margin := 24.0
+	var margin := 40.0
 	var y := clampf(screen.y * 0.35 + dir.y * 0.05, margin, screen.y - margin - partner_cue.size.y)
 	var x := screen.x - partner_cue.size.x - margin if on_right else margin
 	partner_cue.position = Vector2(x, y)

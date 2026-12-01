@@ -111,6 +111,7 @@ shutter_sprite = NodePath("Entrance/Shutter")
 shutter_texture = ExtResource("t_shutter")
 shutter_hint_texture = ExtResource("t_shutter_hint")
 first_room = NodePath("HangingRoom")
+next_level = "res://Scenes/Level2/level_2_ilha.tscn"
 
 [node name="HangingRoom" type="Node2D" parent="." unique_id=1626610028]
 script = ExtResource("room")
@@ -849,7 +850,7 @@ position = Vector2(124.74, -264.22)
 
 [node name="FollowCamera" type="Camera2D" parent="." unique_id=1811089370 node_paths=PackedStringArray("target")]
 position = Vector2(362.9, -150)
-zoom = Vector2(1.63, 1.63)
+zoom = Vector2(2.7167, 2.7167)
 script = ExtResource("camera")
 target = NodePath("../Pigeon")
 look_ahead = 50.0
@@ -884,14 +885,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -40.0
-offset_right = 300.0
-offset_bottom = 40.0
+offset_left = -500.0
+offset_top = -67.0
+offset_right = 500.0
+offset_bottom = 67.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.15, 0.13, 0.12, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 50
 text = "Fim do Nível 1 · o talho
 Segue-se: a ilha"
 horizontal_alignment = 1
