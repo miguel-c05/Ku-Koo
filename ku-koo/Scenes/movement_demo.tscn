@@ -241,7 +241,7 @@ position = Vector2(41, 0)
 
 [node name="FollowCamera" type="Camera2D" parent="." unique_id=568089892 node_paths=PackedStringArray("target")]
 position = Vector2(40, -30)
-zoom = Vector2(2.5, 2.5)
+zoom = Vector2(4.1667, 4.1667)
 limit_left = -260
 limit_top = -500
 limit_right = 3060
