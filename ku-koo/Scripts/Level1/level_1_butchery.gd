@@ -23,8 +23,6 @@ extends LevelFlow
 @export var shutter_hint_texture: Texture2D
 
 @export_group("Opening frame")
-## Where the camera holds still (the painting's framing).
-@export var opening_frame_position: Vector2 = Vector2(160, -140)
 @export var black_time: float = 1.6
 @export var fade_in_time: float = 2.0
 @export var hold_time: float = 1.2
@@ -46,10 +44,8 @@ func _level_started() -> void:
 func _play_opening() -> void:
 	pigeon.input_enabled = false
 	camera.following = false
-	if current_room:
-		camera.global_position = current_room.get_rect().get_center()
-	else:
-		camera.global_position = opening_frame_position
+	# Start framed on the pigeon, so nothing slides once control is given.
+	camera.snap_to_target()
 	fade.modulate.a = 1.0
 	await get_tree().create_timer(black_time * 0.4).timeout
 	if partner:
@@ -94,7 +90,7 @@ func _on_caught(_who: Pigeon) -> void:
 	if room:
 		enter_room(room)
 	else:
-		camera.global_position = pigeon.global_position
+		camera.snap_to_target()
 	for h in get_hunters():
 		h.resume()
 	if catches == 1:

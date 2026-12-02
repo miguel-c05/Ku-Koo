@@ -43,7 +43,6 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_Normal.png" id="t_shutter"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_With Sparks.png" id="t_shutter_hint"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
-[ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="placeholder_art"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
 [ext_resource type="Script" path="res://Scripts/World/hole_mask.gd" id="hole_mask"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway-Dark-sem objetos.png" id="t_hallway_empty"]
@@ -55,6 +54,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
 
 [sub_resource type="CircleShape2D" id="Shape_cord"]
 radius = 12.0
@@ -198,6 +198,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_nest")
+texture = ExtResource("t_nest_drive")
 texture_scale = 0.1
 
 [node name="Foreground" type="Node2D" parent="HangingRoom" unique_id=1101725796]
@@ -591,6 +592,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_nest")
+texture = ExtResource("t_nest_drive")
 texture_scale = 0.1
 
 [node name="BrokenShelf" type="Sprite2D" parent="HunterHallway" unique_id=2099581394]
@@ -668,15 +670,13 @@ monitorable = false
 script = ExtResource("hide")
 size = Vector2(54, 40)
 
-[node name="Bucket" type="Node2D" parent="HunterHallway" unique_id=1580264097]
+[node name="Basket" type="Sprite2D" parent="HunterHallway" unique_id=1580264097]
 modulate = Color(0.6, 0.55, 0.52, 1)
 z_index = -5
-position = Vector2(296.97, -65.49)
-script = ExtResource("placeholder_art")
-size = Vector2(52.02, 67.66)
-label = "FALTA: balde"
-cell = 12.0
-font_size = 8
+position = Vector2(280.26, -66.97)
+scale = Vector2(0.4939, 0.4939)
+texture = ExtResource("t_basket")
+centered = false
 
 [node name="Barrel" type="Sprite2D" parent="HunterHallway" unique_id=1351270378]
 centered = false

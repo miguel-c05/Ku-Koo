@@ -17,6 +17,11 @@ extends Camera2D
 
 func _ready() -> void:
 	make_current()
+	snap_to_target()
+
+
+## Jumps straight to where the camera would settle on the target (no glide).
+func snap_to_target() -> void:
 	if target:
 		global_position = _clamp_to_limits(_desired_position())
 	reset_smoothing()

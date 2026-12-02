@@ -51,6 +51,7 @@
 [ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/roof_crack.wav" id="a_roof"]
 [ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/shutter_open.wav" id="a_shutter"]
 [ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="ph_art"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2"]
 radius = 12.0
@@ -378,6 +379,8 @@ collision_mask = 2
 monitorable = false
 zone_size = Vector2(60, 60)
 zone_offset = Vector2(0, 31)
+texture = ExtResource("t_nest_drive")
+texture_scale = 0.08
 
 [node name="PasserbyWoman" type="Node2D" parent="Lane" node_paths=PackedStringArray("sprite", "voice", "pigeon", "bubble")]
 script = ExtResource("passerby")
@@ -953,6 +956,8 @@ position = Vector2(62, -194)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
+texture = ExtResource("t_nest_drive")
+texture_scale = 0.07
 
 [node name="SillMarks" type="Node2D" parent="JoaoRoom"]
 script = ExtResource("marks")
