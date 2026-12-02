@@ -18,6 +18,9 @@ signal hooked
 
 ## The shutter art; it rises by [member rise_height] when fully open.
 @export var shutter: Node2D
+## Distance from the shutter node's origin down to the visible top edge of its
+## art (the original shutter image has empty canvas above the slats).
+@export var shutter_top_offset: float = 0.0
 @export var pulley: Node2D
 ## Where the rope is looped on (a hook on the wall or the railing post).
 ## Its distance from the rope's end sets how far the rope can be pulled.
@@ -162,6 +165,6 @@ func _draw() -> void:
 	draw_line(Vector2.ZERO, p, color, width)
 	if shutter:
 		# The other end of the rope holds the shutter's top edge.
-		var top := to_local(shutter.global_position) + Vector2(0, 0)
+		var top := to_local(shutter.global_position + Vector2(0, shutter_top_offset))
 		draw_line(p, Vector2(p.x, top.y), color, width)
 	draw_circle(Vector2.ZERO, 2.5, color.darkened(0.2))

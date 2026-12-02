@@ -88,8 +88,11 @@ func enter_room(room: LevelRoom) -> void:
 		camera.limit_top = int(round(r.position.y))
 		camera.limit_right = int(round(r.end.x))
 		camera.limit_bottom = int(round(r.end.y))
-		camera.global_position = pigeon.global_position if pigeon else r.get_center()
-		camera.reset_smoothing()
+		if pigeon:
+			camera.snap_to_target()
+		else:
+			camera.global_position = r.get_center()
+			camera.reset_smoothing()
 	_on_room_entered(room)
 
 
@@ -172,7 +175,7 @@ func return_to_nest(black_time: float = 0.7) -> void:
 	if room:
 		enter_room(room)
 	else:
-		camera.global_position = pigeon.global_position
+		camera.snap_to_target()
 
 
 ## After the end card, loads [member next_level] (the fade is already black).

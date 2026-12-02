@@ -31,66 +31,33 @@
 [ext_resource type="Script" uid="uid://lc3r4irgsl3h" path="res://Scripts/Level1/checkpoint_nest.gd" id="s_nest"]
 [ext_resource type="Script" uid="uid://82ph7mxqifp8" path="res://Scripts/Interaction/toggle_interactable.gd" id="toggle"]
 [ext_resource type="Script" uid="uid://dh02tmihdiocr" path="res://Scripts/World/trigger_zone.gd" id="trigger"]
-[ext_resource type="Texture2D" uid="uid://2hslq8f7olll" path="res://Assets/Sprites/Level1/Props/barrel.png" id="t_barrel"]
-[ext_resource type="Texture2D" uid="uid://cqi0m13ut5v28" path="res://Assets/Sprites/Level1/Props/basket.png" id="t_basket"]
-[ext_resource type="Texture2D" uid="uid://bxa7ctt1mi0a4" path="res://Assets/Sprites/Level1/Props/hanging_birds_fg.png" id="t_birds_fg"]
-[ext_resource type="Texture2D" uid="uid://no5oyq8r7swr" path="res://Assets/Sprites/Level1/Props/crate.png" id="t_crate"]
-[ext_resource type="Texture2D" uid="uid://dgqyx5w1f4ny2" path="res://Assets/Sprites/Level1/Props/door_closed.png" id="t_door_closed"]
-[ext_resource type="Texture2D" uid="uid://dfq61kufx6cde" path="res://Assets/Sprites/Level1/Effects/fly.png" id="t_fly"]
-[ext_resource type="Texture2D" uid="uid://ciyxsduowi6ci" path="res://Assets/Sprites/Level1/Props/hanging_pigeon.png" id="t_hanging_pigeon"]
-[ext_resource type="Texture2D" uid="uid://di1x8qjbxxhtl" path="res://Assets/Sprites/Level1/Props/hanging_hare_fg.png" id="t_hare_fg"]
-[ext_resource type="Texture2D" uid="uid://davoxhju2aoe4" path="res://Assets/Sprites/Level1/Props/nest.png" id="t_nest"]
-[ext_resource type="Texture2D" uid="uid://bhmqt7jj3hwcw" path="res://Assets/Sprites/Level1/Effects/warm_light_pool_01.png" id="t_pool1"]
-[ext_resource type="Texture2D" uid="uid://6lgdy1x5gmt7" path="res://Assets/Sprites/Level1/Effects/warm_light_pool_02.png" id="t_pool2"]
-[ext_resource type="Texture2D" uid="uid://ssvvfc1l021c" path="res://Assets/Sprites/Level1/Effects/warm_light_pool_03.png" id="t_pool3"]
-[ext_resource type="Texture2D" uid="uid://bwtk34eckkq88" path="res://Assets/Sprites/Level1/Rooms/r1_hanging_room.png" id="t_r1"]
-[ext_resource type="Texture2D" uid="uid://c50moovrpm5pk" path="res://Assets/Sprites/Level1/Rooms/r2_door_hallway.png" id="t_r2"]
-[ext_resource type="Texture2D" uid="uid://sr47fpsjxvev" path="res://Assets/Sprites/Level1/Rooms/r3_weapons_room.png" id="t_r3"]
-[ext_resource type="Texture2D" uid="uid://1ng7y72is85h" path="res://Assets/Sprites/Level1/Rooms/r4_hunter_hallway.png" id="t_r4"]
-[ext_resource type="Texture2D" uid="uid://dfyu48gcndin8" path="res://Assets/Sprites/Level1/Rooms/r4_workroom_beyond.png" id="t_r4_beyond"]
-[ext_resource type="Texture2D" uid="uid://b42th0ryycbna" path="res://Assets/Sprites/Level1/Rooms/r5_entrance_dark.png" id="t_r5"]
-[ext_resource type="Texture2D" uid="uid://de8tga6q21lr" path="res://Assets/Sprites/Level1/Rooms/r5_entrance_light.png" id="t_r5_light"]
-[ext_resource type="Texture2D" uid="uid://cdxx3x4j0ihew" path="res://Assets/Sprites/Level1/Props/hanging_rabbit_fg.png" id="t_rabbit_fg"]
-[ext_resource type="Texture2D" uid="uid://ctvyboeuqcjhr" path="res://Assets/Sprites/Level1/Effects/contact_shadow.png" id="t_shadow"]
-[ext_resource type="Texture2D" uid="uid://dllxvepyiopq5" path="res://Assets/Sprites/Level1/Effects/light_shaft_dust_01.png" id="t_shaft1"]
-[ext_resource type="Texture2D" uid="uid://yb6x3n81noeq" path="res://Assets/Sprites/Level1/Effects/light_shaft_dust_02.png" id="t_shaft2"]
-[ext_resource type="Texture2D" uid="uid://dxrdfckpydsp7" path="res://Assets/Sprites/Level1/Effects/light_shaft_dust_03.png" id="t_shaft3"]
-[ext_resource type="Texture2D" uid="uid://dh615v7jqj3c2" path="res://Assets/Sprites/Level1/Effects/light_shaft_dust_04.png" id="t_shaft4"]
-[ext_resource type="Texture2D" uid="uid://cotbkiwaq82jo" path="res://Assets/Sprites/Level1/Effects/light_shaft_dust_05.png" id="t_shaft5"]
-[ext_resource type="Texture2D" uid="uid://cqn2dgo6gmw0e" path="res://Assets/Sprites/Level1/Effects/light_shaft_dust_06.png" id="t_shaft6"]
-[ext_resource type="Texture2D" uid="uid://ba2ilhb3ovgq1" path="res://Assets/Sprites/Level1/Props/shelf_broken.png" id="t_shelf_broken"]
-[ext_resource type="Texture2D" uid="uid://dfdruyrb8hd04" path="res://Assets/Sprites/Level1/Props/shutter.png" id="t_shutter"]
-[ext_resource type="Texture2D" uid="uid://cocdauq8grgyf" path="res://Assets/Sprites/Level1/Props/shutter_hint.png" id="t_shutter_hint"]
-[ext_resource type="Texture2D" uid="uid://c4e8f0tcacw2k" path="res://Assets/Sprites/Level1/Props/wall_post.png" id="t_wall_post"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Barrels_props.png" id="t_barrel"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Crates_props.png" id="t_crate"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hanging Room_Dark.png" id="t_r1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_r2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r4_beyond"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Entrance_Dark.png" id="t_r5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Entrance_Light.png" id="t_r5_light"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_Normal.png" id="t_shutter"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_With Sparks.png" id="t_shutter_hint"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
+[ext_resource type="Script" path="res://Scripts/World/hole_mask.gd" id="hole_mask"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway-Dark-sem objetos.png" id="t_hallway_empty"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Haging pigeon_Png.png" id="fill_0"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Rabbit_Hanging Animal.png" id="fill_1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Birds_Hanging Animal.png" id="fill_2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Lebre_Hanging Animal.png" id="fill_3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Door.png" id="fill_4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
 
 [sub_resource type="CircleShape2D" id="Shape_cord"]
 radius = 12.0
-
-[sub_resource type="SpriteFrames" id="Frames_shaft"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("t_shaft1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("t_shaft2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("t_shaft3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("t_shaft4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("t_shaft5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("t_shaft6")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 2.0
-}]
 
 [sub_resource type="CircleShape2D" id="Shape_shutter"]
 radius = 16.0
@@ -205,16 +172,15 @@ script = ExtResource("sound")
 
 [node name="HangingPigeon" type="Sprite2D" parent="HangingRoom" unique_id=1996395950]
 z_index = -49
-position = Vector2(554.9, -240.03)
-scale = Vector2(0.378, 0.378)
-texture = ExtResource("t_hanging_pigeon")
+position = Vector2(208.27, -390.10)
+scale = Vector2(0.3780, 0.3780)
+texture = ExtResource("fill_0")
 centered = false
 
 [node name="Flies" type="Node2D" parent="HangingRoom" unique_id=1342518427]
 z_index = 2
 position = Vector2(574.56, -194.67)
 script = ExtResource("flies")
-texture = ExtResource("t_fly")
 area = Vector2(40, 30)
 fly_scale = 0.05
 
@@ -222,7 +188,6 @@ fly_scale = 0.05
 z_index = 2
 position = Vector2(249.48, -202.23)
 script = ExtResource("flies")
-texture = ExtResource("t_fly")
 count = 4
 area = Vector2(50, 30)
 fly_scale = 0.05
@@ -233,7 +198,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_nest")
-texture = ExtResource("t_nest")
+texture = ExtResource("t_nest_drive")
 texture_scale = 0.1
 
 [node name="Foreground" type="Node2D" parent="HangingRoom" unique_id=1101725796]
@@ -247,10 +212,10 @@ period = 3.8
 
 [node name="Art" type="Sprite2D" parent="HangingRoom/Foreground/Rabbit" unique_id=2145365202]
 modulate = Color(0.2, 0.16, 0.14, 1)
-scale = Vector2(0.4398, 0.4398)
-texture = ExtResource("t_rabbit_fg")
+position = Vector2(-44.09, -28.81)
+scale = Vector2(0.8863, 0.8863)
+texture = ExtResource("fill_1")
 centered = false
-offset = Vector2(-90, 0)
 
 [node name="Birds" type="Node2D" parent="HangingRoom/Foreground" unique_id=734877138]
 position = Vector2(351.54, -364.77)
@@ -261,10 +226,10 @@ phase = 1.7
 
 [node name="Art" type="Sprite2D" parent="HangingRoom/Foreground/Birds" unique_id=1457916716]
 modulate = Color(0.2, 0.16, 0.14, 1)
-scale = Vector2(0.3088, 0.3088)
-texture = ExtResource("t_birds_fg")
+position = Vector2(-30.02, -18.98)
+scale = Vector2(0.6223, 0.6223)
+texture = ExtResource("fill_2")
 centered = false
-offset = Vector2(-90, 0)
 
 [node name="Hare" type="Node2D" parent="HangingRoom/Foreground" unique_id=1579319979]
 position = Vector2(638.82, -364.77)
@@ -275,10 +240,10 @@ phase = 3.4
 
 [node name="Art" type="Sprite2D" parent="HangingRoom/Foreground/Hare" unique_id=63657594]
 modulate = Color(0.2, 0.16, 0.14, 1)
-scale = Vector2(0.393, 0.393)
-texture = ExtResource("t_hare_fg")
+position = Vector2(-40.79, -10.71)
+scale = Vector2(0.7931, 0.7931)
+texture = ExtResource("fill_3")
 centered = false
-offset = Vector2(-90, 0)
 
 [node name="Ledge" type="AnimatableBody2D" parent="HangingRoom" unique_id=1383471662]
 position = Vector2(669.82, -172.75)
@@ -388,10 +353,11 @@ script = ExtResource("trigger")
 zone_size = Vector2(30, 400)
 
 [node name="DoorClosed" type="Sprite2D" parent="DoorHallway" unique_id=187532167]
+modulate = Color(0.45, 0.45, 0.5, 1)
 z_index = -49
-position = Vector2(469.1, -338.69)
-scale = Vector2(0.378, 0.378)
-texture = ExtResource("t_door_closed")
+position = Vector2(462.58, -356.65)
+scale = Vector2(0.4855, 0.4855)
+texture = ExtResource("fill_4")
 centered = false
 
 [node name="Door" type="AnimatableBody2D" parent="DoorHallway" unique_id=961380357 node_paths=PackedStringArray("visual")]
@@ -418,8 +384,8 @@ one_way = true
 [node name="CrateArt" type="Sprite2D" parent="DoorHallway" unique_id=1036451293]
 modulate = Color(0.68, 0.64, 0.6, 1)
 z_index = -5
-position = Vector2(532.22, -54.05)
-scale = Vector2(0.27, 0.27)
+position = Vector2(529.79, -65.12)
+scale = Vector2(0.2700, 0.2700)
 texture = ExtResource("t_crate")
 centered = false
 
@@ -517,11 +483,11 @@ show_placeholder = false
 position = Vector2(62.37, 0)
 
 [node name="Basket" type="Sprite2D" parent="WeaponsRoom" unique_id=1734592097]
+centered = false
 z_index = -5
-position = Vector2(555.66, 0)
-scale = Vector2(0.3, 0.3)
+position = Vector2(529.71, -42.45)
+scale = Vector2(0.3000, 0.3000)
 texture = ExtResource("t_basket")
-offset = Vector2(0, -70)
 
 [node name="BasketTop" type="AnimatableBody2D" parent="WeaponsRoom" unique_id=1992880096]
 position = Vector2(533.66, -40)
@@ -534,7 +500,6 @@ one_way = true
 z_index = 2
 position = Vector2(385.56, -151.2)
 script = ExtResource("flies")
-texture = ExtResource("t_fly")
 count = 6
 area = Vector2(60, 40)
 fly_scale = 0.05
@@ -546,11 +511,24 @@ room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
 segment = 1
 
-[node name="Painting" type="Sprite2D" parent="HunterHallway" unique_id=435735241]
+[node name="Wall" type="Node2D" parent="HunterHallway"]
 z_index = -50
 position = Vector2(0, -360.99)
+script = ExtResource("hole_mask")
+size = Vector2(725.8, 408.24)
+holes = Array[Rect2]([Rect2(260, 77, 208, 281)])
+
+[node name="Painting" type="Sprite2D" parent="HunterHallway/Wall"]
 scale = Vector2(0.378, 0.378)
-texture = ExtResource("t_r4")
+texture = ExtResource("t_hallway_empty")
+centered = false
+
+[node name="HunterDoor" type="Sprite2D" parent="HunterHallway" unique_id=1488201733]
+modulate = Color(0.45, 0.45, 0.5, 1)
+z_index = -49
+position = Vector2(-69.1, -360.99)
+scale = Vector2(0.378, 0.378)
+texture = ExtResource("t_door_double")
 centered = false
 
 [node name="Floor" type="AnimatableBody2D" parent="HunterHallway" unique_id=59854872]
@@ -570,21 +548,29 @@ position = Vector2(62.37, 0)
 
 [node name="WorkroomBeyond" type="Sprite2D" parent="HunterHallway" unique_id=818656750]
 z_index = -60
-position = Vector2(-140.99, -297.48)
+position = Vector2(27.01, -297.48)
 scale = Vector2(0.3024, 0.3024)
 texture = ExtResource("t_r4_beyond")
 centered = false
 
-[node name="Hunter" type="Node2D" parent="HunterHallway" unique_id=809628835 node_paths=PackedStringArray("pigeon", "chop_sound", "turn_sound")]
+[node name="Hunter" type="Node2D" parent="HunterHallway" unique_id=809628835 node_paths=PackedStringArray("pigeon", "sprite", "chop_sound", "turn_sound")]
 z_index = -55
-position = Vector2(164.43, -7)
+position = Vector2(332.43, -7)
 scale = Vector2(0.8, 0.8)
 script = ExtResource("hunter")
 pigeon = NodePath("../../Pigeon")
+sprite = NodePath("Sprite")
 chop_sound = NodePath("Chop")
 turn_sound = NodePath("Turn")
 chop_time = Vector2(2.2, 3.2)
 look_time = 1.8
+
+[node name="Sprite" type="AnimatedSprite2D" parent="HunterHallway/Hunter" unique_id=1203948571]
+position = Vector2(-381.78, -363.1)
+scale = Vector2(0.378, 0.378)
+sprite_frames = ExtResource("hunter_frames")
+animation = &"chop"
+centered = false
 
 [node name="Chop" type="AudioStreamPlayer2D" parent="HunterHallway/Hunter" unique_id=1542130695]
 position = Vector2(40, -80)
@@ -596,7 +582,7 @@ stream = ExtResource("hunter_step")
 script = ExtResource("sound")
 
 [node name="CaughtSound" type="AudioStreamPlayer2D" parent="HunterHallway" unique_id=1554474666]
-position = Vector2(164.43, -96.39)
+position = Vector2(332.43, -96.39)
 stream = ExtResource("caught_sting")
 script = ExtResource("sound")
 
@@ -606,15 +592,15 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_nest")
-texture = ExtResource("t_nest")
+texture = ExtResource("t_nest_drive")
 texture_scale = 0.1
 
 [node name="BrokenShelf" type="Sprite2D" parent="HunterHallway" unique_id=2099581394]
 modulate = Color(0.55, 0.45, 0.4, 1)
 z_index = -49
-position = Vector2(453.6, -153.85)
+position = Vector2(536.42, -162.19)
 scale = Vector2(0.3969, 0.3969)
-texture = ExtResource("t_shelf_broken")
+texture = ExtResource("fill_5")
 centered = false
 
 [node name="BarrelTop" type="AnimatableBody2D" parent="HunterHallway" unique_id=408084045]
@@ -625,14 +611,22 @@ show_placeholder = false
 one_way = true
 
 [node name="BrokenShelfTop" type="AnimatableBody2D" parent="HunterHallway" unique_id=1631585015]
-position = Vector2(458.14, -145.53)
+position = Vector2(544.54, -145.53)
 script = ExtResource("block")
 size = Vector2(137.21, 3.78)
 show_placeholder = false
 one_way = true
 
+[node name="WallShelfSprite" type="Sprite2D" parent="HunterHallway" unique_id=1739920144]
+modulate = Color(0.6, 0.5, 0.45, 1)
+z_index = -49
+position = Vector2(571.34, -231.03)
+scale = Vector2(0.4060, 0.4060)
+texture = ExtResource("fill_6")
+centered = false
+
 [node name="WallShelf" type="AnimatableBody2D" parent="HunterHallway" unique_id=932782257]
-position = Vector2(265.36, -220.37)
+position = Vector2(575, -220.37)
 script = ExtResource("block")
 size = Vector2(149.69, 3.78)
 show_placeholder = false
@@ -647,8 +641,6 @@ monitorable = false
 script = ExtResource("light")
 size = Vector2(198.4, 50)
 color = Color(1, 0.75, 0.45, 0.18)
-pool_frames = Array[Texture2D]([ExtResource("t_pool1"), ExtResource("t_pool2"), ExtResource("t_pool3")])
-pool_rect = Rect2(-30, -70, 258.4, 100)
 
 [node name="Light2" type="Area2D" parent="HunterHallway" unique_id=126941217]
 z_index = -20
@@ -659,8 +651,6 @@ monitorable = false
 script = ExtResource("light")
 size = Vector2(141.8, 50)
 color = Color(1, 0.75, 0.45, 0.18)
-pool_frames = Array[Texture2D]([ExtResource("t_pool1"), ExtResource("t_pool2"), ExtResource("t_pool3")])
-pool_rect = Rect2(-30, -70, 201.8, 100)
 
 [node name="Light3" type="Area2D" parent="HunterHallway" unique_id=386896171]
 z_index = -20
@@ -671,8 +661,6 @@ monitorable = false
 script = ExtResource("light")
 size = Vector2(98.3, 50)
 color = Color(1, 0.75, 0.45, 0.18)
-pool_frames = Array[Texture2D]([ExtResource("t_pool1"), ExtResource("t_pool2"), ExtResource("t_pool3")])
-pool_rect = Rect2(-30, -70, 158.3, 100)
 
 [node name="BehindBucket" type="Area2D" parent="HunterHallway" unique_id=437528073]
 position = Vector2(322.81, 0)
@@ -682,20 +670,21 @@ monitorable = false
 script = ExtResource("hide")
 size = Vector2(54, 40)
 
-[node name="BarrelShadow" type="Sprite2D" parent="HunterHallway" unique_id=1111917868]
-modulate = Color(1, 1, 1, 0.85)
-z_index = -6
-position = Vector2(518.62, 1.13)
-scale = Vector2(0.27, 0.2)
-texture = ExtResource("t_shadow")
-
-[node name="Barrel" type="Sprite2D" parent="HunterHallway" unique_id=1351270378]
+[node name="Basket" type="Sprite2D" parent="HunterHallway" unique_id=1580264097]
 modulate = Color(0.6, 0.55, 0.52, 1)
 z_index = -5
-position = Vector2(512.19, 0)
-scale = Vector2(0.31, 0.31)
+position = Vector2(280.26, -66.97)
+scale = Vector2(0.4939, 0.4939)
+texture = ExtResource("t_basket")
+centered = false
+
+[node name="Barrel" type="Sprite2D" parent="HunterHallway" unique_id=1351270378]
+centered = false
+modulate = Color(0.6, 0.55, 0.52, 1)
+z_index = -5
+position = Vector2(482.59, -75.02)
+scale = Vector2(0.3100, 0.3100)
 texture = ExtResource("t_barrel")
-offset = Vector2(0, -105)
 
 [node name="BehindBarrel" type="Area2D" parent="HunterHallway" unique_id=1316296355]
 position = Vector2(512.19, 0)
@@ -704,13 +693,6 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("hide")
 size = Vector2(48, 40)
-
-[node name="SeamPost" type="Sprite2D" parent="HunterHallway" unique_id=367718487]
-z_index = -49
-position = Vector2(-4.16, -360.99)
-scale = Vector2(0.378, 0.378)
-texture = ExtResource("t_wall_post")
-centered = false
 
 [node name="PromptShadow" type="Area2D" parent="HunterHallway" unique_id=1534784728 groups=["shadow_prompt"]]
 z_index = 50
@@ -766,14 +748,12 @@ scale = Vector2(0.378, 0.378)
 texture = ExtResource("t_r5_light")
 centered = false
 
-[node name="Shaft" type="AnimatedSprite2D" parent="Entrance/Daylight" unique_id=298754627]
-modulate = Color(1, 1, 1, 0.8)
-position = Vector2(158, -247.59)
-scale = Vector2(0.283, 0.283)
-sprite_frames = SubResource("Frames_shaft")
-autoplay = "default"
+[node name="Shaft" type="Sprite2D" parent="Entrance/Daylight" unique_id=298754627]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(79.90, -247.59)
+scale = Vector2(0.2882, 0.2882)
+texture = ExtResource("fill_7")
 centered = false
-offset = Vector2(-225, 0)
 
 [node name="TableTop" type="AnimatableBody2D" parent="Entrance" unique_id=367162191]
 position = Vector2(15.12, -109.62)
@@ -817,8 +797,8 @@ position = Vector2(540.54, 0)
 [node name="Shutter" type="Sprite2D" parent="Entrance" unique_id=735673037]
 modulate = Color(0.72, 0.68, 0.64, 1)
 z_index = -40
-position = Vector2(117.18, -251.37)
-scale = Vector2(0.0828, 0.1046)
+position = Vector2(106.48, -288.19)
+scale = Vector2(0.1046, 0.1046)
 texture = ExtResource("t_shutter")
 centered = false
 
@@ -850,7 +830,7 @@ position = Vector2(124.74, -264.22)
 
 [node name="FollowCamera" type="Camera2D" parent="." unique_id=1811089370 node_paths=PackedStringArray("target")]
 position = Vector2(362.9, -150)
-zoom = Vector2(2.7167, 2.7167)
+zoom = Vector2(3.1, 3.1)
 script = ExtResource("camera")
 target = NodePath("../Pigeon")
 look_ahead = 50.0
