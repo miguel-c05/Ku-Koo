@@ -44,7 +44,6 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Rabbit_Hanging Animal.png" id="fill_1"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Birds_Hanging Animal.png" id="fill_2"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Lebre_Hanging Animal.png" id="fill_3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Door.png" id="fill_4"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
@@ -337,14 +336,6 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("trigger")
 zone_size = Vector2(30, 400)
-
-[node name="DoorClosed" type="Sprite2D" parent="DoorHallway" unique_id=187532167]
-modulate = Color(0.45, 0.45, 0.5, 1)
-z_index = -49
-position = Vector2(462.58, -356.65)
-scale = Vector2(0.4855, 0.4855)
-texture = ExtResource("fill_4")
-centered = false
 
 [node name="CrateUnderCord" type="AnimatableBody2D" parent="DoorHallway" unique_id=1833799577]
 position = Vector2(535.25, -51.03)

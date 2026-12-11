@@ -205,7 +205,7 @@ mas a cena já não os usa.
 - A primeira porta (bicar a corda do trinco, puxar e entrar com Enter) saiu. As cinco salas estão
   lado a lado num só segmento: quarto dos pendurados → corredor → sala das armas → corredor do
   caçador → entrada. A câmara percorre o nível todo sem cortes a negro.
-- A porta do corredor fica como decoração (fechada), o caixote continua a dar para subir.
+- A porta fechada com a corda (sprite) também saiu; vê-se a porta pintada no corredor. O caixote continua a dar para subir.
 - Em cada junção entre pinturas há um poste no primeiro plano, escuro como uma silhueta, para
   esconder a mudança de perspetiva: `SeamPosts/Post1..4`, arte `Level2/Rooms/hall_part.png`
   ("Hall. Part.png" do Drive, sem alterações; o escuro vem do `modulate` no motor).
