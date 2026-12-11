@@ -5,6 +5,10 @@ extends Node2D
 ## awaitable calls: walk_to, walk_path, say, cough, rattle, look_around.
 ## Origin = between the feet. Placeholder art is a Sprite2D; for real art,
 ## swap the texture (or put an AnimatedSprite2D in [member sprite]).
+## With an AnimatedSprite2D (e.g. AnchoredSprite) the actor plays the
+## animations named below when they exist: walk/idle all the time, and the
+## others during cough, look_around, bend, rattle and say. Missing ones fall
+## back to the old tweened movement.
 
 signal arrived
 
@@ -17,6 +21,16 @@ signal arrived
 ## The texture faces right when not flipped.
 @export var faces_right: bool = true
 
+@export_group("Animations")
+@export var idle_animation: StringName = &"idle"
+@export var walk_animation: StringName = &"walk"
+@export var cough_animation: StringName = &"cough"
+@export var look_animation: StringName = &"look"
+@export var reach_animation: StringName = &"reach"
+@export var rattle_animation: StringName = &"rattle"
+@export var say_animation: StringName = &"shout"
+@export_group("")
+
 var is_walking: bool = false
 var facing: int = 1
 
@@ -24,6 +38,9 @@ var _t: float = 0.0
 var _rest: Vector2
 var _base_scale: Vector2
 var _move_tween: Tween
+## One-shot pose playing now (cough, reach...), over walk/idle.
+var _pose: StringName = &""
+var _pose_id: int = 0
 
 
 func _ready() -> void:
@@ -47,6 +64,31 @@ func _process(delta: float) -> void:
 	else:
 		sprite.position.y = lerpf(sprite.position.y, _rest.y, 0.2)
 		sprite.rotation = lerpf(sprite.rotation, 0.0, 0.2)
+	var anim := sprite as AnimatedSprite2D
+	if anim and _pose == &"":
+		var want := walk_animation if is_walking and _has_anim(walk_animation) else idle_animation
+		if _has_anim(want) and (anim.animation != want or not anim.is_playing()):
+			anim.play(want)
+
+
+func _has_anim(anim: StringName) -> bool:
+	var a := sprite as AnimatedSprite2D
+	return a != null and anim != &"" and a.sprite_frames != null and a.sprite_frames.has_animation(anim)
+
+
+## Plays a one-shot animation for [param time] seconds, then back to
+## walk/idle. Returns false (and does nothing) if there is no such animation.
+func play_pose(anim: StringName, time: float) -> bool:
+	if not _has_anim(anim):
+		return false
+	_pose_id += 1
+	var id := _pose_id
+	_pose = anim
+	(sprite as AnimatedSprite2D).play(anim)
+	get_tree().create_timer(time).timeout.connect(func() -> void:
+		if _pose_id == id:
+			_pose = &"")
+	return true
 
 
 func _flipped() -> bool:
@@ -93,6 +135,7 @@ func stop() -> void:
 
 ## Shows a subtitle and waits until it has been read.
 func say(pt: String, en: String = "", duration: float = 2.6) -> void:
+	play_pose(say_animation, minf(duration, 1.4))
 	var subs := Subtitles.find(self)
 	if subs:
 		subs.show_line(pt, en, duration, speaker_name)
@@ -102,7 +145,7 @@ func say(pt: String, en: String = "", duration: float = 2.6) -> void:
 func cough() -> void:
 	if voice:
 		voice.play_event()
-	if sprite == null:
+	if sprite == null or play_pose(cough_animation, 1.0):
 		return
 	var tween := create_tween()
 	for i in 3:
@@ -114,6 +157,9 @@ func cough() -> void:
 func rattle(time: float = 0.6, amount: float = 1.5) -> void:
 	if sprite == null:
 		return
+	if play_pose(rattle_animation, time):
+		await get_tree().create_timer(time).timeout
+		return
 	var tween := create_tween()
 	var steps := int(time / 0.06)
 	for i in steps:
@@ -124,6 +170,7 @@ func rattle(time: float = 0.6, amount: float = 1.5) -> void:
 
 ## Turns one way, then the other (patting pockets, hearing the keys).
 func look_around() -> void:
+	play_pose(look_animation, 1.0)
 	var start := facing
 	face(-start)
 	await get_tree().create_timer(0.5).timeout
@@ -134,6 +181,9 @@ func look_around() -> void:
 ## Bends down (picking something up) and comes back up.
 func bend() -> void:
 	if sprite == null:
+		return
+	if play_pose(reach_animation, 0.85):
+		await get_tree().create_timer(0.85).timeout
 		return
 	var tween := create_tween()
 	tween.tween_property(sprite, "rotation", 0.45 * facing, 0.3).set_trans(Tween.TRANS_SINE)

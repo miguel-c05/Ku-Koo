@@ -4,8 +4,9 @@
 [ext_resource type="Script" path="res://Scripts/Interaction/coo_listener.gd" id="2_listen"]
 [ext_resource type="Script" path="res://Scripts/World/speech_bubble.gd" id="3_bubble"]
 [ext_resource type="Script" path="res://Scripts/Audio/event_sound.gd" id="4_sound"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Placeholders/person.png" id="5_tex"]
 [ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/person_hm.wav" id="6_hm"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/AdultMan/adult_man_frames.tres" id="f_man"]
+[ext_resource type="Script" path="res://Scripts/World/anchored_sprite.gd" id="anchored"]
 
 [node name="Townsperson" type="Node2D" node_paths=PackedStringArray("sprite", "bubble", "voice")]
 z_index = -1
@@ -14,10 +15,12 @@ sprite = NodePath("Sprite2D")
 bubble = NodePath("Bubble")
 voice = NodePath("Voice")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -32)
-flip_h = true
-texture = ExtResource("5_tex")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.24, 0.24)
+sprite_frames = ExtResource("f_man")
+animation = &"idle"
+centered = false
+script = ExtResource("anchored")
 
 [node name="CooListener" type="Node2D" parent="."]
 position = Vector2(0, -40)

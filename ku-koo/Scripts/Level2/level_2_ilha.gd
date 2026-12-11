@@ -70,6 +70,11 @@ extends LevelFlow
 @export var rotten_roof: PlaceholderBlock
 @export var roof_art: Node2D
 @export var roof_sound: EventSound
+## Broken planks (Drive Effects/Roof collapse.png), shown when the roof gives way.
+@export var roof_broken: CanvasItem
+## Painted close-up of the pigeon looking at its wing (Drive Characters/Pigeon/
+## Wingscut/Broken wings.png), faded in over the game during beat 3.
+@export var wings_cut_in: CanvasItem
 
 var flights_tried: int = 0
 var can_fly_test: bool = false
@@ -192,10 +197,14 @@ func _look_at_wings() -> void:
 	pigeon.set_facing(-facing)
 	var tween := create_tween()
 	tween.tween_property(visuals, "rotation", deg_to_rad(12.0) * -facing, 0.5).set_trans(Tween.TRANS_SINE)
+	if wings_cut_in:
+		tween.parallel().tween_property(wings_cut_in, "modulate:a", 1.0, 0.5)
 	await tween.finished
 	if broken_coo_sound:
 		broken_coo_sound.play_event()
 	await get_tree().create_timer(1.6).timeout
+	if wings_cut_in:
+		create_tween().tween_property(wings_cut_in, "modulate:a", 0.0, 0.5)
 	pigeon.set_facing(facing)
 	tween = create_tween()
 	tween.tween_property(visuals, "rotation", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
@@ -226,6 +235,7 @@ func _play_demonstration(_who: Pigeon = null) -> void:
 	await woman.walk_to(woman_window_spot.global_position)
 	await get_tree().create_timer(0.4).timeout
 	var pull_time := 2.2
+	woman.play_pose(&"pull", pull_time)
 	woman.walk_to(woman_hook_spot.global_position, woman_window_spot.global_position.distance_to(woman_hook_spot.global_position) / pull_time)
 	await woman_rope.pull_to_hook(pull_time)
 	await woman.bend()
@@ -458,6 +468,8 @@ func _roof_collapse(_who: Pigeon = null) -> void:
 	await get_tree().create_timer(0.5).timeout
 	if rotten_roof:
 		rotten_roof.set_solid(false)
+	if roof_broken:
+		roof_broken.visible = true
 	if roof_art:
 		var fall := create_tween()
 		fall.tween_property(roof_art, "position:y", roof_art.position.y + 220.0, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
