@@ -5,7 +5,8 @@
 [ext_resource type="Script" path="res://Scripts/World/glint.gd" id="4_glint"]
 [ext_resource type="Script" path="res://Scripts/Audio/event_sound.gd" id="5_sound"]
 [ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/keys_clink.wav" id="6_clink"]
-[ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="ph_art"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Props/keys.png" id="t_keys"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/glint.png" id="t_glint"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(14, 6)
@@ -23,14 +24,11 @@ item_id = &"keys"
 display_name = "Chaves"
 carry_offset = Vector2(5, 2)
 
-[node name="Sprite2D" type="Node2D" parent="."]
-position = Vector2(0.00, -1.00)
-script = ExtResource("ph_art")
-size = Vector2(22.00, 16.00)
-label = ""
-centered = true
-cell = 4.0
-font_size = 7
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-17.99, -11.96)
+scale = Vector2(0.0803, 0.0803)
+texture = ExtResource("t_keys")
+centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Shape_body")
@@ -46,6 +44,8 @@ shape = SubResource("Shape_pick")
 [node name="Glint" type="Node2D" parent="."]
 position = Vector2(3, -4)
 script = ExtResource("4_glint")
+texture = ExtResource("t_glint")
+texture_scale = 0.02
 
 [node name="Clink" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_clink")

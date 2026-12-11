@@ -18,10 +18,28 @@ O HUD e as legendas também foram escalados ×5/3.
 7. Na cozinha, sobe pelo lava-loiça, pela panela e pelos pratos (que abanam e deitam o pombo abaixo se ficar parado), e empurra a janela.
 8. No telhado da fábrica, o telhado cede, o ecrã faz fade e aparece o cartão de fim.
 
+## Arte da Drive (integrada em dezembro de 2026)
+Os PNG da Drive estão copiados sem alterações (byte a byte) e só são posicionados/escalados com nós.
+- **Cenário** (`Assets/Sprites/Level2/`): camada de fundo `FarLayer/far_layer_painting.png`; fachadas montadas com as peças do kit
+  `HouseFronts/` (Walls, Tiles, Awnings, Signs, Sills, Doors, Windows); portão, escadas e varanda (`gate/stairs/balcony.png`,
+  as escadas e a varanda partilham a mesma tela e por isso a colisão das escadas foi ajustada à pintura); tanque (`tank_details.png`);
+  anexo/WC (`toilet.png`); chão em calçada (`Ground/cobbles.png`, repetido) com lama, poças e pegadas.
+- **Quarto do Sr. João:** `Rooms/room_sr_j.png` (cama, frascos, jornal já pintados) e o poste `Rooms/hall_part.png` à frente do pombo.
+- **Adereços:** tamanco e chaves (`Props/`), brilho das chaves (`Effects/glint.png`), pena das marcas (`Effects/wayfinding_marks.png`),
+  telhado partido (`Effects/roof_collapse.png`, aparece quando o telhado cede), fumo (`Effects/florest_steam.png`).
+- **Janelas:** `Window1` é a janela escura por trás; `Window2` (persianas fechadas, com roldana e corda) é a parte que sobe com a corda;
+  `Window3` (acesa) está por cima dela e aparece quando a luz entra.
+- **Personagens** (`Assets/Sprites/Characters/`): lavadeira, vizinho, Sr. João, transeuntes. Cada um tem um `SpriteFrames` com os
+  pés de cada frame medidos (metadata `anchors`); `AnchoredSprite` usa-os para pôr os pés na origem. `Actor` toca idle/walk e
+  cough/look/reach/rattle/shout quando existem. `AdultMan` está no `townsperson.tscn`; `AdultWoman` tem frames prontos mas não está colocada.
+- **Pombo a olhar para as asas:** `Pigeon/Wingscut/broken_wings.png` aparece por cima do jogo no momento das asas.
+- Importados mas não usados: `FarLayer/skyclean.png` e `greysky.png` (a pintura do fundo já tem céu), `HouseFronts/Tiles/edgar_tile.png`,
+  `Props/shutters_with_rope.png` e `Props/rope.png`.
+
 ## Placeholders (por substituir)
-- **Personagens:** Sr. João, mulher do tanque, vizinho, transeuntes (homem/mulher). Falta também a animação do pombo a olhar para as asas.
-- **Adereços:** tamanco, chaves, tanque, anexo, portão, escadas, varanda, janelas (escura/acesa), roldana, cama, frascos de remédio, jornal, lava-loiça, panela, pratos, janela da cozinha.
-  Estão em `Assets/Sprites/Level2/Placeholders/`.
-- **Cenário:** fachadas da ilha e camada de fundo (Clérigos, telhados, fumo), desenhadas por código em `ilha_backdrop.gd` / `ilha_far_layer.gd`. O quarto e a cozinha do Sr. João reutilizam os corredores do nível 1, em tons de cinzento. Falta também o telhado da fábrica.
-- **Efeitos:** salpico de lama, brilho das chaves, marcas de orientação, colapso do telhado (feitos em código).
-- **Áudio** (sintetizado, em `Assets/Audios/Placeholders/Level2/`): passos e salpico na lama, bater de asas, chaves, fechadura, portão, persiana, roldana, tosse, lavagem, arrulho partido, pratos, telhado a estalar. Faltam ainda o tema da cidade, o ambiente da ilha, as vozes e o murmúrio da multidão.
+- **Personagens:** a lavadeira e o vizinho não têm ciclo de andar (usam uma pose parada quando andam).
+- **Adereços:** ganchos da corda (janela da mulher e varanda), resto da varanda à direita do arco, janela do talho e a persiana aberta,
+  janela do quarto (vista de dentro), lava-loiça, panela, prateleira, pratos e janela da cozinha.
+- **Cenário:** a cozinha ainda reutiliza o corredor escuro do nível 1; casa da mulher e casa do Sr. João são formas lisas; falta a fábrica (paredes/telhado).
+- **Efeitos:** salpico de lama (código).
+- **Áudio** (sintetizado, em `Assets/Audios/Placeholders/Level2/`): passos e salpico na lama, bater de asas, chaves, fechadura, portão, persiana, roldana, tosse, lavagem, arrulho partido, pratos, telhado a estalar. Faltam ainda o tema da cidade, o ambiente da ilha, as vozes e o murmúrio da multidão. Não há áudio na Drive.

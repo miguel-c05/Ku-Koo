@@ -23,6 +23,16 @@ extends Node2D
 	set(value):
 		random_seed = value
 		queue_redraw()
+## Painted feather (Drive Decals/Wayfinding-marks.png), drawn whole at
+## [member feather_scale] instead of the drawn placeholder feather.
+@export var feather_texture: Texture2D:
+	set(value):
+		feather_texture = value
+		queue_redraw()
+@export var feather_scale: float = 0.05:
+	set(value):
+		feather_scale = value
+		queue_redraw()
 ## Briefly brighter when a light passes (night levels); 0 = off.
 @export var glint: float = 0.0
 
@@ -37,6 +47,10 @@ func _draw() -> void:
 		draw_circle(Vector2(x + r * 0.4, -r * 0.5), r * 0.45, Color(0.6, 0.6, 0.58, 0.8))
 	if feather:
 		var x := rng.randf_range(width * 0.3, width * 0.9)
+		if feather_texture:
+			var sz := feather_texture.get_size() * feather_scale
+			draw_texture_rect(feather_texture, Rect2(Vector2(x - sz.x * 0.5, -sz.y), sz), false)
+			return
 		var base := Vector2(x, -0.8)
 		var tip := base + Vector2(9, -2.5)
 		draw_line(base, tip, Color(0.45, 0.45, 0.48), 0.8)
