@@ -9,13 +9,13 @@
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 4.0,
 "texture": ExtResource("3_cut3")
 }, {
-"duration": 1.0,
+"duration": 4.0,
 "texture": ExtResource("2_cut2")
 }, {
-"duration": 2.0,
+"duration": 7.0,
 "texture": ExtResource("1_cut1")
 }, {
 "duration": 1.0,
