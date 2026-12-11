@@ -5,7 +5,10 @@ extends AnimatedSprite2D
 ## where the figure sits at a different place on each canvas). For every frame
 ## it moves [member offset] so the figure's feet land on this node's origin.
 ## The feet points live in the SpriteFrames' "anchors" metadata (texture path
-## -> pixel), measured once by a script; the images themselves are untouched.
+## -> pixel), measured by tools/reanchor_frames.py; the images are untouched.
+## Walk cycles are anchored on the head (feet move during a step, so anchoring
+## each frame on its feet made the body jump back and forth); other poses use
+## one anchor per animation, so painted motion (leaning, lunging) is kept.
 
 
 func _ready() -> void:
@@ -30,7 +33,9 @@ func _reanchor() -> void:
 	if tex == null:
 		return
 	var anchors: Dictionary = sprite_frames.get_meta(&"anchors", {})
-	var feet: Vector2 = anchors.get(tex.resource_path, Vector2(tex.get_width() * 0.5, tex.get_height()))
+	var fallback := Vector2(tex.get_width() * 0.5, tex.get_height())
+	# "anim:path" wins over "path" when one texture needs a different anchor in another animation.
+	var feet: Vector2 = anchors.get(String(animation) + ":" + tex.resource_path, anchors.get(tex.resource_path, fallback))
 	offset = -feet
 
 

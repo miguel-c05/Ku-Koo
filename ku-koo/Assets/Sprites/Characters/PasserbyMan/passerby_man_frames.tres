@@ -36,4 +36,4 @@ animations = [{
 "name": &"walk",
 "speed": 7.0
 }]
-metadata/anchors = {"res://Assets/Sprites/Characters/PasserbyMan/men_walk1.png": Vector2(305, 274), "res://Assets/Sprites/Characters/PasserbyMan/men_walk2.png": Vector2(287, 278), "res://Assets/Sprites/Characters/PasserbyMan/men_walk3.png": Vector2(305, 274), "res://Assets/Sprites/Characters/PasserbyMan/men_walk4.png": Vector2(287, 278), "res://Assets/Sprites/Characters/PasserbyMan/men_walk5.png": Vector2(305, 274)}
+metadata/anchors = {"res://Assets/Sprites/Characters/PasserbyMan/men_walk1.png": Vector2(305, 273), "res://Assets/Sprites/Characters/PasserbyMan/men_walk2.png": Vector2(305, 278), "res://Assets/Sprites/Characters/PasserbyMan/men_walk3.png": Vector2(305, 273), "res://Assets/Sprites/Characters/PasserbyMan/men_walk4.png": Vector2(305, 278), "res://Assets/Sprites/Characters/PasserbyMan/men_walk5.png": Vector2(305, 273)}
