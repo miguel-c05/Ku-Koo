@@ -199,3 +199,17 @@ carregar Enter), `RoomShade`, `ForegroundSway`. `PlaceholderBlock` ganhou `solid
 `make_solid()` (o túnel que se fecha). Nova ação de input `enter_door` (Enter, Enter do teclado
 numérico, botão B). Arte gerada por `build_l1_strip.py`. Ficheiros de arte antigos ficam na pasta,
 mas a cena já não os usa.
+
+## Nível 1: tudo seguido, sem a porta da corda (dez. 2026)
+
+- A primeira porta (bicar a corda do trinco, puxar e entrar com Enter) saiu. As cinco salas estão
+  lado a lado num só segmento: quarto dos pendurados → corredor → sala das armas → corredor do
+  caçador → entrada. A câmara percorre o nível todo sem cortes a negro.
+- A porta fechada com a corda (sprite) também saiu; vê-se a porta pintada no corredor. O caixote continua a dar para subir.
+- Em cada junção entre pinturas há um poste mesmo à frente da câmara, escuro como uma silhueta e
+  desfocado, para esconder a mudança de perspetiva: `SeamPosts/Post1..4`, arte
+  `Level2/Rooms/hall_part.png` ("Hall. Part.png" do Drive, sem alterações). O escuro é `modulate`,
+  o desfoque é o shader `Shaders/out_of_focus.gdshader` (`radius`) e o movimento em parallax é
+  `ForegroundParallax` (`factor`: 1,35 na horizontal, mais rápido que o cenário). Com o poste a
+  andar mais depressa, a junção só fica tapada quando está perto do centro do ecrã.
+- O caçador fica ativo o nível todo, mas só vê o pombo nas poças de luz do corredor dele.

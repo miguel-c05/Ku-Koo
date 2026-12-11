@@ -4,20 +4,14 @@
 [ext_resource type="Script" uid="uid://ddcvwuv7dsl28" path="res://Scripts/World/follow_camera.gd" id="camera"]
 [ext_resource type="AudioStream" uid="uid://byevci6hxwkf" path="res://Assets/Audios/Placeholders/caught_sting.wav" id="caught_sting"]
 [ext_resource type="AudioStream" uid="uid://dq0w3fw072qv2" path="res://Assets/Audios/Placeholders/cleaver_chop.wav" id="cleaver_chop"]
-[ext_resource type="Script" uid="uid://dxc78f4wfraei" path="res://Scripts/Level1/pull_cord.gd" id="cord"]
-[ext_resource type="Script" uid="uid://buvt2iuabr4dr" path="res://Scripts/Level1/swing_door.gd" id="door"]
-[ext_resource type="AudioStream" uid="uid://b0ur4vsauf8b5" path="res://Assets/Audios/Placeholders/door_creak.wav" id="door_creak"]
 [ext_resource type="Script" uid="uid://ck2diw2tsr0dn" path="res://Scripts/World/fly_swarm.gd" id="flies"]
-[ext_resource type="Script" uid="uid://cw247asaow2jc" path="res://Scripts/Interaction/grab_interactable.gd" id="grab"]
 [ext_resource type="Script" uid="uid://cogoqb527jdwi" path="res://Scripts/Level1/hiding_spot.gd" id="hide"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/demo_hud.tscn" id="hud"]
 [ext_resource type="Script" uid="uid://ryo5tax1j3sj" path="res://Scripts/Level1/hunter.gd" id="hunter"]
 [ext_resource type="AudioStream" uid="uid://csam34jq2ssws" path="res://Assets/Audios/Placeholders/hunter_step.wav" id="hunter_step"]
-[ext_resource type="AudioStream" uid="uid://dnoe7xdk7wcbk" path="res://Assets/Audios/Placeholders/latch_lift.wav" id="latch_lift"]
 [ext_resource type="Script" uid="uid://b3umc254bux1e" path="res://Scripts/Level1/level_1_butchery.gd" id="level"]
 [ext_resource type="Script" uid="uid://dxy82sm06jetl" path="res://Scripts/Level1/light_zone.gd" id="light"]
 [ext_resource type="PackedScene" path="res://Scenes/World/partner_call.tscn" id="partner"]
-[ext_resource type="Script" uid="uid://b1alh5fb7emjj" path="res://Scripts/Level1/room_passage.gd" id="passage"]
 [ext_resource type="PackedScene" uid="uid://dm6eq8gu1shrx" path="res://Scenes/Pigeon/pigeon.tscn" id="pigeon"]
 [ext_resource type="Script" uid="uid://b5qwehklahti8" path="res://Scripts/World/instruction_prompt.gd" id="prompt"]
 [ext_resource type="Script" uid="uid://8h2ryvob5eny" path="res://Scripts/Level1/level_room.gd" id="room"]
@@ -50,14 +44,17 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Rabbit_Hanging Animal.png" id="fill_1"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Birds_Hanging Animal.png" id="fill_2"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Lebre_Hanging Animal.png" id="fill_3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Door.png" id="fill_4"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
+[ext_resource type="Texture2D" uid="uid://2iabnn2bvop8" path="res://Assets/Sprites/Level2/Rooms/hall_part.png" id="t_seam_post"]
+[ext_resource type="Script" path="res://Scripts/World/foreground_parallax.gd" id="fg_parallax"]
+[ext_resource type="Shader" path="res://Shaders/out_of_focus.gdshader" id="sh_focus"]
 
-[sub_resource type="CircleShape2D" id="Shape_cord"]
-radius = 12.0
+[sub_resource type="ShaderMaterial" id="Mat_out_of_focus"]
+shader = ExtResource("sh_focus")
+shader_parameter/radius = 6.0
 
 [sub_resource type="CircleShape2D" id="Shape_shutter"]
 radius = 16.0
@@ -321,12 +318,6 @@ script = ExtResource("block")
 size = Vector2(765.8, 40)
 show_placeholder = false
 
-[node name="RightWall" type="AnimatableBody2D" parent="DoorHallway" unique_id=854038326]
-position = Vector2(720.1, -401)
-script = ExtResource("block")
-size = Vector2(44, 401)
-show_placeholder = false
-
 [node name="Entry" type="Marker2D" parent="DoorHallway" unique_id=714376142]
 position = Vector2(62.37, 0)
 
@@ -352,28 +343,6 @@ monitorable = false
 script = ExtResource("trigger")
 zone_size = Vector2(30, 400)
 
-[node name="DoorClosed" type="Sprite2D" parent="DoorHallway" unique_id=187532167]
-modulate = Color(0.45, 0.45, 0.5, 1)
-z_index = -49
-position = Vector2(462.58, -356.65)
-scale = Vector2(0.4855, 0.4855)
-texture = ExtResource("fill_4")
-centered = false
-
-[node name="Door" type="AnimatableBody2D" parent="DoorHallway" unique_id=961380357 node_paths=PackedStringArray("visual")]
-position = Vector2(529.2, -247.59)
-script = ExtResource("door")
-open_time = 0.9
-visual = NodePath("../DoorClosed")
-visual_fades = true
-blocks_when_closed = false
-size = Vector2(4, 4)
-show_placeholder = false
-
-[node name="Creak" type="AudioStreamPlayer2D" parent="DoorHallway/Door" unique_id=1575317333]
-stream = ExtResource("door_creak")
-script = ExtResource("sound")
-
 [node name="CrateUnderCord" type="AnimatableBody2D" parent="DoorHallway" unique_id=1833799577]
 position = Vector2(535.25, -51.03)
 script = ExtResource("block")
@@ -389,70 +358,11 @@ scale = Vector2(0.2700, 0.2700)
 texture = ExtResource("t_crate")
 centered = false
 
-[node name="LatchAnchor" type="Marker2D" parent="DoorHallway" unique_id=491854066]
-position = Vector2(587.79, -215.46)
-
-[node name="LatchCord" type="CharacterBody2D" parent="DoorHallway" unique_id=1344842693 node_paths=PackedStringArray("anchor")]
-position = Vector2(567, -66.15)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("cord")
-anchor = NodePath("../LatchAnchor")
-color = Color(0.72, 0.52, 0.34, 1)
-width = 2.5
-
-[node name="Grab" type="Area2D" parent="DoorHallway/LatchCord" unique_id=408038115]
-collision_layer = 16
-collision_mask = 0
-monitoring = false
-script = ExtResource("grab")
-max_height_difference = 30.0
-prompt = "puxar a corda"
-marker_offset = Vector2(0, -16)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorHallway/LatchCord/Grab" unique_id=1549739440]
-shape = SubResource("Shape_cord")
-
-[node name="LatchSound" type="AudioStreamPlayer2D" parent="DoorHallway/LatchCord" unique_id=367691284]
-stream = ExtResource("latch_lift")
-script = ExtResource("sound")
-
-[node name="Doorway" type="Area2D" parent="DoorHallway" unique_id=1893790498 node_paths=PackedStringArray("entry")]
-position = Vector2(565.11, 0)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("passage")
-entry = NodePath("../../WeaponsRoom/Entry")
-enabled = false
-require_action = &"enter_door"
-zone_size = Vector2(60.9, 80)
-one_shot = false
-
-[node name="PromptPull" type="Area2D" parent="DoorHallway" unique_id=2047415486]
-z_index = 50
-position = Vector2(563.6, -51.03)
-script = ExtResource("prompt")
-text = "Bica a corda e afasta-te para puxar"
-zone_size = Vector2(110, 70)
-label_offset = Vector2(0, -120)
-
-[node name="PromptEnter" type="Area2D" parent="DoorHallway" unique_id=832015584]
-z_index = 50
-position = Vector2(565.11, 0)
-script = ExtResource("prompt")
-text = "Enter   entrar"
-show_every_time = true
-active = false
-zone_size = Vector2(90, 90)
-label_offset = Vector2(0, -150)
-
 [node name="WeaponsRoom" type="Node2D" parent="." unique_id=1350570455]
-position = Vector2(2000, 0)
+position = Vector2(1406.16, 0)
 script = ExtResource("room")
 room_size = Vector2(725.8, 408.2)
 floor_depth = 362.88
-segment = 1
 
 [node name="Painting" type="Sprite2D" parent="WeaponsRoom" unique_id=843321629]
 z_index = -50
@@ -471,12 +381,6 @@ show_placeholder = false
 position = Vector2(-20, -402.9)
 script = ExtResource("block")
 size = Vector2(765.8, 40)
-show_placeholder = false
-
-[node name="LeftWall" type="AnimatableBody2D" parent="WeaponsRoom" unique_id=1876207682]
-position = Vector2(-40, -402.9)
-script = ExtResource("block")
-size = Vector2(44, 402.9)
 show_placeholder = false
 
 [node name="Entry" type="Marker2D" parent="WeaponsRoom" unique_id=1622976541]
@@ -505,11 +409,10 @@ area = Vector2(60, 40)
 fly_scale = 0.05
 
 [node name="HunterHallway" type="Node2D" parent="." unique_id=519680879]
-position = Vector2(2703.08, 0)
+position = Vector2(2109.24, 0)
 script = ExtResource("room")
 room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
-segment = 1
 
 [node name="Wall" type="Node2D" parent="HunterHallway"]
 z_index = -50
@@ -706,11 +609,10 @@ zone_size = Vector2(160, 90)
 label_offset = Vector2(0, -90)
 
 [node name="Entrance" type="Node2D" parent="." unique_id=1707693640]
-position = Vector2(3406.16, 0)
+position = Vector2(2812.32, 0)
 script = ExtResource("room")
 room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
-segment = 1
 
 [node name="Painting" type="Sprite2D" parent="Entrance" unique_id=30196977]
 z_index = -50
@@ -823,8 +725,59 @@ script = ExtResource("sound")
 [node name="ExitPoint" type="Marker2D" parent="Entrance" unique_id=1506755858]
 position = Vector2(158, -164.43)
 
+[node name="SeamPosts" type="Node2D" parent="."]
+z_index = 35
+
+[node name="Post1" type="Node2D" parent="SeamPosts"]
+position = Vector2(714.08, -150)
+script = ExtResource("fg_parallax")
+
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post1"]
+modulate = Color(0.12, 0.1, 0.09, 1)
+material = SubResource("Mat_out_of_focus")
+position = Vector2(-1631.00, -458.00)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t_seam_post")
+centered = false
+
+[node name="Post2" type="Node2D" parent="SeamPosts"]
+position = Vector2(1417.16, -150)
+script = ExtResource("fg_parallax")
+
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post2"]
+modulate = Color(0.12, 0.1, 0.09, 1)
+material = SubResource("Mat_out_of_focus")
+position = Vector2(-1631.00, -458.00)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t_seam_post")
+centered = false
+
+[node name="Post3" type="Node2D" parent="SeamPosts"]
+position = Vector2(2120.24, -150)
+script = ExtResource("fg_parallax")
+
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post3"]
+modulate = Color(0.12, 0.1, 0.09, 1)
+material = SubResource("Mat_out_of_focus")
+position = Vector2(-1631.00, -458.00)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t_seam_post")
+centered = false
+
+[node name="Post4" type="Node2D" parent="SeamPosts"]
+position = Vector2(2823.32, -150)
+script = ExtResource("fg_parallax")
+
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post4"]
+modulate = Color(0.12, 0.1, 0.09, 1)
+material = SubResource("Mat_out_of_focus")
+position = Vector2(-1631.00, -458.00)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t_seam_post")
+centered = false
+
 [node name="PartnerCall" parent="." unique_id=555433705 instance=ExtResource("partner")]
-position = Vector2(2500, -150)
+position = Vector2(1906.16, -150)
 
 [node name="Pigeon" parent="." unique_id=1982251346 instance=ExtResource("pigeon")]
 position = Vector2(124.74, -264.22)
@@ -843,9 +796,8 @@ partner = NodePath("../PartnerCall")
 help_text = "KU-KOO  ·  Nível 1: o talho
 A / D   andar  ·  pendurado: baloiçar
 Espaço   saltar  ·  no ar: bater asas
-E ou J   bicar  (fio · corda · agarrar · portada)
+E ou J   bicar  (fio · agarrar · portada)
 Q ou K   arrulhar
-Enter   entrar (porta aberta)
 R   recomeçar   ·   F1   esconder ajuda"
 
 [node name="Overlay" type="CanvasLayer" parent="." unique_id=1654974192]
@@ -884,14 +836,6 @@ vertical_alignment = 1
 [connection signal="swing_high" from="HangingRoom/HangingString" to="HangingRoom/PromptPeck" method="activate"]
 [connection signal="pigeon_entered" from="DoorHallway/ThroughTunnel" to="HangingRoom/TunnelPlug" method="make_solid"]
 [connection signal="pigeon_entered" from="DoorHallway/ThroughTunnel" to="HangingRoom/Shade" method="darken"]
-[connection signal="opened" from="DoorHallway/Door" to="DoorHallway/LatchCord" method="hide"]
-[connection signal="opened" from="DoorHallway/Door" to="DoorHallway/Doorway" method="enable"]
-[connection signal="opened" from="DoorHallway/Door" to="DoorHallway/PromptEnter" method="activate"]
-[connection signal="pulled" from="DoorHallway/LatchCord" to="DoorHallway/Door" method="open"]
-[connection signal="pulled" from="DoorHallway/LatchCord" to="DoorHallway/Door/Creak" method="play_event"]
-[connection signal="pulled" from="DoorHallway/LatchCord" to="DoorHallway/LatchCord/Grab" method="disable"]
-[connection signal="pulled" from="DoorHallway/LatchCord" to="DoorHallway/LatchCord/LatchSound" method="play_event"]
-[connection signal="pulled" from="DoorHallway/LatchCord" to="DoorHallway/PromptPull" method="complete"]
 [connection signal="focus_changed" from="Entrance/ShutterPush" to="." method="shutter_hint"]
 [connection signal="switched_on" from="Entrance/ShutterPush" to="." method="finish"]
 [connection signal="switched_on" from="Entrance/ShutterPush" to="." method="open_window"]
