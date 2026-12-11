@@ -24,10 +24,12 @@ signal facing_changed(new_facing: int)
 enum State { IDLE, WALK, AIR, PECK, COO, PUSH, HANG }
 
 @export_group("Walk")
-@export var walk_speed: float = 110.0
-@export var ground_acceleration: float = 900.0
-@export var ground_friction: float = 1300.0
-@export var air_acceleration: float = 650.0
+@export var walk_speed: float = 85.0
+## Speed ramps up and down linearly (move_toward), so the pigeon has some
+## weight: about 0.25 s to full speed and 0.17 s to a stop.
+@export var ground_acceleration: float = 340.0
+@export var ground_friction: float = 500.0
+@export var air_acceleration: float = 420.0
 ## Distance walked between two &"step" events (footstep sounds, head-bob).
 @export var step_distance: float = 12.0
 
