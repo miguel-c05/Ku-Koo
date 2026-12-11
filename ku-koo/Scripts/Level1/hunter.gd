@@ -10,8 +10,11 @@ extends Node2D
 ## Art: an AnimatedSprite2D as [member sprite] with animations chop, pause,
 ## look, turn and reach (Assets/Sprites/Level1/Hunter/hunter_frames.tres).
 ## "chop" is one swing starting at the impact frame and is restarted on every
-## chop, so it stays in sync with the cleaver sound. Without a sprite, a
-## placeholder is drawn in _draw().
+## chop, so it stays in sync with the cleaver sound. Its frame durations carry
+## the weight: the cleaver stays down after the hit, comes up slowly, hangs at
+## the top (anticipation) and falls in a single short frame. On each impact the
+## body squashes and sinks a little and the camera gets a jolt that fades with
+## the pigeon's distance. Without a sprite, a placeholder is drawn in _draw().
 
 signal phase_changed(phase: Phase)
 signal caught_pigeon(pigeon: Pigeon)
@@ -28,7 +31,18 @@ enum Phase { CHOP, PAUSE, LOOK, TURN_BACK, REACH }
 @export var pause_time: float = 0.6
 @export var look_time: float = 2.0
 @export var turn_back_time: float = 0.4
-@export var chop_interval: float = 0.55
+## One full swing, impact to impact. Slow enough to read as a heavy cleaver.
+@export var chop_interval: float = 0.9
+@export_group("Impact")
+## Camera jolt on each chop, in world pixels, when the pigeon is close.
+@export var impact_shake: float = 1.8
+## The jolt fades from full at x pixels from the pigeon to nothing at y.
+@export var shake_range: Vector2 = Vector2(350.0, 1100.0)
+## Squash on impact (0.05 = 5% shorter, a bit wider), recovers right after.
+@export var impact_squash: float = 0.05
+## How far the body sinks on impact, in the hunter's local pixels.
+@export var impact_sink: float = 4.0
+@export_group("")
 @export var active: bool = true
 ## Light zones this hunter watches (LightZone.zone_group).
 @export var zone_group: StringName = &"light_zones"
@@ -40,11 +54,16 @@ var _chop_timer: float = 0.0
 var _arm: float = 0.0  # 0 raised, 1 down (placeholder chop)
 var _look: float = 0.0  # 0 back turned, 1 looking over the shoulder
 var _reach: float = 0.0
+var _base_scale: Vector2 = Vector2.ONE
+var _base_position: Vector2 = Vector2.ZERO
+var _impact_tween: Tween
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	_base_scale = scale
+	_base_position = position
 	_set_phase(Phase.CHOP, randf_range(chop_time.x, chop_time.y))
 
 
@@ -61,6 +80,7 @@ func _physics_process(delta: float) -> void:
 				_restart_chop_animation()
 				if chop_sound:
 					chop_sound.play_event()
+				_impact()
 			if _timer <= 0.0:
 				_set_phase(Phase.PAUSE, pause_time)
 		Phase.PAUSE:
@@ -116,6 +136,24 @@ func _set_phase(new_phase: Phase, duration: float) -> void:
 			sprite.speed_scale = 1.0
 			sprite.play(anim)
 	phase_changed.emit(new_phase)
+
+
+## The weight of the blow: squash and sink, then a camera jolt.
+func _impact() -> void:
+	if _impact_tween and _impact_tween.is_valid():
+		_impact_tween.kill()
+	scale = _base_scale * Vector2(1.0 + impact_squash * 0.5, 1.0 - impact_squash)
+	position = _base_position + Vector2(0.0, impact_sink) * _base_scale
+	_impact_tween = create_tween().set_parallel()
+	_impact_tween.tween_property(self, "scale", _base_scale, 0.22) \
+		.set_delay(0.06).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_impact_tween.tween_property(self, "position", _base_position, 0.25) \
+		.set_delay(0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if pigeon == null or impact_shake <= 0.0:
+		return
+	var distance := pigeon.global_position.distance_to(global_position)
+	var near := 1.0 - clampf(inverse_lerp(shake_range.x, shake_range.y, distance), 0.0, 1.0)
+	CameraShake.kick(get_viewport().get_camera_2d(), impact_shake * near, 0.24)
 
 
 func _restart_chop_animation() -> void:

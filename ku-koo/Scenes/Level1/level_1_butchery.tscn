@@ -576,6 +576,7 @@ centered = false
 position = Vector2(40, -80)
 stream = ExtResource("cleaver_chop")
 script = ExtResource("sound")
+base_pitch = 0.88
 
 [node name="Turn" type="AudioStreamPlayer2D" parent="HunterHallway/Hunter" unique_id=438217712]
 stream = ExtResource("hunter_step")
