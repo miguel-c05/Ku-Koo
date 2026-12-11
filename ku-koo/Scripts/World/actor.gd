@@ -58,7 +58,9 @@ func _process(delta: float) -> void:
 	_t += delta
 	var breathe := 1.0 + sin(_t * 2.1) * breathe_amplitude
 	sprite.scale = Vector2(_base_scale.x * (-1.0 if _flipped() else 1.0), _base_scale.y * breathe)
-	if is_walking:
+	# A painted walk cycle already has its own bob and sway; adding the
+	# placeholder wobble on top makes the head rock back and forth.
+	if is_walking and not _has_anim(walk_animation):
 		sprite.position.y = _rest.y - absf(sin(_t * 9.0)) * 2.5
 		sprite.rotation = sin(_t * 9.0) * 0.03
 	else:

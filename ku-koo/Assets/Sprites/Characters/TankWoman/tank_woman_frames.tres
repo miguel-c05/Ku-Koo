@@ -66,4 +66,4 @@ animations = [{
 "name": &"walk",
 "speed": 1.0
 }]
-metadata/anchors = {"res://Assets/Sprites/Characters/TankWoman/woman_washing.png": Vector2(942, 905), "res://Assets/Sprites/Characters/TankWoman/woman_washing_2.png": Vector2(946, 904), "res://Assets/Sprites/Characters/TankWoman/woman_washing_3.png": Vector2(951, 908), "res://Assets/Sprites/Characters/TankWoman/woman_washing_4.png": Vector2(951, 904), "res://Assets/Sprites/Characters/TankWoman/woman_calling.png": Vector2(948, 909), "res://Assets/Sprites/Characters/TankWoman/woman_pulling.png": Vector2(1072, 903)}
+metadata/anchors = {"res://Assets/Sprites/Characters/TankWoman/woman_calling.png": Vector2(952, 909), "res://Assets/Sprites/Characters/TankWoman/woman_washing.png": Vector2(942, 905), "res://Assets/Sprites/Characters/TankWoman/woman_washing_2.png": Vector2(942, 905), "res://Assets/Sprites/Characters/TankWoman/woman_washing_3.png": Vector2(942, 905), "res://Assets/Sprites/Characters/TankWoman/woman_washing_4.png": Vector2(942, 905), "res://Assets/Sprites/Characters/TankWoman/woman_pulling.png": Vector2(947, 903)}
