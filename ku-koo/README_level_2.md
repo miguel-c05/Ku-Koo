@@ -36,6 +36,21 @@ Os PNG da Drive estão copiados sem alterações (byte a byte) e só são posici
 - Importados mas não usados: `FarLayer/skyclean.png` e `greysky.png` (a pintura do fundo já tem céu), `HouseFronts/Tiles/edgar_tile.png`,
   `Props/shutters_with_rope.png` e `Props/rope.png`.
 
+## Organização da cena (dezembro de 2026)
+- Cada objeto com vários nós está agrupado num `Node2D` com a origem no próprio objeto, para se mover inteiro no editor:
+  `Lane/Basket` (arte + tampo + ninho), `Lane/Tank` (arte + tampo + batente do tamanco), `Lane/Annex` (anexo/WC + telhado + marcas),
+  `Lane/Gate` (zona, parede, arte e porta), `Lane/Stairs` (arte, colisão e caminho do vizinho), `Lane/Balcony` (chão, arte, gancho e dica),
+  `Lane/JoaoWindow` (inclui o parapeito), `Kitchen/Sink`, `Kitchen/Pot`, `Kitchen/PlateStack`, `Kitchen/KitchenWindow`, `FactoryRoof/RottenRoof`.
+  Limites invisíveis ficam em `Bounds`; cenário de fundo em `Backdrop`; rua, lama e poças em `Lane/Street`; estendais da frente em `Lane/Foreground`.
+- **Fachadas:** `Scenes/Level2/house_front.tscn` (script `HouseFront`) junta parede + telhado do kit. O telhado assenta sozinho: o fundo do beiral
+  fica `eave_overlap` px abaixo do topo da parede, centrado (o contorno sólido das imagens é medido ao carregar; as imagens não são alteradas).
+  Se um telhado precisar de um ajuste fino, usa `roof_nudge`. Toldos, placas e parapeitos são filhos da casa (mesma tela de 413 px, posição 0,0).
+- **Sombras projetadas:** `DropShadow` (`Scripts/World/drop_shadow.gd`) é um `Sprite2D` filho do sprite que faz sombra: copia a textura do pai,
+  pinta-a de preto com `opacity` e desloca-a `shadow_offset` px (luz de cima à esquerda), desenhada atrás do pai. Usada no anexo, tanque, portão,
+  escadas, varanda, persianas, cesto, toldos, placa, parapeitos e no beiral de cada telhado.
+- **Profundidade:** a pintura do fundo está mais fria e com uma névoa por cima do horizonte (`FarLayer/Haze`); as fachadas e os estendais de trás
+  estão ligeiramente esbatidos; `Lane/Backdrop/BaseShade` escurece onde as casas tocam na rua.
+
 ## Placeholders (por substituir)
 - **Personagens:** a lavadeira e o vizinho não têm ciclo de andar (usam uma pose parada quando andam).
 - **Adereços:** ganchos da corda (janela da mulher e varanda), resto da varanda à direita do arco, janela do talho e a persiana aberta,

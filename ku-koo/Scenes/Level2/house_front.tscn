@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Level2/house_front.gd" id="1_house"]
+[ext_resource type="Script" path="res://Scripts/World/drop_shadow.gd" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_1.png" id="3_wall"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/tile.png" id="4_tile"]
+
+[node name="HouseFront" type="Node2D"]
+scale = Vector2(0.68, 0.68)
+script = ExtResource("1_house")
+wall_texture = ExtResource("3_wall")
+roof_texture = ExtResource("4_tile")
+
+[node name="Wall" type="Sprite2D" parent="."]
+texture = ExtResource("3_wall")
+centered = false
+
+[node name="Roof" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("4_tile")
+centered = false
+
+[node name="EaveShadow" type="Sprite2D" parent="Roof"]
+script = ExtResource("2_shadow")
+shadow_offset = Vector2(0, 7)
+opacity = 0.35
