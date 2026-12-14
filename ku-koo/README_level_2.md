@@ -9,7 +9,7 @@ O zoom das câmaras subiu ×5/3, por isso o mundo continua enquadrado como antes
 O HUD e as legendas também foram escalados ×5/3.
 
 ## Sequência
-1. O pombo cai na lama, tenta voar duas vezes e falha, e olha para as asas.
+1. O pombo começa no chão, na lama, junto à parede da esquerda (prédio feito com duas paredes do kit empilhadas, `Lane/Backdrop/LeftBuilding`); tenta voar duas vezes e falha, e olha para as asas.
 2. A mulher demonstra a corda da persiana a ser presa no gancho.
 3. No portão, o vizinho procura as chaves: "Onde é que eu pus as chaves?".
 4. Empurra o tamanco até ao tanque, sobe ao telhado do anexo e leva as chaves ao vizinho, que abre o portão e sobe as escadas.
@@ -53,7 +53,7 @@ Os PNG da Drive estão copiados sem alterações (byte a byte) e só são posici
 
 ## Placeholders (por substituir)
 - **Personagens:** a lavadeira e o vizinho não têm ciclo de andar (usam uma pose parada quando andam).
-- **Adereços:** ganchos da corda (janela da mulher e varanda), resto da varanda à direita do arco, janela do talho e a persiana aberta,
+- **Adereços:** ganchos da corda (janela da mulher e varanda), resto da varanda à direita do arco,
   janela do quarto (vista de dentro), lava-loiça, panela, prateleira, pratos e janela da cozinha.
 - **Cenário:** a cozinha ainda reutiliza o corredor escuro do nível 1; casa da mulher e casa do Sr. João são formas lisas; falta a fábrica (paredes/telhado).
 - **Efeitos:** salpico de lama (código).

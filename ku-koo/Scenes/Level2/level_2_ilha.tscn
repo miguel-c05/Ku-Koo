@@ -168,9 +168,9 @@ floor_depth = 410.0
 [node name="Bounds" type="Node2D" parent="Lane" unique_id=1012178470]
 
 [node name="LeftWall" type="AnimatableBody2D" parent="Lane/Bounds" unique_id=609520058]
-position = Vector2(-60, -460)
+position = Vector2(20, -470)
 script = ExtResource("block")
-size = Vector2(60, 460)
+size = Vector2(60, 470)
 show_placeholder = false
 
 [node name="RightWall" type="AnimatableBody2D" parent="Lane/Bounds" unique_id=714431867]
@@ -310,36 +310,37 @@ z_index = -61
 color = Color(0.35, 0.33, 0.3, 1)
 polygon = PackedVector2Array(1395, 0, 1700, 0, 1700, -300, 1395, -300)
 
-[node name="Butchery" type="Node2D" parent="Lane/Backdrop" unique_id=176566657]
-position = Vector2(-60, 0)
-
-[node name="Front" type="Polygon2D" parent="Lane/Backdrop/Butchery" unique_id=356688492]
-z_index = -58
-position = Vector2(60, 0)
-color = Color(0.3, 0.27, 0.24, 1)
-polygon = PackedVector2Array(-60, 0, 40, 0, 40, -330, -60, -330)
-
-[node name="Window" type="Sprite2D" parent="Lane/Backdrop/Butchery" unique_id=254818720]
-z_index = -57
-position = Vector2(-136.8, -397.6)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("t_win1")
-centered = false
-
-[node name="ShutterOpen" type="Node2D" parent="Lane/Backdrop/Butchery" unique_id=1904450693]
-modulate = Color(0.72, 0.68, 0.64, 1)
-z_index = -56
-position = Vector2(64, -262)
-script = ExtResource("ph_art")
-size = Vector2(11.78, 90.16)
-label = ""
-cell = 3.0
-font_size = 7
-
 [node name="BaseShade" type="Polygon2D" parent="Lane/Backdrop" unique_id=551388941]
 z_index = -56
 polygon = PackedVector2Array(-60, -50, 2440, -50, 2440, 0, -60, 0)
 vertex_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.4, 0, 0, 0, 0.4)
+
+[node name="LeftBuilding" type="Node2D" parent="Lane/Backdrop" unique_id=1488201733]
+modulate = Color(0.82, 0.8, 0.78, 1)
+z_index = -57
+position = Vector2(80, 0)
+
+[node name="WallLow" type="Sprite2D" parent="Lane/Backdrop/LeftBuilding" unique_id=1488201734]
+position = Vector2(-277.44, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall4")
+centered = false
+
+[node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/LeftBuilding/WallLow" unique_id=1488201735]
+script = ExtResource("7_3b2wx")
+shadow_offset = Vector2(10, 6)
+opacity = 0.35
+
+[node name="WallHigh" type="Sprite2D" parent="Lane/Backdrop/LeftBuilding" unique_id=1488201736]
+position = Vector2(-271.32, -519)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+
+[node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/LeftBuilding/WallHigh" unique_id=1488201737]
+script = ExtResource("7_3b2wx")
+shadow_offset = Vector2(10, 6)
+opacity = 0.35
 
 [node name="BackLaundry" type="Node2D" parent="Lane/Backdrop" unique_id=1016179706]
 modulate = Color(0.86, 0.86, 0.88, 1)
@@ -1590,7 +1591,7 @@ script = ExtResource("sound")
 position = Vector2(6800, -200)
 
 [node name="Pigeon" parent="." unique_id=484375462 instance=ExtResource("pigeon")]
-position = Vector2(52, -168)
+position = Vector2(130, -2)
 
 [node name="FranticFlaps" type="AudioStreamPlayer2D" parent="Pigeon" unique_id=538448970]
 stream = ExtResource("a_flaps")
