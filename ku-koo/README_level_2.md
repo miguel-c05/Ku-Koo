@@ -48,6 +48,9 @@ Os PNG da Drive estão copiados sem alterações (byte a byte) e só são posici
 - **Sombras projetadas:** `DropShadow` (`Scripts/World/drop_shadow.gd`) é um `Sprite2D` filho do sprite que faz sombra: copia a textura do pai,
   pinta-a de preto com `opacity` e desloca-a `shadow_offset` px (luz de cima à esquerda), desenhada atrás do pai. Usada no anexo, tanque, portão,
   escadas, varanda, persianas, cesto, toldos, placa, parapeitos e no beiral de cada telhado.
+- **Casa do Sr. João (exterior):** paredes do kit concatenadas, dois andares (`Lane/Backdrop/JoaoHouse/GroundFloor` e `UpperFloor`);
+  no andar de cima o arco da wall_2 fica atrás do arco da varanda e a janela direita da wall_3 fica por baixo da persiana. O resto da varanda
+  à direita do arco é `HouseFronts/Balconies/balcony.png` (`Lane/Balcony/RestArt`).
 - **Profundidade:** a pintura do fundo está mais fria e com uma névoa por cima do horizonte (`FarLayer/Haze`); as fachadas e os estendais de trás
   estão ligeiramente esbatidos; `Lane/Backdrop/BaseShade` escurece onde as casas tocam na rua.
 
@@ -55,6 +58,6 @@ Os PNG da Drive estão copiados sem alterações (byte a byte) e só são posici
 - **Personagens:** a lavadeira e o vizinho não têm ciclo de andar (usam uma pose parada quando andam).
 - **Adereços:** ganchos da corda (janela da mulher e varanda), resto da varanda à direita do arco,
   janela do quarto (vista de dentro), lava-loiça, panela, prateleira, pratos e janela da cozinha.
-- **Cenário:** a cozinha ainda reutiliza o corredor escuro do nível 1; casa da mulher e casa do Sr. João são formas lisas; falta a fábrica (paredes/telhado).
+- **Cenário:** a cozinha ainda reutiliza o corredor escuro do nível 1; a casa da mulher é uma forma lisa; falta a fábrica (paredes/telhado).
 - **Efeitos:** salpico de lama (código).
 - **Áudio** (sintetizado, em `Assets/Audios/Placeholders/Level2/`): passos e salpico na lama, bater de asas, chaves, fechadura, portão, persiana, roldana, tosse, lavagem, arrulho partido, pratos, telhado a estalar. Faltam ainda o tema da cidade, o ambiente da ilha, as vozes e o murmúrio da multidão. Não há áudio na Drive.

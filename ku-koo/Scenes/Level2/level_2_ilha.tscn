@@ -56,10 +56,10 @@
 [ext_resource type="Script" path="res://Scripts/World/trigger_zone.gd" id="trigger"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_1.png" id="t_awn1"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_2.png" id="t_awn2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Balconies/balcony.png" id="t_balcony_rest"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/balcony.png" id="t_balcony"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/cobbles.png" id="t_cobbles"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Doors/door_2.png" id="t_door2"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/FarLayer/far_layer_painting.png" id="t_far"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/wayfinding_marks.png" id="t_feather"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/gate.png" id="t_gate"]
@@ -273,30 +273,66 @@ polygon = PackedVector2Array(860, 0, 1000, 0, 1000, -40, 860, -40)
 [node name="JoaoHouse" type="Node2D" parent="Lane/Backdrop" unique_id=1366520321]
 position = Vector2(1700, 0)
 
-[node name="Front" type="Polygon2D" parent="Lane/Backdrop/JoaoHouse" unique_id=784667634]
-z_index = -60
-position = Vector2(-1700, 0)
-color = Color(0.4, 0.37, 0.33, 1)
-polygon = PackedVector2Array(1700, 0, 2440, 0, 2440, -420, 1700, -420)
+[node name="UpperFloor" type="Node2D" parent="Lane/Backdrop/JoaoHouse" unique_id=1488201790]
+z_index = -62
 
-[node name="Soot" type="Polygon2D" parent="Lane/Backdrop/JoaoHouse" unique_id=769549862]
-z_index = -59
-position = Vector2(-1700, 0)
-color = Color(0.31, 0.28, 0.25, 1)
-polygon = PackedVector2Array(1700, 0, 2440, 0, 2440, -40, 1700, -40)
-
-[node name="GroundDoor" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse" unique_id=738861570]
-z_index = -58
-position = Vector2(460.91992, -162.99)
-scale = Vector2(0.39, 0.39)
-texture = ExtResource("t_door2")
+[node name="Wall0" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201801]
+z_index = 0
+position = Vector2(-92.2, -466)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall4")
 centered = false
 
-[node name="GroundWindow" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse" unique_id=1899371329]
-z_index = -58
-position = Vector2(98.400024, -247.2)
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("t_win1")
+[node name="Wall1" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201802]
+z_index = 0
+position = Vector2(180.16, -466)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall2")
+centered = false
+
+[node name="Wall2" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201803]
+z_index = 0
+position = Vector2(443.0, -466)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+
+[node name="Wall3" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201804]
+z_index = 0
+position = Vector2(709.24, -466)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall2")
+centered = false
+
+[node name="GroundFloor" type="Node2D" parent="Lane/Backdrop/JoaoHouse" unique_id=1488201791]
+z_index = -61
+
+[node name="Wall0" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201805]
+z_index = 0
+position = Vector2(-160.08, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+
+[node name="Wall1" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201806]
+z_index = 0
+position = Vector2(106.16, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall2")
+centered = false
+
+[node name="Wall2" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201807]
+z_index = 0
+position = Vector2(363.56, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall4")
+centered = false
+
+[node name="Wall3" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201808]
+z_index = 0
+position = Vector2(635.92, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
 centered = false
 
 [node name="BalconyShadow" type="Polygon2D" parent="Lane/Backdrop/JoaoHouse" unique_id=42947036]
@@ -304,11 +340,6 @@ z_index = -57
 position = Vector2(-1700, 0)
 color = Color(0, 0, 0, 0.18)
 polygon = PackedVector2Array(1878.7, -238, 2440, -238, 2440, -200, 1878.7, -200)
-
-[node name="YardWall" type="Polygon2D" parent="Lane/Backdrop" unique_id=855503964]
-z_index = -61
-color = Color(0.35, 0.33, 0.3, 1)
-polygon = PackedVector2Array(1395, 0, 1700, 0, 1700, -300, 1395, -300)
 
 [node name="BaseShade" type="Polygon2D" parent="Lane/Backdrop" unique_id=551388941]
 z_index = -56
@@ -920,14 +951,16 @@ centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(9, 7)
 
-[node name="Rest" type="Node2D" parent="Lane/Balcony" unique_id=623478423]
-z_index = -8
-position = Vector2(290.40015, -12)
-script = ExtResource("ph_art")
-size = Vector2(270.9, 40)
-label = "FALTA: resto da varanda"
-cell = 8.0
-font_size = 7
+[node name="RestArt" type="Sprite2D" parent="Lane/Balcony" unique_id=1488201795]
+z_index = -9
+position = Vector2(281.3, -12)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("t_balcony_rest")
+centered = false
+
+[node name="DropShadow" type="Sprite2D" parent="Lane/Balcony/RestArt" unique_id=1488201796]
+script = ExtResource("7_3b2wx")
+shadow_offset = Vector2(9, 7)
 
 [node name="Marks" type="Node2D" parent="Lane/Balcony" unique_id=1191531356]
 z_index = -4
