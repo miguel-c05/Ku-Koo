@@ -20,6 +20,9 @@ signal arrived
 @export var breathe_amplitude: float = 0.012
 ## The texture faces right when not flipped.
 @export var faces_right: bool = true
+## Height of the head above the feet, for where spoken lines appear.
+## 0 = worked out from the art.
+@export var speech_height: float = 0.0
 
 @export_group("Animations")
 @export var idle_animation: StringName = &"idle"
@@ -29,6 +32,18 @@ signal arrived
 @export var reach_animation: StringName = &"reach"
 @export var rattle_animation: StringName = &"rattle"
 @export var say_animation: StringName = &"shout"
+@export_group("Hearing the coo")
+## Lines said when the pigeon coos nearby, in pairs: Portuguese, then English.
+## Empty = no line, the reaction is only body language.
+@export var coo_lines: PackedStringArray = []
+## Turns to look at the pigeon (off for someone lying in bed).
+@export var coo_turns: bool = true
+## Coughs instead of flinching (the sick).
+@export var coo_coughs: bool = false
+## Seconds before reacting to another coo.
+@export var coo_cooldown: float = 4.0
+## How long it keeps looking before turning back.
+@export var coo_look_time: float = 1.6
 @export_group("")
 
 var is_walking: bool = false
@@ -41,6 +56,11 @@ var _move_tween: Tween
 ## One-shot pose playing now (cough, reach...), over walk/idle.
 var _pose: StringName = &""
 var _pose_id: int = 0
+## Scripted scenes can switch the coo reaction off while they run.
+var react_to_coo: bool = true
+var _coo_wait: float = 0.0
+## Quick flinch added to the height (a start at a sudden sound).
+var _jolt: float = 0.0
 
 
 func _ready() -> void:
@@ -56,8 +76,9 @@ func _process(delta: float) -> void:
 	if sprite == null:
 		return
 	_t += delta
+	_coo_wait = maxf(_coo_wait - delta, 0.0)
 	var breathe := 1.0 + sin(_t * 2.1) * breathe_amplitude
-	sprite.scale = Vector2(_base_scale.x * (-1.0 if _flipped() else 1.0), _base_scale.y * breathe)
+	sprite.scale = Vector2(_base_scale.x * (-1.0 if _flipped() else 1.0) * (1.0 - _jolt * 0.5), _base_scale.y * (breathe + _jolt))
 	# A painted walk cycle already has its own bob and sway; adding the
 	# placeholder wobble on top makes the head rock back and forth.
 	if is_walking and not _has_anim(walk_animation):
@@ -135,13 +156,36 @@ func stop() -> void:
 	is_walking = false
 
 
-## Shows a subtitle and waits until it has been read.
-func say(pt: String, en: String = "", duration: float = 2.6) -> void:
+## Shows the line coming out of the speaker's head (or out of [param from],
+## e.g. the window someone calls from) and waits until it has been read.
+func say(pt: String, en: String = "", duration: float = 2.6, from: Node2D = null) -> void:
 	play_pose(say_animation, minf(duration, 1.4))
 	var subs := Subtitles.find(self)
 	if subs:
-		subs.show_line(pt, en, duration, speaker_name)
+		if from:
+			subs.show_line_from(pt, en, duration, from)
+		else:
+			subs.show_line_from(pt, en, duration, self, Vector2(0, -_head_height() - 8.0))
 	await get_tree().create_timer(duration).timeout
+
+
+func _head_height() -> float:
+	if speech_height > 0.0:
+		return speech_height
+	var anim := sprite as AnimatedSprite2D
+	if anim == null or anim.sprite_frames == null:
+		return 120.0
+	var tex := anim.sprite_frames.get_frame_texture(anim.animation, anim.frame)
+	if tex == null:
+		return 120.0
+	var top := 0.0
+	var image := tex.get_image()
+	if image:
+		if image.is_compressed():
+			image.decompress()
+		top = image.get_used_rect().position.y
+	speech_height = (-anim.offset.y - top) * absf(_base_scale.y)
+	return speech_height
 
 
 func cough() -> void:
@@ -192,3 +236,29 @@ func bend() -> void:
 	tween.tween_interval(0.25)
 	tween.tween_property(sprite, "rotation", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
 	await tween.finished
+
+
+## Reaction to the pigeon's coo, with body language only (no new art):
+## a small start, a turn to look at the pigeon, sometimes a muttered line,
+## then back to what it was doing. Wire a [CooListener]'s heard signal here.
+func hear_coo(who: Pigeon = null) -> void:
+	if not react_to_coo or is_walking or _coo_wait > 0.0 or not is_visible_in_tree():
+		return
+	_coo_wait = coo_cooldown
+	var before := facing
+	await get_tree().create_timer(randf_range(0.15, 0.35)).timeout
+	if coo_coughs:
+		cough()
+	else:
+		var tw := create_tween()
+		tw.tween_property(self, "_jolt", 0.05, 0.07).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(self, "_jolt", 0.0, 0.25).set_trans(Tween.TRANS_SINE)
+	if coo_turns and who:
+		face_towards(who.global_position.x)
+		play_pose(look_animation, 1.0)
+	if coo_lines.size() >= 2:
+		var i := (randi() % (coo_lines.size() / 2)) * 2
+		say(coo_lines[i], coo_lines[i + 1], 1.8)
+	await get_tree().create_timer(coo_look_time).timeout
+	if coo_turns and not is_walking:
+		face(before)

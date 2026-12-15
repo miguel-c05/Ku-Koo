@@ -14,13 +14,13 @@ extends Camera2D
 @export var look_ahead: float = 30.0
 @export var vertical_bias: float = -30.0
 @export var look_distance: float = 70.0
-@export var follow_sharpness: float = 3.0
+@export var follow_sharpness: float = 2.2
 ## Vertical follow is softer, so hops don't jolt the frame when the level is
 ## taller than the screen.
 @export var vertical_sharpness: float = 2.0
 ## Half-size of the dead zone, in world pixels, around the point the camera
 ## follows (pigeon + look-ahead + bias). Movement inside it is ignored.
-@export var dead_zone: Vector2 = Vector2(40.0, 40.0)
+@export var dead_zone: Vector2 = Vector2(0.0, 0.0)
 ## Fastest the camera may travel while catching up, in world pixels per second.
 ## Must stay above the pigeon's walk speed (and fall speed, vertically).
 @export var max_catch_up_speed: Vector2 = Vector2(240.0, 520.0)
@@ -81,14 +81,17 @@ func _update_focus() -> void:
 func _follow_point() -> Vector2:
 	var p := target.global_position + Vector2(0, vertical_bias)
 	var pigeon := target as Pigeon
-	if pigeon:
+	if pigeon and absf(pigeon.velocity.x) > 5.0:
 		p.x += pigeon.facing * look_ahead
 	return p
 
 
 ## Where the camera wants to be: the dead-zone focus plus the W / S look.
 func _desired_position() -> Vector2:
-	var p := _focus
+	# Keep the follow point inside the room first, then add the W / S look,
+	# so looking up still moves the view when the pigeon is on the floor
+	# (where the view is already pressed against the bottom of the room).
+	var p := _clamp_to_limits(_focus)
 	var pigeon := target as Pigeon
 	if pigeon:
 		p.y += pigeon.look * look_distance

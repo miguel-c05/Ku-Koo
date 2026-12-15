@@ -1,7 +1,7 @@
 @tool
 class_name InstructionPrompt
 extends Area2D
-## In-world instruction ("A / D  andar"). Appears when the pigeon enters the
+## In-world instruction ("A / D  to walk"). Appears when the pigeon enters the
 ## zone the first time the action is needed and fades once it is done; never
 ## shown again, except prompts marked [member show_every_time] (the coo).
 ## Placeholder lettering: a Label; later a hand-lettered sprite.
@@ -11,6 +11,7 @@ extends Area2D
 		text = value
 		if _label:
 			_label.text = value
+			_label.place(label_offset)
 ## The [signal Pigeon.action] that completes it (&"jump", &"peck", &"coo"...).
 @export var completed_by: StringName = &""
 @export var show_every_time: bool = false
@@ -27,27 +28,21 @@ extends Area2D
 @export var label_offset: Vector2 = Vector2(0, -60)
 @export var font_size: int = 18
 
-var _label: Label
+var _label: CloudText
 var _done: bool = false
 var _pigeon: Pigeon
 var _tween: Tween
 
 
 func _ready() -> void:
-	_label = Label.new()
+	_label = CloudText.new()
 	_label.text = text
-	_label.add_theme_font_size_override(&"font_size", font_size)
-	_label.add_theme_color_override(&"font_color", Color(1.0, 0.95, 0.82))
-	_label.add_theme_constant_override(&"outline_size", 6)
-	_label.add_theme_color_override(&"font_outline_color", Color(0.1, 0.07, 0.05, 0.9))
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.scale = Vector2(0.5, 0.5)
+	_label.set_style(font_size)
+	_label.base_scale = Vector2(0.5, 0.5)
 	add_child(_label, false, Node.INTERNAL_MODE_FRONT)
-	_label.reset_size()
-	_label.position = label_offset - Vector2(_label.size.x * 0.25, _label.size.y * 0.5)
+	_label.place(label_offset)
 	if Engine.is_editor_hint():
 		return
-	_label.modulate.a = 0.0
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = zone_size
@@ -101,11 +96,12 @@ func _on_action(action_name: StringName) -> void:
 		_fade(0.0, 0.8)
 
 
-func _fade(to: float, duration: float = 0.35) -> void:
-	if _tween:
-		_tween.kill()
-	_tween = create_tween()
-	_tween.tween_property(_label, "modulate:a", to, duration)
+## Drifts in like smoke when shown, thins away when no longer needed.
+func _fade(to: float, _duration: float = 0.35) -> void:
+	if to > 0.0:
+		_label.appear()
+	else:
+		_label.vanish()
 
 
 func _draw() -> void:

@@ -1,0 +1,1997 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/land_squash.gd" id="landsquash"]
+[ext_resource type="Script" uid="uid://taug5rj87nur" path="res://Scripts/World/actor.gd" id="actor"]
+[ext_resource type="Script" uid="uid://cm2d3lwmsf00s" path="res://Scripts/World/anchored_sprite.gd" id="anchored"]
+[ext_resource type="AudioStream" uid="uid://bjmnj2ulgoqtc" path="res://Assets/Audios/Placeholders/Level2/shutter_bang.wav" id="a_bang"]
+[ext_resource type="AudioStream" uid="uid://dafca8vwnms2b" path="res://Assets/Audios/Placeholders/Level2/broken_coo.wav" id="a_broken"]
+[ext_resource type="AudioStream" uid="uid://dlkpdnea8r1ne" path="res://Assets/Audios/Placeholders/Level2/cough.wav" id="a_cough"]
+[ext_resource type="AudioStream" uid="uid://drapaidvvd75a" path="res://Assets/Audios/Placeholders/Level2/frantic_flaps.wav" id="a_flaps"]
+[ext_resource type="AudioStream" uid="uid://htvd6gyeardo" path="res://Assets/Audios/Placeholders/Level2/gate_creak.wav" id="a_gate"]
+[ext_resource type="AudioStream" uid="uid://cwgypge4ddpdh" path="res://Assets/Audios/Placeholders/Level2/keys_jingle.wav" id="a_jingle"]
+[ext_resource type="AudioStream" uid="uid://dm4f2sholu0sx" path="res://Assets/Audios/Placeholders/Level2/lock_turn.wav" id="a_lock"]
+[ext_resource type="AudioStream" uid="uid://cibyw24v1pnqy" path="res://Assets/Audios/Placeholders/Level2/mud_step.wav" id="a_mud_step"]
+[ext_resource type="AudioStream" uid="uid://tretrpcf4fgq" path="res://Assets/Audios/Placeholders/Level2/plates_wobble.wav" id="a_plates"]
+[ext_resource type="AudioStream" uid="uid://drdortiyrhnja" path="res://Assets/Audios/Placeholders/Level2/gate_rattle.wav" id="a_rattle"]
+[ext_resource type="AudioStream" uid="uid://bke6hmf4pwvei" path="res://Assets/Audios/Placeholders/Level2/roof_crack.wav" id="a_roof"]
+[ext_resource type="AudioStream" uid="uid://bncew5nobwt2n" path="res://Assets/Audios/Placeholders/shutter_open.wav" id="a_shutter"]
+[ext_resource type="AudioStream" uid="uid://bwbsceektodok" path="res://Assets/Audios/Placeholders/Level2/mud_splash.wav" id="a_splash"]
+[ext_resource type="AudioStream" uid="uid://duoh78jj3oryy" path="res://Assets/Audios/Placeholders/Level2/pulley_squeak.wav" id="a_squeak"]
+[ext_resource type="AudioStream" uid="uid://bcrxl58h7kurk" path="res://Assets/Audios/Placeholders/Level2/washing.wav" id="a_wash"]
+[ext_resource type="Script" uid="uid://bsdhe333tqi5a" path="res://Scripts/World/placeholder_block.gd" id="block"]
+[ext_resource type="Script" uid="uid://csdd32doumyh6" path="res://Scripts/World/speech_bubble.gd" id="bubble"]
+[ext_resource type="Script" uid="uid://ddcvwuv7dsl28" path="res://Scripts/World/follow_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://Scenes/Level2/clog.tscn" id="clog"]
+[ext_resource type="Script" uid="uid://buvt2iuabr4dr" path="res://Scripts/Level1/swing_door.gd" id="door"]
+[ext_resource type="Script" uid="uid://bie6yui0kr1eu" path="res://Scripts/Level2/ilha_far_layer.gd" id="far"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/SrJoao/sr_joao_frames.tres" id="f_joao"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/SrJoao/sr_joao_window_frames.tres" id="f_joaowin"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/Neighbour/neighbour_frames.tres" id="f_neigh"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/PasserbyMan/passerby_man_frames.tres" id="f_pm"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/PasserbyWoman/passerby_woman_frames.tres" id="f_pw"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/TankWoman/tank_woman_frames.tres" id="f_tank"]
+[ext_resource type="Script" uid="uid://cw247asaow2jc" path="res://Scripts/Interaction/grab_interactable.gd" id="grab"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/demo_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://Scenes/Level2/keys.tscn" id="keys"]
+[ext_resource type="Script" uid="uid://c50ono8nl6fqu" path="res://Scripts/World/laundry_line.gd" id="laundry"]
+[ext_resource type="Script" uid="uid://beh74l6u1b5ef" path="res://Scripts/Level2/level_2_ilha.gd" id="level"]
+[ext_resource type="Script" uid="uid://cnolm7whibey4" path="res://Scripts/Interaction/coo_listener.gd" id="listener"]
+[ext_resource type="Script" uid="uid://cc77h8n5x5f6s" path="res://Scripts/World/wayfinding_marks.gd" id="marks"]
+[ext_resource type="Script" uid="uid://6o7nxytd8j5l" path="res://Scripts/Level2/mud_zone.gd" id="mud"]
+[ext_resource type="Script" uid="uid://lc3r4irgsl3h" path="res://Scripts/Level1/checkpoint_nest.gd" id="nest"]
+[ext_resource type="PackedScene" path="res://Scenes/World/partner_call.tscn" id="partner"]
+[ext_resource type="Script" uid="uid://b1alh5fb7emjj" path="res://Scripts/Level1/room_passage.gd" id="passage"]
+[ext_resource type="Script" uid="uid://oa5r5mkajyjg" path="res://Scripts/Level2/passerby.gd" id="passerby"]
+[ext_resource type="Script" uid="uid://ceeufjqmx7d68" path="res://Scripts/World/placeholder_art.gd" id="ph_art"]
+[ext_resource type="PackedScene" path="res://Scenes/Pigeon/pigeon.tscn" id="pigeon"]
+[ext_resource type="Script" uid="uid://b5qwehklahti8" path="res://Scripts/World/instruction_prompt.gd" id="prompt"]
+[ext_resource type="Script" uid="uid://b831rncb4ek51" path="res://Scripts/Interaction/item_receiver.gd" id="receiver"]
+[ext_resource type="Script" uid="uid://8h2ryvob5eny" path="res://Scripts/Level1/level_room.gd" id="room"]
+[ext_resource type="Script" uid="uid://5j1xww7w5ir6" path="res://Scripts/Level2/shutter_rope.gd" id="rope"]
+[ext_resource type="Script" uid="uid://d1lk404keyfep" path="res://Scripts/World/room_shade.gd" id="shade"]
+[ext_resource type="Script" uid="uid://bdcbf2ghjqigi" path="res://Scripts/Audio/event_sound.gd" id="sound"]
+[ext_resource type="Script" uid="uid://bhwo1q4j21uav" path="res://Scripts/UI/subtitles.gd" id="subs"]
+[ext_resource type="Script" uid="uid://82ph7mxqifp8" path="res://Scripts/Interaction/toggle_interactable.gd" id="toggle"]
+[ext_resource type="Script" uid="uid://dh02tmihdiocr" path="res://Scripts/World/trigger_zone.gd" id="trigger"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/rope_brown_knot.png" id="t_knot"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/stairs_steps.png" id="t_stairs_steps"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/stairs_rails.png" id="t_stairs_rails"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window_open.png" id="t_win_open"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/rope_brown_strip.png" id="t_rope"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/crate.png" id="t_crate"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/shelf_broken.png" id="t_shelfbroken"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_Normal.png" id="t_shutter_l1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/hook_eye.png" id="t_hook"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/pillar_post.png" id="t_post"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/FarLayer/greysky.png" id="t_skyclean"]
+[ext_resource type="Texture2D" uid="uid://im3rq7nie1ig" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_1.png" id="t_awn1"]
+[ext_resource type="Texture2D" uid="uid://bqpd5hvwhlbma" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_2.png" id="t_awn2"]
+[ext_resource type="Texture2D" uid="uid://su5yg0v6kbgr" path="res://Assets/Sprites/Level2/HouseFronts/balcony.png" id="t_balcony"]
+[ext_resource type="Texture2D" uid="uid://cb8a13mq3bop0" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
+[ext_resource type="Texture2D" uid="uid://dj50wpag5t6pv" path="res://Assets/Sprites/Level2/Ground/cobbles.png" id="t_cobbles"]
+[ext_resource type="Texture2D" uid="uid://cndpry6makrcl" path="res://Assets/Sprites/Level2/HouseFronts/Doors/door_2.png" id="t_door2"]
+[ext_resource type="Texture2D" uid="uid://b0hwqjeruymmq" path="res://Assets/Sprites/Level2/FarLayer/far_layer_painting.png" id="t_far"]
+[ext_resource type="Texture2D" uid="uid://c0li65uah5agw" path="res://Assets/Sprites/Level2/Effects/wayfinding_marks.png" id="t_feather"]
+[ext_resource type="Texture2D" uid="uid://cro6xvapbf7fa" path="res://Assets/Sprites/Level2/HouseFronts/gate.png" id="t_gate"]
+[ext_resource type="Texture2D" uid="uid://2iabnn2bvop8" path="res://Assets/Sprites/Level2/Rooms/hall_part.png" id="t_hallpart"]
+[ext_resource type="Texture2D" uid="uid://c0i3l8s1xpad2" path="res://Assets/Sprites/Level2/Ground/mud.png" id="t_mud"]
+[ext_resource type="Texture2D" uid="uid://btcwu30he1n86" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
+[ext_resource type="Texture2D" uid="uid://dqxc1nnpt0na2" path="res://Assets/Sprites/Level2/Ground/puddles.png" id="t_puddle"]
+[ext_resource type="Texture2D" uid="uid://6rjbe0cu0jcy" path="res://Assets/Sprites/Level2/Effects/roof_collapse.png" id="t_roofbroken"]
+[ext_resource type="Texture2D" uid="uid://ilcuv4y63x4p" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_room_b"]
+[ext_resource type="Texture2D" uid="uid://cw2rcdigglmtb" path="res://Assets/Sprites/Level2/Rooms/room_sr_j.png" id="t_room_joao"]
+[ext_resource type="Texture2D" uid="uid://7i72i6uqdq5m" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="t_shaft"]
+[ext_resource type="Texture2D" uid="uid://j06xtg3bcb4d" path="res://Assets/Sprites/Level2/HouseFronts/Signs/sign_2.png" id="t_sign2"]
+[ext_resource type="Texture2D" uid="uid://xcp3pwl5hfay" path="res://Assets/Sprites/Level2/HouseFronts/Sills/aacessorie1.png" id="t_sill1"]
+[ext_resource type="Texture2D" uid="uid://cvncwthly85xp" path="res://Assets/Sprites/Level2/HouseFronts/Sills/aacessorie3.png" id="t_sill3"]
+[ext_resource type="Texture2D" uid="uid://byfs48cxmw87h" path="res://Assets/Sprites/Level2/HouseFronts/stairs.png" id="t_stairs"]
+[ext_resource type="Texture2D" uid="uid://clp2ivjtqusnv" path="res://Assets/Sprites/Level2/Effects/florest_steam.png" id="t_steam"]
+[ext_resource type="Texture2D" uid="uid://dtmrhx1in0ist" path="res://Assets/Sprites/Level2/Ground/steps.png" id="t_steps"]
+[ext_resource type="Texture2D" uid="uid://dlsykgaiasg2x" path="res://Assets/Sprites/Level2/HouseFronts/tank_details.png" id="t_tank"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="t_tile"]
+[ext_resource type="Texture2D" uid="uid://b0c0hprxtf2tk" path="res://Assets/Sprites/Level2/HouseFronts/toilet.png" id="t_toilet"]
+[ext_resource type="Texture2D" uid="uid://s122aefcnu7d" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_1.png" id="t_wall1"]
+[ext_resource type="Texture2D" uid="uid://biynw0v2fwy83" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_2.png" id="t_wall2"]
+[ext_resource type="Texture2D" uid="uid://drwfy2puoagtv" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_3.png" id="t_wall3"]
+[ext_resource type="Texture2D" uid="uid://ca325yuhwf5aj" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_4.png" id="t_wall4"]
+[ext_resource type="Texture2D" uid="uid://coubgu87nxwoq" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window1.png" id="t_win1"]
+[ext_resource type="Texture2D" uid="uid://cl82gw2yv8qr6" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window2.png" id="t_win2"]
+[ext_resource type="Texture2D" uid="uid://drty62ces5ine" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window3.png" id="t_win3"]
+[ext_resource type="Texture2D" uid="uid://d080moy4rsnff" path="res://Assets/Sprites/Pigeon/Wingscut/broken_wings.png" id="t_wings"]
+[ext_resource type="Script" uid="uid://c87kg7fpy2qqj" path="res://Scripts/Level2/wobbly_stack.gd" id="wobbly"]
+
+[ext_resource type="Script" path="res://Scripts/World/light_glow.gd" id="lightglow"]
+[ext_resource type="Shader" path="res://Scripts/World/color_grade.gdshader" id="grade_sh"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Doors/door_1.png" id="t_door1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Signs/sign_1.png" id="t_sign1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/bucket_light.png" id="t_bucket"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Barrels_props.png" id="t_barrels"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Crates_props.png" id="t_crates"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Props/clay_pots.png" id="t_pots"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/interior_window_open.png" id="t_iwin"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/warm_light_pool_soft_01.png" id="t_pool"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Flies/fly_wings_01.png" id="t_fly1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Flies/fly_wings_02.png" id="t_fly2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Flies/fly_wings_03.png" id="t_fly3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/LightShaft/shaft_01.png" id="t_shaftf1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/LightShaft/shaft_02.png" id="t_shaftf2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/LightShaft/shaft_03.png" id="t_shaftf3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/LightShaft/shaft_04.png" id="t_shaftf4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/LightShaft/shaft_05.png" id="t_shaftf5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/LightShaft/shaft_06.png" id="t_shaftf6"]
+[ext_resource type="Script" path="res://Scripts/World/fly_swarm.gd" id="s_flies"]
+[ext_resource type="Script" path="res://Scripts/World/wisp.gd" id="s_wisp"]
+[ext_resource type="Script" path="res://Scripts/World/texture_cycle.gd" id="s_cycle"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(60, 60)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3"]
+radius = 16.0
+
+[sub_resource type="ShaderMaterial" id="grade_mat"]
+shader = ExtResource("grade_sh")
+shader_parameter/saturation = 0.68
+shader_parameter/contrast = 1.03
+shader_parameter/brightness = 1.0
+shader_parameter/tint = Color(0.94, 0.97, 1.04, 1)
+shader_parameter/vignette = 0.4
+shader_parameter/vignette_start = 0.45
+shader_parameter/vignette_color = Color(0.03, 0.03, 0.04, 1)
+
+[node name="Level2Ilha" type="Node2D" unique_id=1713651225 node_paths=PackedStringArray("lane_mud", "frantic_flaps_sound", "broken_coo_sound", "woman", "woman_rope", "woman_tank_spot", "woman_window_spot", "woman_hook_spot", "washing_sound", "demonstration_trigger", "demonstration_focus", "neighbour", "gate", "gate_trigger", "keys", "keys_glint", "keys_receiver", "gate_rattle_sound", "gate_open_sound", "lock_sound", "keys_jingle_sound", "neighbour_path", "joao_rope", "joao_at_window", "joao_window_lit", "hook_prompt", "window_passage", "room_light", "joao_indoors", "kitchen_window", "roof_trigger", "rotten_roof", "roof_art", "roof_sound", "roof_broken", "wings_cut_in", "pigeon", "camera", "partner", "first_nest", "fade", "end_label", "first_room", "woman_voice_from")]
+texture_filter = 2
+script = ExtResource("level")
+lane_mud = NodePath("Lane/Mud")
+frantic_flaps_sound = NodePath("Pigeon/FranticFlaps")
+broken_coo_sound = NodePath("Pigeon/BrokenCoo")
+woman = NodePath("Lane/Woman")
+woman_rope = NodePath("Lane/WomanWindow/Rope")
+woman_tank_spot = NodePath("Lane/Spots/WomanTank")
+woman_window_spot = NodePath("Lane/Spots/WomanWindow")
+woman_hook_spot = NodePath("Lane/Spots/WomanHook")
+washing_sound = NodePath("Lane/Woman/Washing")
+demonstration_trigger = NodePath("Lane/DemoTrigger")
+demonstration_focus = NodePath("Lane/Spots/DemoFocus")
+neighbour = NodePath("Lane/Neighbour")
+gate = NodePath("Lane/Gate")
+gate_trigger = NodePath("Lane/GateTrigger")
+keys = NodePath("Lane/Keys")
+keys_glint = NodePath("Lane/Keys/Glint")
+keys_receiver = NodePath("Lane/Neighbour/KeysReceiver")
+gate_rattle_sound = NodePath("Lane/Gate/Rattle")
+gate_open_sound = NodePath("Lane/Gate/Creak")
+lock_sound = NodePath("Lane/Gate/Lock")
+keys_jingle_sound = NodePath("Lane/Keys/Jingle")
+neighbour_path = NodePath("Lane/NeighbourPath")
+joao_rope = NodePath("Lane/JoaoWindow/Rope")
+joao_at_window = NodePath("Lane/JoaoWindow/JoaoAtWindow")
+joao_window_lit = NodePath("Lane/JoaoWindow/Shutter/Lit")
+hook_prompt = NodePath("Lane/PromptHook")
+window_passage = NodePath("Lane/JoaoWindow/Passage")
+room_light = NodePath("JoaoRoom/Daylight")
+joao_indoors = NodePath("JoaoRoom/SrJoao")
+kitchen_window = NodePath("Kitchen/Window")
+roof_trigger = NodePath("FactoryRoof/Collapse")
+rotten_roof = NodePath("FactoryRoof/Roof")
+roof_art = NodePath("FactoryRoof/RoofArt")
+roof_sound = NodePath("FactoryRoof/Crack")
+roof_broken = NodePath("FactoryRoof/RoofBroken")
+wings_cut_in = NodePath("WingsCutIn/Picture")
+pigeon = NodePath("Pigeon")
+camera = NodePath("FollowCamera")
+partner = NodePath("PartnerCall")
+first_nest = NodePath("Lane/BasketNest")
+fade = NodePath("Overlay/Fade")
+end_label = NodePath("Overlay/EndLabel")
+first_room = NodePath("Lane")
+woman_voice_from = NodePath("JoaoRoom/VoiceFromWindow")
+next_level = "res://Scenes/UI/main_menu.tscn"
+next_level_delay = 5.0
+
+[node name="SkyBack" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="SkyBack"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(0.74, 0.76, 0.8, 1)
+texture = ExtResource("t_skyclean")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FarLayer" type="Parallax2D" parent="." unique_id=642360700]
+z_index = -90
+scroll_scale = Vector2(0.35, 1)
+
+[node name="Painting" type="Sprite2D" parent="FarLayer" unique_id=403936472]
+modulate = Color(0.78, 0.78, 0.8, 1)
+position = Vector2(300, -810.8)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("t_far")
+centered = false
+
+[node name="LowShade" type="Polygon2D" parent="FarLayer"]
+polygon = PackedVector2Array(300, -480, 1760, -480, 1760, 20, 300, 20)
+vertex_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0.04, 0.04, 0.6, 0.05, 0.04, 0.04, 0.6)
+
+[node name="Lane" type="Node2D" parent="." unique_id=1151359587]
+modulate = Color(0.78, 0.77, 0.79, 1)
+script = ExtResource("room")
+room_size = Vector2(2390, 450)
+floor_depth = 410.0
+
+[node name="Facades" type="Node2D" parent="Lane" unique_id=819618921]
+z_index = -60
+
+[node name="Wall0" type="Sprite2D" parent="Lane/Facades" unique_id=1574746154]
+position = Vector2(40, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall1")
+centered = false
+
+[node name="Roof0" type="Sprite2D" parent="Lane/Facades" unique_id=537143819]
+region_rect = Rect2(0, 0, 413, 92)
+region_enabled = true
+z_index = 1
+position = Vector2(36.0, -305.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+
+[node name="Wall1" type="Sprite2D" parent="Lane/Facades" unique_id=619371072]
+position = Vector2(312, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall4")
+centered = false
+
+[node name="Upper1" type="Sprite2D" parent="Lane/Facades"]
+position = Vector2(312, -522)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+
+[node name="Roof1" type="Sprite2D" parent="Lane/Facades" unique_id=1697277631]
+region_rect = Rect2(0, 0, 413, 92)
+region_enabled = true
+z_index = 1
+position = Vector2(308.0, -559.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+
+[node name="Wall2" type="Sprite2D" parent="Lane/Facades" unique_id=1409040215]
+position = Vector2(584, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+
+[node name="Roof2" type="Sprite2D" parent="Lane/Facades" unique_id=533989716]
+region_rect = Rect2(0, 0, 413, 92)
+region_enabled = true
+z_index = 1
+position = Vector2(580.0, -305.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+
+[node name="Wall3" type="Sprite2D" parent="Lane/Facades" unique_id=261145170]
+position = Vector2(1000, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall2")
+centered = false
+
+[node name="Upper3" type="Sprite2D" parent="Lane/Facades"]
+position = Vector2(1000, -522)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+flip_h = true
+
+[node name="Roof3" type="Sprite2D" parent="Lane/Facades" unique_id=1225375919]
+region_rect = Rect2(0, 0, 413, 92)
+region_enabled = true
+z_index = 1
+position = Vector2(996.0, -559.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+
+[node name="Wall4" type="Sprite2D" parent="Lane/Facades" unique_id=228084399]
+position = Vector2(1272, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_wall3")
+centered = false
+
+[node name="Roof4" type="Sprite2D" parent="Lane/Facades" unique_id=2066555752]
+region_rect = Rect2(0, 0, 413, 92)
+region_enabled = true
+z_index = 1
+position = Vector2(1268.0, -305.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+
+[node name="Awning" type="Sprite2D" parent="Lane/Facades" unique_id=1708122343]
+z_index = 1
+position = Vector2(40, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_awn1")
+centered = false
+
+[node name="Sign" type="Sprite2D" parent="Lane/Facades" unique_id=645511945]
+z_index = 1
+position = Vector2(40, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_sign2")
+centered = false
+
+[node name="Sill0" type="Sprite2D" parent="Lane/Facades" unique_id=14601563]
+z_index = 1
+position = Vector2(584, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_sill1")
+centered = false
+
+[node name="Sill1" type="Sprite2D" parent="Lane/Facades" unique_id=1736031574]
+z_index = 1
+position = Vector2(312, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_sill3")
+centered = false
+
+[node name="Awning2" type="Sprite2D" parent="Lane/Facades" unique_id=791682646]
+z_index = 1
+position = Vector2(1000, -268)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("t_awn2")
+centered = false
+
+[node name="WomanHouse" type="Polygon2D" parent="Lane" unique_id=392153662]
+z_index = -60
+color = Color(0.39, 0.37, 0.34, 1)
+polygon = PackedVector2Array(860, 0, 1000, 0, 1000, -300, 860, -300)
+
+[node name="WomanHouseWall" type="Sprite2D" parent="Lane"]
+z_index = -60
+position = Vector2(860, -300)
+scale = Vector2(0.359, 2.73)
+texture = ExtResource("t_wall3")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 290, 390, 110)
+
+[node name="WomanHouseSoot" type="Polygon2D" parent="Lane" unique_id=69105518]
+visible = false
+z_index = -59
+color = Color(0.3, 0.28, 0.25, 1)
+polygon = PackedVector2Array(860, 0, 1000, 0, 1000, -40, 860, -40)
+
+[node name="JoaoHouse" type="Polygon2D" parent="Lane" unique_id=784667634]
+visible = false
+z_index = -60
+color = Color(0.4, 0.37, 0.33, 1)
+polygon = PackedVector2Array(1700, 0, 2440, 0, 2440, -420, 1700, -420)
+
+[node name="JoaoHouseWall" type="Sprite2D" parent="Lane"]
+modulate = Color(0.92, 0.9, 0.86, 1)
+z_index = -60
+position = Vector2(1700, -420)
+scale = Vector2(1.77, 3.82)
+texture = ExtResource("t_wall3")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 290, 390, 110)
+
+[node name="JoaoRoof0" type="Sprite2D" parent="Lane"]
+z_index = -59
+position = Vector2(1680.0, -474.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="JoaoRoof1" type="Sprite2D" parent="Lane"]
+z_index = -59
+position = Vector2(1910.0, -474.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="JoaoRoof2" type="Sprite2D" parent="Lane"]
+z_index = -59
+position = Vector2(2140.0, -474.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="JoaoHouseSoot" type="Polygon2D" parent="Lane" unique_id=769549862]
+visible = false
+z_index = -59
+color = Color(0.31, 0.28, 0.25, 1)
+polygon = PackedVector2Array(1700, 0, 2440, 0, 2440, -40, 1700, -40)
+
+[node name="JoaoGroundDoor" type="Sprite2D" parent="Lane" unique_id=738861570]
+z_index = -58
+position = Vector2(2160.92, -162.99)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("t_door2")
+centered = false
+
+[node name="JoaoGroundWindow" type="Sprite2D" parent="Lane" unique_id=1899371329]
+z_index = -58
+position = Vector2(1798.4, -247.2)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t_win1")
+centered = false
+
+[node name="BalconyShadow" type="Polygon2D" parent="Lane" unique_id=42947036]
+z_index = -57
+color = Color(0, 0, 0, 0.18)
+polygon = PackedVector2Array(1878.7, -238, 2440, -238, 2440, -200, 1878.7, -200)
+
+[node name="YardWall" type="Polygon2D" parent="Lane" unique_id=855503964]
+z_index = -61
+color = Color(0.35, 0.33, 0.3, 1)
+polygon = PackedVector2Array(1395, 0, 1700, 0, 1700, -300, 1395, -300)
+
+[node name="YardWallStone" type="Sprite2D" parent="Lane"]
+modulate = Color(0.72, 0.7, 0.68, 1)
+z_index = -61
+position = Vector2(1395, -300)
+scale = Vector2(0.782, 0.82)
+texture = ExtResource("t_wall4")
+centered = false
+region_enabled = true
+region_rect = Rect2(12, 23, 390, 366)
+
+[node name="ButcheryFront" type="Polygon2D" parent="Lane" unique_id=356688492]
+z_index = -58
+color = Color(0.3, 0.27, 0.24, 1)
+polygon = PackedVector2Array(-60, 0, 40, 0, 40, -330, -60, -330)
+
+[node name="ButcheryWall" type="Sprite2D" parent="Lane"]
+modulate = Color(0.8, 0.76, 0.72, 1)
+z_index = -58
+position = Vector2(0, -336)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("t_wall4")
+centered = false
+region_enabled = true
+region_rect = Rect2(12, 23, 45, 378)
+
+[node name="ButcheryWallLeft" type="Sprite2D" parent="Lane"]
+modulate = Color(0.8, 0.76, 0.72, 1)
+z_index = -58
+position = Vector2(-40, -336)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("t_wall4")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(12, 23, 45, 378)
+
+[node name="ButcheryRoof" type="Sprite2D" parent="Lane"]
+z_index = -57
+position = Vector2(-50.0, -390.6)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t_tile")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 140, 92)
+
+[node name="ButcheryShutter" type="Sprite2D" parent="Lane"]
+modulate = Color(0.85, 0.8, 0.75, 1)
+z_index = -51
+position = Vector2(37, -262)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("t_win2")
+centered = false
+region_enabled = true
+region_rect = Rect2(238, 120, 16, 212)
+
+[node name="ButcherySillArt" type="Sprite2D" parent="Lane"]
+z_index = -50
+position = Vector2(28, -171)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("t_sill3")
+centered = false
+region_enabled = true
+region_rect = Rect2(246, 284, 132, 60)
+
+[node name="ButcherySill" type="AnimatableBody2D" parent="Lane"]
+position = Vector2(28, -168)
+script = ExtResource("block")
+size = Vector2(55, 4)
+show_placeholder = false
+one_way = true
+
+[node name="Laundry1" type="Node2D" parent="Lane" unique_id=310032287]
+z_index = -50
+position = Vector2(120, -250)
+script = ExtResource("laundry")
+length = 300.0
+random_seed = 2
+palette = PackedColorArray(0.72, 0.7, 0.64, 1, 0.55, 0.56, 0.58, 1, 0.62, 0.55, 0.46, 1, 0.48, 0.46, 0.5, 1, 0.66, 0.62, 0.52, 1)
+
+[node name="CooListener" type="Node2D" parent="Lane/Laundry1"]
+position = Vector2(150, 10)
+script = ExtResource("listener")
+
+[node name="Laundry2" type="Node2D" parent="Lane" unique_id=1594695025]
+z_index = -50
+position = Vector2(520, -262)
+script = ExtResource("laundry")
+length = 320.0
+random_seed = 8
+palette = PackedColorArray(0.72, 0.7, 0.64, 1, 0.55, 0.56, 0.58, 1, 0.62, 0.55, 0.46, 1, 0.48, 0.46, 0.5, 1, 0.66, 0.62, 0.52, 1)
+
+[node name="CooListener" type="Node2D" parent="Lane/Laundry2"]
+position = Vector2(150, 10)
+script = ExtResource("listener")
+
+[node name="Laundry3" type="Node2D" parent="Lane" unique_id=1561902131]
+z_index = -50
+position = Vector2(1020, -290)
+script = ExtResource("laundry")
+length = 330.0
+cloths = 5
+random_seed = 13
+palette = PackedColorArray(0.72, 0.7, 0.64, 1, 0.55, 0.56, 0.58, 1, 0.62, 0.55, 0.46, 1, 0.48, 0.46, 0.5, 1, 0.66, 0.62, 0.52, 1)
+
+[node name="CooListener" type="Node2D" parent="Lane/Laundry3"]
+position = Vector2(150, 10)
+script = ExtResource("listener")
+
+[node name="LaundryFG" type="Node2D" parent="Lane" unique_id=136218422]
+modulate = Color(0.55, 0.53, 0.5, 1)
+z_index = 30
+position = Vector2(640, -395)
+script = ExtResource("laundry")
+length = 380.0
+sag = 30.0
+cloths = 5
+random_seed = 4
+palette = PackedColorArray(0.72, 0.7, 0.64, 1, 0.55, 0.56, 0.58, 1, 0.62, 0.55, 0.46, 1, 0.48, 0.46, 0.5, 1, 0.66, 0.62, 0.52, 1)
+
+[node name="LaundryFG2" type="Node2D" parent="Lane" unique_id=2104347945]
+modulate = Color(0.55, 0.53, 0.5, 1)
+z_index = 30
+position = Vector2(1960, -405)
+script = ExtResource("laundry")
+length = 300.0
+sag = 18.0
+cloths = 4
+random_seed = 17
+palette = PackedColorArray(0.72, 0.7, 0.64, 1, 0.55, 0.56, 0.58, 1, 0.62, 0.55, 0.46, 1, 0.48, 0.46, 0.5, 1, 0.66, 0.62, 0.52, 1)
+
+[node name="Ground" type="AnimatableBody2D" parent="Lane" unique_id=237614191 groups=["ground_floor"]]
+position = Vector2(-60, 0)
+script = ExtResource("block")
+size = Vector2(2560, 60)
+color = Color(0.27, 0.21, 0.15, 1)
+show_placeholder = false
+
+[node name="Cobbles" type="Polygon2D" parent="Lane" unique_id=1879686498]
+z_index = -2
+texture_repeat = 2
+texture = ExtResource("t_cobbles")
+texture_scale = Vector2(9, 9)
+polygon = PackedVector2Array(-60, 0, 2500, 0, 2500, 60, -60, 60)
+
+[node name="LeftWall" type="AnimatableBody2D" parent="Lane" unique_id=609520058]
+position = Vector2(-60, -460)
+script = ExtResource("block")
+size = Vector2(60, 460)
+show_placeholder = false
+
+[node name="RightWall" type="AnimatableBody2D" parent="Lane" unique_id=714431867]
+position = Vector2(2390, -460)
+script = ExtResource("block")
+size = Vector2(60, 460)
+show_placeholder = false
+
+[node name="Sky" type="AnimatableBody2D" parent="Lane" unique_id=1212270333]
+position = Vector2(-60, -470)
+script = ExtResource("block")
+size = Vector2(2560, 20)
+show_placeholder = false
+
+[node name="Mud" type="Area2D" parent="Lane" unique_id=1974869942 node_paths=PackedStringArray("splash_sound")]
+position = Vector2(0, -30)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("mud")
+size = Vector2(1395, 30)
+splash_sound = NodePath("Splash")
+
+[node name="Step" type="AudioStreamPlayer2D" parent="Lane/Mud" unique_id=1468798068]
+stream = ExtResource("a_mud_step")
+volume_db = -6.0
+script = ExtResource("sound")
+base_pitch = 1.75
+
+[node name="Splash" type="AudioStreamPlayer2D" parent="Lane/Mud" unique_id=354909815]
+stream = ExtResource("a_splash")
+script = ExtResource("sound")
+
+[node name="MudDecal0" type="Sprite2D" parent="Lane" unique_id=401618324]
+z_index = -1
+position = Vector2(96.8, -10)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("t_mud")
+centered = false
+
+[node name="MudDecal1" type="Sprite2D" parent="Lane" unique_id=750642828]
+z_index = -1
+position = Vector2(416.8, -10)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("t_mud")
+centered = false
+
+[node name="MudDecal2" type="Sprite2D" parent="Lane" unique_id=247041785]
+z_index = -1
+position = Vector2(826.8, -10)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("t_mud")
+centered = false
+
+[node name="PuddleDecal0" type="Sprite2D" parent="Lane" unique_id=95425340]
+z_index = -1
+position = Vector2(267.96, -9)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("t_puddle")
+centered = false
+
+[node name="PuddleDecal1" type="Sprite2D" parent="Lane" unique_id=560597667]
+z_index = -1
+position = Vector2(665.36, -8)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("t_puddle")
+centered = false
+
+[node name="PuddleDecal2" type="Sprite2D" parent="Lane" unique_id=642909692]
+z_index = -1
+position = Vector2(1213.04, -10)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("t_puddle")
+centered = false
+
+[node name="Footprints0" type="Sprite2D" parent="Lane" unique_id=1300684815]
+z_index = -1
+position = Vector2(560, -6)
+scale = Vector2(0.09, 0.05)
+texture = ExtResource("t_steps")
+centered = false
+
+[node name="Footprints1" type="Sprite2D" parent="Lane" unique_id=2062116835]
+z_index = -1
+position = Vector2(1010, -6)
+scale = Vector2(0.09, 0.05)
+texture = ExtResource("t_steps")
+centered = false
+
+[node name="PuddleSplash1" type="Area2D" parent="Lane" unique_id=1281294879]
+position = Vector2(300, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger")
+zone_size = Vector2(41.6, 10)
+one_shot = false
+
+[node name="PuddleSplash2" type="Area2D" parent="Lane" unique_id=436853527]
+position = Vector2(690, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger")
+zone_size = Vector2(32, 10)
+one_shot = false
+
+[node name="PuddleSplash3" type="Area2D" parent="Lane" unique_id=2115640151]
+position = Vector2(1250, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger")
+zone_size = Vector2(48, 10)
+one_shot = false
+
+[node name="Basket" type="Sprite2D" parent="Lane" unique_id=919800800]
+z_index = -5
+position = Vector2(410.97, -31.13)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t_basket")
+centered = false
+
+[node name="BasketTop" type="AnimatableBody2D" parent="Lane" unique_id=1179182642]
+position = Vector2(414, -29)
+script = ExtResource("block")
+size = Vector2(32, 4)
+show_placeholder = false
+one_way = true
+
+[node name="BasketNest" type="Area2D" parent="Lane" unique_id=1809015310]
+position = Vector2(430, -22)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("nest")
+zone_size = Vector2(60, 60)
+zone_offset = Vector2(0, 22)
+texture = ExtResource("t_nest_drive")
+texture_scale = 0.075
+
+[node name="PasserbyWoman" type="Node2D" parent="Lane" unique_id=83489290 node_paths=PackedStringArray("pigeon", "bubble", "sprite", "voice")]
+z_index = -20
+position = Vector2(200, 0)
+script = ExtResource("passerby")
+pigeon = NodePath("../../Pigeon")
+left_x = 90.0
+right_x = 720.0
+bubble = NodePath("Bubble")
+sprite = NodePath("Sprite2D")
+voice = NodePath("Voice")
+walk_speed = 38.0
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Lane/PasserbyWoman" unique_id=1166507398]
+scale = Vector2(0.69, 0.69)
+sprite_frames = ExtResource("f_pw")
+animation = &"idle"
+centered = false
+offset = Vector2(-250, -273)
+script = ExtResource("anchored")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="Lane/PasserbyWoman" unique_id=1679935223]
+position = Vector2(0, -150)
+stream = ExtResource("a_cough")
+script = ExtResource("sound")
+
+[node name="Bubble" type="Label" parent="Lane/PasserbyWoman" unique_id=1204449918]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("bubble")
+anchor = Vector2(0, -190)
+
+[node name="CooListener" type="Node2D" parent="Lane/PasserbyWoman" unique_id=254684922]
+position = Vector2(0, -120)
+script = ExtResource("listener")
+
+[node name="PasserbyMan" type="Node2D" parent="Lane" unique_id=2114737568 node_paths=PackedStringArray("pigeon", "bubble", "sprite", "voice")]
+z_index = -20
+position = Vector2(1180, 0)
+script = ExtResource("passerby")
+pigeon = NodePath("../../Pigeon")
+left_x = 560.0
+right_x = 1300.0
+bubble = NodePath("Bubble")
+sprite = NodePath("Sprite2D")
+voice = NodePath("Voice")
+walk_speed = 38.0
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Lane/PasserbyMan" unique_id=2045086617]
+scale = Vector2(0.74, 0.74)
+sprite_frames = ExtResource("f_pm")
+animation = &"idle"
+centered = false
+offset = Vector2(-305, -273)
+script = ExtResource("anchored")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="Lane/PasserbyMan" unique_id=1791777684]
+position = Vector2(0, -150)
+stream = ExtResource("a_cough")
+script = ExtResource("sound")
+
+[node name="Bubble" type="Label" parent="Lane/PasserbyMan" unique_id=710748725]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("bubble")
+anchor = Vector2(0, -190)
+
+[node name="CooListener" type="Node2D" parent="Lane/PasserbyMan" unique_id=317798924]
+position = Vector2(0, -120)
+script = ExtResource("listener")
+
+[node name="Tank" type="Sprite2D" parent="Lane" unique_id=1145132454]
+z_index = -10
+position = Vector2(733.25, -547.1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("t_tank")
+centered = false
+
+[node name="TankTop" type="AnimatableBody2D" parent="Lane" unique_id=1232328156]
+position = Vector2(1005, -67.5)
+script = ExtResource("block")
+size = Vector2(160, 4)
+show_placeholder = false
+one_way = true
+
+[node name="ClogStop" type="AnimatableBody2D" parent="Lane" unique_id=2089008765]
+position = Vector2(1000, -60)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("block")
+size = Vector2(6, 60)
+show_placeholder = false
+
+[node name="Woman" type="Node2D" parent="Lane" unique_id=288779789 node_paths=PackedStringArray("sprite", "voice")]
+coo_lines = PackedStringArray("Olha, um pombo.", "Look, a pigeon.", "Pobrezinho...", "Poor little thing...", "Vai, vai.", "Go on, go on.")
+z_index = -15
+position = Vector2(1075, 0)
+script = ExtResource("actor")
+sprite = NodePath("Sprite2D")
+voice = NodePath("Voice")
+speaker_name = "Vizinha"
+
+[node name="CooListener" type="Node2D" parent="Lane/Woman"]
+position = Vector2(0, -120)
+script = ExtResource("listener")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Lane/Woman" unique_id=93647216]
+scale = Vector2(0.24, 0.24)
+sprite_frames = ExtResource("f_tank")
+animation = &"idle"
+centered = false
+offset = Vector2(-942, -905)
+script = ExtResource("anchored")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="Lane/Woman" unique_id=1913639970]
+position = Vector2(0, -150)
+stream = ExtResource("a_cough")
+script = ExtResource("sound")
+
+[node name="Washing" type="AudioStreamPlayer2D" parent="Lane/Woman" unique_id=365042637]
+position = Vector2(0, -60)
+stream = ExtResource("a_wash")
+volume_db = -8.0
+script = ExtResource("sound")
+
+[node name="WomanWindow" type="Node2D" parent="Lane" unique_id=1077010215]
+z_index = -55
+
+[node name="Frame" type="Sprite2D" parent="Lane/WomanWindow" unique_id=1691332594]
+position = Vector2(697.2, -344.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("t_win1")
+centered = false
+
+[node name="Shutter" type="Sprite2D" parent="Lane/WomanWindow" unique_id=1601745180]
+position = Vector2(775.2, -292)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("t_win2")
+centered = false
+
+[node name="Pulley" type="Marker2D" parent="Lane/WomanWindow" unique_id=1365009301]
+position = Vector2(940.2, -228.75)
+
+[node name="Hook" type="Sprite2D" parent="Lane/WomanWindow"]
+position = Vector2(865.5, -102.8)
+scale = Vector2(0.115, 0.115)
+texture = ExtResource("t_hook")
+centered = false
+
+[node name="HookPoint" type="Marker2D" parent="Lane/WomanWindow" unique_id=1622754488]
+position = Vector2(872, -87)
+
+[node name="Rope" type="CharacterBody2D" parent="Lane/WomanWindow" unique_id=1280361180 node_paths=PackedStringArray("shutter", "pulley", "hook", "squeak_sound")]
+position = Vector2(932, -80)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("rope")
+rope_texture = ExtResource("t_rope")
+rope_knot = ExtResource("t_knot")
+knot_height = 16.0
+shutter = NodePath("../Shutter")
+shutter_top_offset = 77.0
+pulley = NodePath("../Pulley")
+hook = NodePath("../HookPoint")
+rise_height = 82.0
+pull_distance = 60.0
+squeak_sound = NodePath("Squeak")
+
+[node name="Squeak" type="AudioStreamPlayer2D" parent="Lane/WomanWindow/Rope" unique_id=160264816]
+stream = ExtResource("a_squeak")
+script = ExtResource("sound")
+
+[node name="Spots" type="Node2D" parent="Lane" unique_id=1955285611]
+
+[node name="WomanTank" type="Marker2D" parent="Lane/Spots" unique_id=1653812349]
+position = Vector2(1075, 0)
+
+[node name="WomanWindow" type="Marker2D" parent="Lane/Spots" unique_id=2101700649]
+position = Vector2(938, 0)
+
+[node name="WomanHook" type="Marker2D" parent="Lane/Spots" unique_id=1838095316]
+position = Vector2(880, 0)
+
+[node name="DemoFocus" type="Marker2D" parent="Lane/Spots" unique_id=1123824286]
+position = Vector2(980, -170)
+
+[node name="DemoTrigger" type="Area2D" parent="Lane" unique_id=21719874]
+position = Vector2(1050, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger")
+zone_size = Vector2(110, 140)
+
+[node name="Clog" parent="Lane" unique_id=530952191 instance=ExtResource("clog")]
+position = Vector2(770, 0)
+
+[node name="Shed" type="Sprite2D" parent="Lane" unique_id=189376537]
+z_index = -12
+position = Vector2(521.84, -596.97)
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("t_toilet")
+centered = false
+
+[node name="TapTop" type="AnimatableBody2D" parent="Lane"]
+position = Vector2(1066, -113)
+script = ExtResource("block")
+size = Vector2(33, 4)
+show_placeholder = false
+one_way = true
+
+[node name="ShedRoof" type="StaticBody2D" parent="Lane"]
+
+[node name="Slopes" type="CollisionPolygon2D" parent="Lane/ShedRoof"]
+polygon = PackedVector2Array(1118, -196, 1201, -264, 1285, -196, 1201, -252)
+one_way_collision = true
+
+[node name="PromptFlap" type="Area2D" parent="Lane"]
+z_index = 50
+position = Vector2(1082, -113)
+script = ExtResource("prompt")
+text = "jump, then Space again in the air to flap"
+zone_size = Vector2(80, 60)
+label_offset = Vector2(0, -95)
+
+[node name="RoofMarks" type="Node2D" parent="Lane" unique_id=2107736750]
+z_index = -4
+position = Vector2(1135, -186)
+script = ExtResource("marks")
+width = 70.0
+random_seed = 9
+feather_texture = ExtResource("t_feather")
+feather_scale = 0.04
+
+[node name="Keys" parent="Lane" unique_id=848299123 instance=ExtResource("keys")]
+position = Vector2(1255, -219)
+
+[node name="Jingle" type="AudioStreamPlayer2D" parent="Lane/Keys" unique_id=111171392]
+stream = ExtResource("a_jingle")
+script = ExtResource("sound")
+
+[node name="Neighbour" type="Node2D" parent="Lane" unique_id=564596974 node_paths=PackedStringArray("sprite", "voice")]
+coo_lines = PackedStringArray("Hm? Quem está aí?", "Hm? Who's there?", "Pombos...", "Pigeons...", "Agora não, pombo.", "Not now, pigeon.")
+z_index = -14
+position = Vector2(1372, 0)
+script = ExtResource("actor")
+sprite = NodePath("Sprite2D")
+voice = NodePath("Voice")
+speaker_name = "Vizinho"
+
+[node name="CooListener" type="Node2D" parent="Lane/Neighbour"]
+position = Vector2(0, -120)
+script = ExtResource("listener")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Lane/Neighbour" unique_id=234380971]
+scale = Vector2(0.49, 0.49)
+sprite_frames = ExtResource("f_neigh")
+animation = &"idle"
+centered = false
+offset = Vector2(-581, -946)
+script = ExtResource("anchored")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="Lane/Neighbour" unique_id=1418029317]
+position = Vector2(0, -150)
+stream = ExtResource("a_cough")
+script = ExtResource("sound")
+
+[node name="KeysReceiver" type="Area2D" parent="Lane/Neighbour" unique_id=2032734507]
+position = Vector2(0, -10)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("receiver")
+accepted_item_id = &"keys"
+prompt = "give the keys"
+marker_offset = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lane/Neighbour/KeysReceiver" unique_id=108759722]
+shape = SubResource("RectangleShape2D_4")
+
+[node name="GateTrigger" type="Area2D" parent="Lane" unique_id=432281664]
+position = Vector2(1360, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger")
+zone_size = Vector2(110, 120)
+
+[node name="GateWall" type="AnimatableBody2D" parent="Lane" unique_id=1586709507]
+position = Vector2(1414, -300)
+script = ExtResource("block")
+size = Vector2(24, 160)
+show_placeholder = false
+
+[node name="GateArt" type="Node2D" parent="Lane" unique_id=1121999755]
+z_index = -7
+position = Vector2(1413.92, -150.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Lane/GateArt" unique_id=713619480]
+position = Vector2(-53.65, -120.35)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("t_gate")
+centered = false
+
+[node name="Gate" type="AnimatableBody2D" parent="Lane" unique_id=765778663 node_paths=PackedStringArray("visual")]
+position = Vector2(1418, -140)
+script = ExtResource("door")
+open_time = 1.0
+visual = NodePath("../GateArt")
+size = Vector2(16, 140)
+show_placeholder = false
+
+[node name="Rattle" type="AudioStreamPlayer2D" parent="Lane/Gate" unique_id=1118761523]
+position = Vector2(0, 70)
+stream = ExtResource("a_rattle")
+script = ExtResource("sound")
+
+[node name="Creak" type="AudioStreamPlayer2D" parent="Lane/Gate" unique_id=766787612]
+position = Vector2(0, 70)
+stream = ExtResource("a_gate")
+script = ExtResource("sound")
+
+[node name="Lock" type="AudioStreamPlayer2D" parent="Lane/Gate" unique_id=1520660450]
+position = Vector2(0, 70)
+stream = ExtResource("a_lock")
+script = ExtResource("sound")
+
+[node name="StairsArt" type="Sprite2D" parent="Lane" unique_id=1378586073]
+z_index = -9
+position = Vector2(958, -578.02)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("t_stairs_steps")
+centered = false
+
+[node name="StairsRails" type="Sprite2D" parent="Lane"]
+z_index = 5
+position = Vector2(958, -578.02)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("t_stairs_rails")
+centered = false
+
+[node name="Stairs" type="StaticBody2D" parent="Lane" unique_id=1249732194]
+position = Vector2(1420, 0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Lane/Stairs" unique_id=1077752803]
+polygon = PackedVector2Array(5, 0, 135, -46, 148, -55, 446, -240, 470, -258, 470, 0)
+
+[node name="NeighbourPath" type="Node2D" parent="Lane" unique_id=1325919543]
+
+[node name="P0" type="Marker2D" parent="Lane/NeighbourPath" unique_id=280120937]
+position = Vector2(1430, 0)
+
+[node name="P1" type="Marker2D" parent="Lane/NeighbourPath" unique_id=215111185]
+position = Vector2(1700, -138)
+
+[node name="P2" type="Marker2D" parent="Lane/NeighbourPath" unique_id=955272800]
+position = Vector2(1890, -258)
+
+[node name="P3" type="Marker2D" parent="Lane/NeighbourPath" unique_id=222533919]
+position = Vector2(2021.92, -258)
+
+[node name="Balcony" type="AnimatableBody2D" parent="Lane" unique_id=1693745273]
+position = Vector2(1890, -258)
+script = ExtResource("block")
+size = Vector2(500, 12)
+show_placeholder = false
+
+[node name="BalconyArt" type="Sprite2D" parent="Lane" unique_id=1868477146]
+z_index = -8
+position = Vector2(958, -578.02)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("t_balcony")
+centered = false
+
+[node name="BalconyRest" type="Sprite2D" parent="Lane"]
+z_index = -8
+position = Vector2(2160, -266.5)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("t_balcony")
+centered = false
+region_enabled = true
+region_rect = Rect2(1400, 472, 350, 156)
+
+[node name="BalconyMarks" type="Node2D" parent="Lane" unique_id=1191531356]
+z_index = -4
+position = Vector2(2140, -258)
+script = ExtResource("marks")
+feather = false
+random_seed = 4
+
+[node name="HookPost" type="Sprite2D" parent="Lane"]
+visible = false
+z_index = -7
+position = Vector2(2112, -308)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("t_post")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 58, 180)
+
+[node name="HookArt" type="Sprite2D" parent="Lane"]
+z_index = 6
+position = Vector2(2161, -318)
+flip_h = true
+scale = Vector2(0.115, 0.115)
+texture = ExtResource("t_hook")
+centered = false
+
+[node name="HookPoint" type="Marker2D" parent="Lane" unique_id=767034344]
+position = Vector2(2168, -302)
+
+[node name="JoaoWindow" type="Node2D" parent="Lane" unique_id=65844274]
+z_index = -55
+
+[node name="Frame" type="Sprite2D" parent="Lane/JoaoWindow" unique_id=865137519]
+position = Vector2(2082.2, -501.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("t_win1")
+centered = false
+
+[node name="JoaoAtWindow" type="Node2D" parent="Lane/JoaoWindow" unique_id=1581214561 node_paths=PackedStringArray("sprite", "voice")]
+visible = false
+z_index = 1
+position = Vector2(2330, -278)
+script = ExtResource("actor")
+sprite = NodePath("Sprite2D")
+voice = NodePath("Voice")
+speaker_name = "Sr. João"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Lane/JoaoWindow/JoaoAtWindow" unique_id=671493315]
+scale = Vector2(0.24, 0.24)
+sprite_frames = ExtResource("f_joaowin")
+animation = &"idle"
+centered = false
+offset = Vector2(-687, -623)
+script = ExtResource("anchored")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="Lane/JoaoWindow/JoaoAtWindow" unique_id=1637944078]
+position = Vector2(0, -150)
+stream = ExtResource("a_cough")
+script = ExtResource("sound")
+
+[node name="Shutter" type="Sprite2D" parent="Lane/JoaoWindow" unique_id=1778116068]
+position = Vector2(2160.2, -449)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("t_win2")
+centered = false
+
+[node name="Lit" type="Sprite2D" parent="Lane/JoaoWindow/Shutter" unique_id=1097505439]
+texture = ExtResource("t_win3")
+centered = false
+
+[node name="Pulley" type="Marker2D" parent="Lane/JoaoWindow" unique_id=190685756]
+position = Vector2(2325.2, -385.75)
+
+[node name="Rope" type="CharacterBody2D" parent="Lane/JoaoWindow" unique_id=1882581671 node_paths=PackedStringArray("shutter", "pulley", "hook", "bang_sound", "squeak_sound")]
+position = Vector2(2282, -259)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("rope")
+rope_texture = ExtResource("t_rope")
+rope_knot = ExtResource("t_knot")
+knot_height = 16.0
+shutter = NodePath("../Shutter")
+shutter_top_offset = 77.0
+pulley = NodePath("../Pulley")
+hook = NodePath("../../HookPoint")
+rise_height = 88.0
+pull_distance = 158.0
+bang_sound = NodePath("Bang")
+squeak_sound = NodePath("Squeak")
+
+[node name="Grab" type="Area2D" parent="Lane/JoaoWindow/Rope" unique_id=2116428696]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("grab")
+max_height_difference = 30.0
+prompt = "grab the rope"
+marker_offset = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lane/JoaoWindow/Rope/Grab" unique_id=616107490]
+shape = SubResource("CircleShape2D_2")
+
+[node name="Bang" type="AudioStreamPlayer2D" parent="Lane/JoaoWindow/Rope" unique_id=1956253729]
+position = Vector2(40, -60)
+stream = ExtResource("a_bang")
+script = ExtResource("sound")
+
+[node name="Squeak" type="AudioStreamPlayer2D" parent="Lane/JoaoWindow/Rope" unique_id=894540626]
+position = Vector2(40, -100)
+stream = ExtResource("a_squeak")
+script = ExtResource("sound")
+
+[node name="WindowMarks" type="Node2D" parent="Lane/JoaoWindow" unique_id=639185570]
+z_index = 60
+position = Vector2(2298, -264)
+script = ExtResource("marks")
+width = 56.0
+random_seed = 12
+feather_texture = ExtResource("t_feather")
+feather_scale = 0.04
+
+[node name="Passage" type="Area2D" parent="Lane/JoaoWindow" unique_id=1224234291 node_paths=PackedStringArray("entry")]
+position = Vector2(2342, -264)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("passage")
+entry = NodePath("../../../JoaoRoom/Entry")
+enabled = false
+zone_size = Vector2(40, 40)
+one_shot = false
+
+[node name="Sill" type="AnimatableBody2D" parent="Lane" unique_id=679699611]
+position = Vector2(2286, -264)
+script = ExtResource("block")
+size = Vector2(88, 4)
+show_placeholder = false
+one_way = true
+
+[node name="PromptHook" type="Area2D" parent="Lane" unique_id=811550034]
+z_index = 50
+position = Vector2(2190, -258)
+script = ExtResource("prompt")
+text = "take the rope to the hook and peck to tie it"
+active = false
+zone_size = Vector2(340, 90)
+label_offset = Vector2(0, -95)
+
+[node name="HouseBackdrop" type="Polygon2D" parent="."]
+z_index = -100
+color = Color(0.05, 0.04, 0.035, 1)
+polygon = PackedVector2Array(3900, -480, 6300, -480, 6300, 120, 3900, 120)
+
+[node name="JoaoRoom" type="Node2D" parent="." unique_id=1391179018]
+position = Vector2(4000, 0)
+script = ExtResource("room")
+room_size = Vector2(725.8, 408.2)
+floor_depth = 360.99
+segment = 1
+
+[node name="Painting" type="Sprite2D" parent="JoaoRoom" unique_id=830700344]
+z_index = -50
+position = Vector2(0, -360.99)
+scale = Vector2(0.378, 0.378)
+texture = ExtResource("t_room_joao")
+centered = false
+
+[node name="Bed" type="Sprite2D" parent="JoaoRoom"]
+z_index = -49
+position = Vector2(118, 2)
+scale = Vector2(0.378, 0.378)
+texture = ExtResource("t_room_joao")
+centered = false
+offset = Vector2(0, -487)
+region_enabled = true
+region_rect = Rect2(312, 473, 556, 487)
+
+[node name="Squash" type="Node" parent="JoaoRoom/Bed" node_paths=PackedStringArray("pigeon", "platform")]
+script = ExtResource("landsquash")
+pigeon = NodePath("../../../Pigeon")
+platform = NodePath("../../BedTop")
+amount = 0.04
+
+[node name="Shade" type="Node2D" parent="JoaoRoom"]
+z_index = 40
+position = Vector2(-22, -380.99)
+script = ExtResource("shade")
+size = Vector2(770, 450)
+feather = 110.0
+
+[node name="HallPost" type="Sprite2D" parent="JoaoRoom" unique_id=26344319]
+z_index = 25
+position = Vector2(96, -360.99)
+modulate = Color(0.3, 0.25, 0.22, 1)
+scale = Vector2(0.38, 0.47)
+texture = ExtResource("t_hallpart")
+centered = false
+
+[node name="Floor" type="AnimatableBody2D" parent="JoaoRoom" unique_id=272368423 groups=["ground_floor"]]
+position = Vector2(-20, 0)
+script = ExtResource("block")
+size = Vector2(765.8, 60)
+show_placeholder = false
+
+[node name="Ceiling" type="AnimatableBody2D" parent="JoaoRoom" unique_id=1803695618]
+position = Vector2(-20, -400.99)
+script = ExtResource("block")
+size = Vector2(765.8, 40)
+show_placeholder = false
+
+[node name="LeftWall" type="AnimatableBody2D" parent="JoaoRoom" unique_id=1505939079]
+position = Vector2(-40, -400.99)
+script = ExtResource("block")
+size = Vector2(44, 400.99)
+show_placeholder = false
+
+[node name="Window" type="Sprite2D" parent="JoaoRoom"]
+z_index = -45
+position = Vector2(8, -267)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("t_iwin")
+centered = false
+
+[node name="WindowSill" type="Sprite2D" parent="JoaoRoom"]
+visible = false
+z_index = -44
+position = Vector2(10, -122)
+scale = Vector2(0.81, 0.5)
+texture = ExtResource("t_sill3")
+centered = false
+region_enabled = true
+region_rect = Rect2(246, 284, 132, 60)
+
+[node name="VoiceFromWindow" type="Marker2D" parent="JoaoRoom"]
+position = Vector2(64, -254)
+
+[node name="InsideSill" type="AnimatableBody2D" parent="JoaoRoom" unique_id=250245231]
+position = Vector2(12, -118)
+script = ExtResource("block")
+size = Vector2(104, 4)
+show_placeholder = false
+one_way = true
+
+[node name="Entry" type="Marker2D" parent="JoaoRoom" unique_id=70447090]
+position = Vector2(80, -120)
+
+[node name="SillNest" type="Area2D" parent="JoaoRoom" unique_id=1478011694]
+z_index = -44
+position = Vector2(62, -118)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("nest")
+texture = ExtResource("t_nest_drive")
+texture_scale = 0.07
+
+[node name="SillMarks" type="Node2D" parent="JoaoRoom" unique_id=874552215]
+z_index = -4
+position = Vector2(80, -118)
+script = ExtResource("marks")
+width = 30.0
+feather = false
+random_seed = 6
+
+[node name="Daylight" type="Node2D" parent="JoaoRoom" unique_id=1242074588]
+z_index = -30
+
+[node name="Shaft" type="Sprite2D" parent="JoaoRoom/Daylight"]
+modulate = Color(0.85, 0.9, 1, 0.3)
+material = SubResource("Mat_add")
+position = Vector2(-35, -251)
+rotation = -0.96
+scale = Vector2(0.27, 0.45)
+texture = ExtResource("t_shaft")
+centered = false
+offset = Vector2(-256, 0)
+script = ExtResource("s_cycle")
+frames = Array[Texture2D]([ExtResource("t_shaftf1"), ExtResource("t_shaftf2"), ExtResource("t_shaftf3"), ExtResource("t_shaftf4"), ExtResource("t_shaftf5"), ExtResource("t_shaftf6")])
+fps = 2.0
+
+[node name="Breathe" type="Node" parent="JoaoRoom/Daylight/Shaft"]
+script = ExtResource("lightglow")
+strength = 0.12
+
+[node name="BedTop" type="AnimatableBody2D" parent="JoaoRoom" unique_id=447917499]
+position = Vector2(128, -96)
+script = ExtResource("block")
+size = Vector2(190, 4)
+show_placeholder = false
+one_way = true
+
+[node name="CrateTop" type="AnimatableBody2D" parent="JoaoRoom" unique_id=1767262067]
+position = Vector2(338.69, -68.8)
+script = ExtResource("block")
+size = Vector2(69.55, 4)
+show_placeholder = false
+one_way = true
+
+[node name="ChairTop" type="AnimatableBody2D" parent="JoaoRoom" unique_id=1749531226]
+position = Vector2(412.02, -91.85)
+script = ExtResource("block")
+size = Vector2(88.83, 4)
+show_placeholder = false
+one_way = true
+
+[node name="SrJoao" type="Node2D" parent="JoaoRoom" unique_id=673284807 node_paths=PackedStringArray("sprite", "voice")]
+coo_lines = PackedStringArray("Pombos, outra vez...", "Pigeons, again...", "Hm...", "Hm...")
+coo_turns = false
+coo_coughs = true
+coo_cooldown = 6.0
+z_index = 10
+position = Vector2(150, -86)
+script = ExtResource("actor")
+sprite = NodePath("Sprite2D")
+voice = NodePath("Voice")
+speaker_name = "Sr. João"
+faces_right = true
+
+[node name="CooListener" type="Node2D" parent="JoaoRoom/SrJoao"]
+position = Vector2(0, -40)
+script = ExtResource("listener")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="JoaoRoom/SrJoao" unique_id=617919095]
+scale = Vector2(0.46, 0.46)
+sprite_frames = ExtResource("f_joao")
+animation = &"idle"
+centered = false
+offset = Vector2(-687, -623)
+script = ExtResource("anchored")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="JoaoRoom/SrJoao" unique_id=358460341]
+position = Vector2(0, -150)
+stream = ExtResource("a_cough")
+script = ExtResource("sound")
+
+[node name="Kitchen" type="Node2D" parent="." unique_id=625113490]
+position = Vector2(4725.8, 0)
+script = ExtResource("room")
+room_size = Vector2(725.8, 408.2)
+floor_depth = 360.99
+segment = 1
+
+[node name="Painting" type="Sprite2D" parent="Kitchen" unique_id=1037261717]
+modulate = Color(0.78, 0.76, 0.78, 1)
+z_index = -50
+position = Vector2(0, -360.99)
+scale = Vector2(0.378, 0.378)
+texture = ExtResource("t_room_b")
+centered = false
+flip_h = true
+
+[node name="Shade" type="Node2D" parent="Kitchen"]
+z_index = 40
+position = Vector2(-22, -380.99)
+script = ExtResource("shade")
+size = Vector2(770, 450)
+feather = 110.0
+
+[node name="Floor" type="AnimatableBody2D" parent="Kitchen" unique_id=874472001 groups=["ground_floor"]]
+position = Vector2(-20, 0)
+script = ExtResource("block")
+size = Vector2(765.8, 60)
+show_placeholder = false
+
+[node name="Ceiling" type="AnimatableBody2D" parent="Kitchen" unique_id=1982542421]
+position = Vector2(-20, -400.99)
+script = ExtResource("block")
+size = Vector2(765.8, 40)
+show_placeholder = false
+
+[node name="Crate" type="Sprite2D" parent="Kitchen"]
+z_index = -9
+position = Vector2(395, -40)
+scale = Vector2(0.204, 0.204)
+texture = ExtResource("t_crate")
+centered = false
+
+[node name="CrateTop" type="AnimatableBody2D" parent="Kitchen"]
+position = Vector2(395, -40)
+script = ExtResource("block")
+size = Vector2(40, 4)
+show_placeholder = false
+one_way = true
+
+[node name="TableTop" type="AnimatableBody2D" parent="Kitchen"]
+position = Vector2(442, -111)
+script = ExtResource("block")
+size = Vector2(254, 4)
+show_placeholder = false
+one_way = true
+
+[node name="PlatesPivot" type="Node2D" parent="Kitchen" unique_id=1758675003]
+z_index = -9
+position = Vector2(650, -170)
+
+[node name="BrokenShelf" type="Sprite2D" parent="Kitchen/PlatesPivot"]
+position = Vector2(-40, -6)
+scale = Vector2(0.219, 0.219)
+texture = ExtResource("t_shelfbroken")
+centered = false
+
+[node name="Plates" type="AnimatableBody2D" parent="Kitchen" unique_id=1045082213 node_paths=PackedStringArray("visual", "wobble_sound", "pigeon")]
+position = Vector2(610, -170)
+script = ExtResource("wobbly")
+visual = NodePath("../PlatesPivot")
+wobble_sound = NodePath("Clink")
+pigeon = NodePath("../../Pigeon")
+size = Vector2(80, 4)
+show_placeholder = false
+one_way = true
+
+[node name="Clink" type="AudioStreamPlayer2D" parent="Kitchen/Plates" unique_id=1060493355]
+position = Vector2(28, 0)
+stream = ExtResource("a_plates")
+volume_db = -6.0
+script = ExtResource("sound")
+
+[node name="WallLow" type="AnimatableBody2D" parent="Kitchen" unique_id=1466060935]
+position = Vector2(712, -240)
+script = ExtResource("block")
+size = Vector2(52, 240)
+show_placeholder = false
+
+[node name="InnerSill" type="AnimatableBody2D" parent="Kitchen" unique_id=1801227438]
+position = Vector2(660, -240)
+script = ExtResource("block")
+size = Vector2(54, 4)
+show_placeholder = false
+one_way = true
+
+[node name="InnerSillArt" type="Sprite2D" parent="Kitchen"]
+z_index = -4
+position = Vector2(652, -243)
+scale = Vector2(0.47, 0.45)
+texture = ExtResource("t_sill3")
+centered = false
+region_enabled = true
+region_rect = Rect2(246, 284, 132, 60)
+
+[node name="WallHigh" type="AnimatableBody2D" parent="Kitchen" unique_id=220072082]
+position = Vector2(712, -400.99)
+script = ExtResource("block")
+size = Vector2(52, 90.99)
+show_placeholder = false
+
+[node name="WindowArt" type="Node2D" parent="Kitchen"]
+z_index = -5
+position = Vector2(712, -310)
+
+[node name="Shutter" type="Sprite2D" parent="Kitchen/WindowArt"]
+scale = Vector2(-0.04, 0.051)
+texture = ExtResource("t_shutter_l1")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 175, 1000, 1366)
+
+[node name="Window" type="AnimatableBody2D" parent="Kitchen" unique_id=1734732878 node_paths=PackedStringArray("visual")]
+position = Vector2(714, -310)
+script = ExtResource("door")
+open_time = 0.6
+visual_opens_wide = true
+visual = NodePath("../WindowArt")
+size = Vector2(8, 70)
+show_placeholder = false
+
+[node name="WindowPush" type="Area2D" parent="Kitchen" unique_id=1195049248]
+position = Vector2(712, -265)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("toggle")
+prompt = "push the window"
+marker_offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kitchen/WindowPush" unique_id=1611712209]
+shape = SubResource("CircleShape2D_3")
+
+[node name="WindowSound" type="AudioStreamPlayer2D" parent="Kitchen" unique_id=2081188453]
+position = Vector2(730, -275)
+stream = ExtResource("a_shutter")
+script = ExtResource("sound")
+
+[node name="PromptWindow" type="Area2D" parent="Kitchen" unique_id=1829446467]
+z_index = 50
+position = Vector2(687, -240)
+script = ExtResource("prompt")
+text = "E to push the window"
+completed_by = &"peck_hit"
+zone_size = Vector2(60, 40)
+label_offset = Vector2(-60, -70)
+
+[node name="FactoryRoof" type="Node2D" parent="." unique_id=1611003475]
+position = Vector2(5451.6, 0)
+script = ExtResource("room")
+room_size = Vector2(725.8, 408.2)
+floor_depth = 360.99
+segment = 1
+
+[node name="Sky" type="Polygon2D" parent="FactoryRoof" unique_id=820877128]
+visible = false
+z_index = -70
+color = Color(0.6, 0.62, 0.64, 1)
+polygon = PackedVector2Array(0, -360.99, 725.8, -360.99, 725.8, 50, 0, 50)
+
+[node name="Skyline" type="Node2D" parent="FactoryRoof" unique_id=654073668]
+z_index = -65
+position = Vector2(-200, -150)
+script = ExtResource("far")
+span = 1100.0
+sky_height = 0.0
+tower_x = 5000.0
+random_seed = 33
+
+[node name="Shade" type="Node2D" parent="FactoryRoof"]
+z_index = 40
+position = Vector2(-22, -380.99)
+script = ExtResource("shade")
+size = Vector2(770, 450)
+feather = 110.0
+
+[node name="FactoryWall" type="Sprite2D" parent="FactoryRoof"]
+modulate = Color(0.38, 0.36, 0.36, 1)
+z_index = -40
+position = Vector2(0, -250)
+scale = Vector2(1.86, 0.82)
+texture = ExtResource("t_wall4")
+centered = false
+region_enabled = true
+region_rect = Rect2(12, 23, 390, 366)
+
+[node name="Steam" type="Sprite2D" parent="FactoryRoof" unique_id=1984313270]
+z_index = -45
+position = Vector2(359.6, -476.8)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t_steam")
+centered = false
+
+[node name="Ground" type="AnimatableBody2D" parent="FactoryRoof" unique_id=1585025589]
+position = Vector2(-20, 0)
+script = ExtResource("block")
+size = Vector2(765.8, 60)
+show_placeholder = false
+
+[node name="RightWall" type="AnimatableBody2D" parent="FactoryRoof" unique_id=789109603]
+position = Vector2(721.8, -400.99)
+script = ExtResource("block")
+size = Vector2(44, 400.99)
+show_placeholder = false
+
+[node name="Ceiling" type="AnimatableBody2D" parent="FactoryRoof" unique_id=588374709]
+position = Vector2(-20, -400.99)
+script = ExtResource("block")
+size = Vector2(765.8, 40)
+show_placeholder = false
+
+[node name="RoofArt" type="Node2D" parent="FactoryRoof"]
+z_index = -5
+position = Vector2(0, -262)
+
+[node name="Plank0" type="Sprite2D" parent="FactoryRoof/RoofArt"]
+position = Vector2(60, 8)
+rotation = -0.337
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("t_roofbroken")
+region_enabled = true
+region_rect = Rect2(595, 205, 265, 160)
+
+[node name="Plank1" type="Sprite2D" parent="FactoryRoof/RoofArt"]
+position = Vector2(198, 8)
+rotation = 0.337
+scale = Vector2(-0.52, 0.52)
+texture = ExtResource("t_roofbroken")
+region_enabled = true
+region_rect = Rect2(595, 205, 265, 160)
+
+[node name="Plank2" type="Sprite2D" parent="FactoryRoof/RoofArt"]
+position = Vector2(336, 8)
+rotation = -0.337
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("t_roofbroken")
+region_enabled = true
+region_rect = Rect2(595, 205, 265, 160)
+
+[node name="Roof" type="AnimatableBody2D" parent="FactoryRoof" unique_id=1304182357]
+position = Vector2(-10, -262)
+script = ExtResource("block")
+size = Vector2(430, 14)
+show_placeholder = false
+
+[node name="RoofBroken" type="Sprite2D" parent="FactoryRoof" unique_id=1393787913]
+visible = false
+z_index = -5
+position = Vector2(-104.1, -310.3)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t_roofbroken")
+centered = false
+
+[node name="Collapse" type="Area2D" parent="FactoryRoof" unique_id=1045386093]
+position = Vector2(150, -262)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger")
+zone_size = Vector2(40, 40)
+
+[node name="Crack" type="AudioStreamPlayer2D" parent="FactoryRoof" unique_id=610340535]
+position = Vector2(150, -262)
+stream = ExtResource("a_roof")
+script = ExtResource("sound")
+
+[node name="PartnerCall" parent="." unique_id=872362170 instance=ExtResource("partner")]
+position = Vector2(6800, -200)
+
+[node name="Pigeon" parent="." unique_id=484375462 instance=ExtResource("pigeon")]
+position = Vector2(52, -168)
+
+[node name="FranticFlaps" type="AudioStreamPlayer2D" parent="Pigeon" unique_id=538448970]
+stream = ExtResource("a_flaps")
+script = ExtResource("sound")
+
+[node name="BrokenCoo" type="AudioStreamPlayer2D" parent="Pigeon" unique_id=2016798940]
+stream = ExtResource("a_broken")
+script = ExtResource("sound")
+
+[node name="FollowCamera" type="Camera2D" parent="." unique_id=1100286756 node_paths=PackedStringArray("target")]
+position = Vector2(360, -160)
+zoom = Vector2(3.9, 3.9)
+script = ExtResource("camera")
+target = NodePath("../Pigeon")
+look_ahead = 50.0
+vertical_bias = -40.0
+
+[node name="DemoHUD" parent="." unique_id=359480158 node_paths=PackedStringArray("pigeon", "partner") instance=ExtResource("hud")]
+pigeon = NodePath("../Pigeon")
+partner = NodePath("../PartnerCall")
+help_text = "KU-KOO  ·  Level 2: the ilha
+A / D   walk
+Space   jump  ·  in the air: flap
+E or J   peck  (pick up · drop · grab · hook · window)
+Q or K   coo
+R   restart   ·   F1   hide help"
+
+[node name="Grade" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Screen" type="ColorRect" parent="Grade"]
+material = SubResource("grade_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Subtitles" type="CanvasLayer" parent="." unique_id=1479549268]
+script = ExtResource("subs")
+
+[node name="WingsCutIn" type="CanvasLayer" parent="." unique_id=1605499978]
+layer = 5
+
+[node name="Picture" type="TextureRect" parent="WingsCutIn" unique_id=608231596]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("t_wings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1223388805]
+layer = 10
+
+[node name="Fade" type="ColorRect" parent="Overlay" unique_id=1436860518]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="EndLabel" type="Label" parent="Overlay" unique_id=2050014540]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -67.0
+offset_right = 500.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 50
+text = "End of Level 2 · the ilha
+Next: the factory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WomanDoor" type="Sprite2D" parent="Lane"]
+z_index = -59
+position = Vector2(849.7, -150.0)
+scale = Vector2(0.5068, 0.5068)
+texture = ExtResource("t_door1")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 97, 325, 296)
+
+[node name="JoaoSign" type="Sprite2D" parent="Lane"]
+z_index = -57
+position = Vector2(2083.6, -224.0)
+scale = Vector2(0.5217, 0.5217)
+texture = ExtResource("t_sign1")
+centered = false
+region_enabled = true
+region_rect = Rect2(208, 104, 82, 92)
+
+[node name="JoaoPots" type="Sprite2D" parent="Lane"]
+z_index = -57
+position = Vector2(2114.8, -25.0)
+scale = Vector2(0.2574, 0.2574)
+texture = ExtResource("t_pots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 118, 101)
+
+[node name="JoaoBucket" type="Sprite2D" parent="Lane"]
+z_index = -57
+position = Vector2(2342.0, -25.0)
+scale = Vector2(0.1307, 0.1307)
+texture = ExtResource("t_bucket")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 5, 153, 199)
+
+[node name="StairCrates" type="Sprite2D" parent="Lane"]
+z_index = -58
+position = Vector2(1610.8, -59.0)
+scale = Vector2(0.3077, 0.3077)
+texture = ExtResource("t_crates")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 42, 190, 195)
+modulate = Color(0.8, 0.78, 0.76, 1)
+
+[node name="LanePots" type="Sprite2D" parent="Lane"]
+z_index = -6
+position = Vector2(677.1, -21.0)
+scale = Vector2(0.2178, 0.2178)
+texture = ExtResource("t_pots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 118, 101)
+flip_h = true
+
+[node name="FgBarrel" type="Sprite2D" parent="Lane"]
+z_index = 30
+position = Vector2(554.4, -104.0)
+scale = Vector2(0.5769, 0.5769)
+texture = ExtResource("t_barrels")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 33, 158, 208)
+modulate = Color(0.17, 0.14, 0.12, 1)
+
+[node name="FgBucket" type="Sprite2D" parent="Lane"]
+z_index = 30
+position = Vector2(1567.7, -70.0)
+scale = Vector2(0.4221, 0.4221)
+texture = ExtResource("t_bucket")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 5, 153, 199)
+modulate = Color(0.17, 0.14, 0.12, 1)
+
+[node name="OuthouseFlies" type="Node2D" parent="Lane"]
+z_index = -11
+position = Vector2(1200, -80)
+script = ExtResource("s_flies")
+frames = Array[Texture2D]([ExtResource("t_fly1"), ExtResource("t_fly2"), ExtResource("t_fly3")])
+count = 4
+area = Vector2(50, 36)
+fly_scale = 0.05
+speed = 0.8
+
+[node name="TankSteam0" type="Sprite2D" parent="Lane"]
+z_index = -9
+position = Vector2(1060, -72)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 40.0
+drift = 8.0
+life = 5.0
+max_alpha = 0.3
+
+[node name="TankSteam1" type="Sprite2D" parent="Lane"]
+z_index = -9
+position = Vector2(1100, -70)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 40.0
+drift = 8.0
+life = 6.0
+max_alpha = 0.3
+
+[node name="ChimneySmoke0" type="Sprite2D" parent="Lane"]
+z_index = -62
+position = Vector2(500, -560)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 70.0
+drift = 18.0
+life = 7.0
+max_alpha = 0.4
+grow = 0.6
+
+[node name="ChimneySmoke1" type="Sprite2D" parent="Lane"]
+z_index = -62
+position = Vector2(1340, -325)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 70.0
+drift = 18.0
+life = 7.0
+max_alpha = 0.4
+grow = 0.6
+
+[node name="ChimneySmoke2" type="Sprite2D" parent="Lane"]
+z_index = -62
+position = Vector2(2050, -490)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 70.0
+drift = 18.0
+life = 7.0
+max_alpha = 0.4
+grow = 0.6
+
+[node name="FloorLight" type="Sprite2D" parent="JoaoRoom"]
+modulate = Color(0.88, 0.92, 1, 0.4)
+z_index = -46
+material = SubResource("Mat_add")
+position = Vector2(230, -3)
+scale = Vector2(0.22, 0.05)
+texture = ExtResource("t_pool")
+
+[node name="WindowFrame" type="Sprite2D" parent="Kitchen"]
+z_index = -6
+position = Vector2(700, -321)
+scale = Vector2(0.147, 0.147)
+texture = ExtResource("t_iwin")
+centered = false
+
+[connection signal="pigeon_entered" from="Lane/PuddleSplash1" to="Lane/Mud" method="splash"]
+[connection signal="pigeon_entered" from="Lane/PuddleSplash2" to="Lane/Mud" method="splash"]
+[connection signal="pigeon_entered" from="Lane/PuddleSplash3" to="Lane/Mud" method="splash"]
+[connection signal="heard" from="Lane/PasserbyWoman/CooListener" to="Lane/PasserbyWoman" method="hear_coo"]
+[connection signal="heard" from="Lane/PasserbyMan/CooListener" to="Lane/PasserbyMan" method="hear_coo"]
+[connection signal="switched_on" from="Kitchen/WindowPush" to="." method="open_kitchen_window"]
+[connection signal="switched_on" from="Kitchen/WindowPush" to="Kitchen/WindowSound" method="play_event"]
+[connection signal="heard" from="Lane/Woman/CooListener" to="Lane/Woman" method="hear_coo"]
+[connection signal="heard" from="Lane/Neighbour/CooListener" to="Lane/Neighbour" method="hear_coo"]
+[connection signal="heard" from="JoaoRoom/SrJoao/CooListener" to="JoaoRoom/SrJoao" method="hear_coo"]
+[connection signal="heard" from="Lane/Laundry1/CooListener" to="Lane/Laundry1" method="gust"]
+[connection signal="heard" from="Lane/Laundry2/CooListener" to="Lane/Laundry2" method="gust"]
+[connection signal="heard" from="Lane/Laundry3/CooListener" to="Lane/Laundry3" method="gust"]

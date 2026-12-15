@@ -34,6 +34,22 @@ signal hooked
 @export var pull_distance: float = 120.0
 @export var color: Color = Color(0.72, 0.6, 0.42)
 @export var width: float = 1.6
+## Rope texture (a horizontal strip), drawn along the rope like the Level 1
+## ropes. Empty: a plain line in [member color].
+@export var rope_texture: Texture2D
+## Rope thickness when textured.
+@export var rope_width: float = 2.4
+## Knot drawn at the rope's free end, at the shutter, and on the hook.
+@export var rope_knot: Texture2D
+@export var knot_height: float = 8.0
+@export_group("Rope feel")
+## The free length behaves like a real rope (as in Level 1): it sags and swings.
+@export var rope_points: int = 14
+## How much longer the rope is than the straight line (1 = taut).
+@export var rope_slack: float = 1.06
+@export var rope_gravity: float = 700.0
+@export_range(0.9, 1.0) var rope_damping: float = 0.985
+@export_group("")
 @export var bang_sound: EventSound
 @export var squeak_sound: EventSound
 
@@ -49,10 +65,15 @@ var _start: Vector2
 var _shutter_closed: Vector2
 var _dir: int = -1
 var _tween: Tween
+var _pts: PackedVector2Array = PackedVector2Array()
+var _prev: PackedVector2Array = PackedVector2Array()
+var _floor_y: float = 0.0
 
 
 func _ready() -> void:
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_start = position
+	_floor_y = global_position.y + 1.0
 	collision_layer = 0
 	collision_mask = 0
 	if shutter:
@@ -63,8 +84,51 @@ func _ready() -> void:
 		pull_distance = absf(dx)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_simulate(minf(delta, 1.0 / 30.0))
 	queue_redraw()
+
+
+## Where the rope's free end is: in the beak / on the floor, or on the hook.
+func _free_end() -> Vector2:
+	if is_hooked and hook:
+		return hook.global_position
+	return global_position
+
+
+func _simulate(delta: float) -> void:
+	if pulley == null:
+		return
+	var a := _free_end()
+	var b := pulley.global_position
+	var n := maxi(rope_points, 3)
+	if _pts.size() != n:
+		_pts.resize(n)
+		_prev.resize(n)
+		for i in n:
+			_pts[i] = a.lerp(b, float(i) / (n - 1))
+			_prev[i] = _pts[i]
+	var seg := a.distance_to(b) * rope_slack / (n - 1)
+	for i in range(1, n - 1):
+		var p := _pts[i]
+		var v := (p - _prev[i]) * rope_damping
+		_prev[i] = p
+		_pts[i] = p + v + Vector2(0, rope_gravity * delta * delta)
+	for _k in 14:
+		_pts[0] = a
+		_pts[n - 1] = b
+		for i in n - 1:
+			var d := _pts[i + 1] - _pts[i]
+			var dist := d.length()
+			if dist < 0.0001:
+				continue
+			var fix := d * (1.0 - seg / dist) * 0.5
+			if i > 0:
+				_pts[i] += fix
+			if i + 1 < n - 1:
+				_pts[i + 1] -= fix
+		for i in range(1, n - 1):
+			_pts[i].y = minf(_pts[i].y, _floor_y)
 
 
 func _physics_process(_delta: float) -> void:
@@ -162,9 +226,44 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, 2.5, color.darkened(0.2))
 		return
 	var p := to_local(pulley.global_position)
-	draw_line(Vector2.ZERO, p, color, width)
+	var u := 0.0
+	if _pts.size() >= 2:
+		for i in _pts.size() - 1:
+			u = _rope(to_local(_pts[i]), to_local(_pts[i + 1]), u)
+	else:
+		u = _rope(to_local(_free_end()), p, u)
 	if shutter:
-		# The other end of the rope holds the shutter's top edge.
+		# The other end of the rope holds the shutter's top edge, tied on.
 		var top := to_local(shutter.global_position + Vector2(0, shutter_top_offset))
-		draw_line(p, Vector2(p.x, top.y), color, width)
-	draw_circle(Vector2.ZERO, 2.5, color.darkened(0.2))
+		_rope(p, Vector2(p.x, top.y), u)
+		_knot(Vector2(p.x, top.y))
+	_knot(to_local(_free_end()))
+
+
+func _knot(at: Vector2) -> void:
+	if rope_knot == null:
+		draw_circle(at, 2.0, color.darkened(0.2))
+		return
+	var size := rope_knot.get_size()
+	var h := knot_height
+	var w := h * size.x / size.y
+	draw_texture_rect(rope_knot, Rect2(at - Vector2(w * 0.5, h * 0.5), Vector2(w, h)), false)
+
+
+## One straight piece of rope, textured if there is a texture. [param u] is
+## how far along the texture the piece starts; returns where it ends, so the
+## pieces join up.
+func _rope(a: Vector2, b: Vector2, u: float = 0.0) -> float:
+	if rope_texture == null:
+		draw_line(a, b, color, width)
+		return u
+	var along := b - a
+	var length := along.length()
+	if length < 0.01:
+		return u
+	var n := along.orthogonal().normalized() * rope_width * 0.5
+	var tex := rope_texture.get_size()
+	var u2 := u + length / (tex.x * rope_width / tex.y)
+	draw_colored_polygon(PackedVector2Array([a + n, b + n, b - n, a - n]), Color.WHITE,
+		PackedVector2Array([Vector2(u, 0), Vector2(u2, 0), Vector2(u2, 1), Vector2(u, 1)]), rope_texture)
+	return u2

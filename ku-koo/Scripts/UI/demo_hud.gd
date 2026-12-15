@@ -10,6 +10,16 @@ extends CanvasLayer
 @export var status_label: Label
 @export var partner_cue: Label
 @export var show_status: bool = true
+## "ku-koo" drifting in at the screen edge (the side she is on) when she
+## answers the pigeon's coo. Not shown for calls a level makes (the opening).
+@export var show_partner_cue: bool = true
+@export var cue_font_size: int = 48
+## Where her answer comes from (Level 1: the entrance window). On screen, the
+## "ku-koo" appears there and drifts right to left, out into the room; off
+## screen, it appears at the screen edge on that side. Empty = her position.
+@export var partner_cue_anchor: Node2D
+## How far the "ku-koo" drifts while it shows (screen pixels).
+@export var cue_drift: float = 160.0
 ## Replaces the controls legend when not empty (each demo has its own).
 @export_multiline var help_text: String = ""
 
@@ -24,14 +34,23 @@ const STATE_NAMES := {
 }
 
 var _cue_tween: Tween
+var _cue: CloudText
+var _cue_id: int = 0
 
 
 func _ready() -> void:
 	partner_cue.modulate.a = 0.0
+	# Developer help and status start hidden; F1 shows them.
+	help_label.visible = false
+	status_label.visible = false
 	if help_text != "":
 		help_label.text = help_text
-	if partner:
-		partner.called.connect(_on_partner_called)
+	_cue = CloudText.new()
+	add_child(_cue)
+	_cue.set_style(cue_font_size)
+	_cue.drift = Vector2(8, 5)
+	if partner and show_partner_cue:
+		partner.answered.connect(_on_partner_called)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -59,20 +78,24 @@ func _process(_delta: float) -> void:
 
 
 func _on_partner_called(from_position: Vector2) -> void:
-	var camera := get_viewport().get_camera_2d()
+	var origin := partner_cue_anchor.global_position if partner_cue_anchor else from_position
 	var screen := get_viewport().get_visible_rect().size
-	var center := camera.get_screen_center_position() if camera else from_position
-	var dir := (from_position - center)
-	var on_right := dir.x >= 0.0
-	partner_cue.text = ("ku-koo  >>" if on_right else "<<  ku-koo")
-	partner_cue.reset_size()
-	var margin := 40.0
-	var y := clampf(screen.y * 0.35 + dir.y * 0.05, margin, screen.y - margin - partner_cue.size.y)
-	var x := screen.x - partner_cue.size.x - margin if on_right else margin
-	partner_cue.position = Vector2(x, y)
-	if _cue_tween:
-		_cue_tween.kill()
-	partner_cue.modulate.a = 1.0
-	_cue_tween = create_tween()
-	_cue_tween.tween_interval(1.0)
-	_cue_tween.tween_property(partner_cue, "modulate:a", 0.0, 1.2)
+	var screen_pos := get_viewport().get_canvas_transform() * origin
+	_cue.text = "ku-koo"
+	_cue.reset_size()
+	var margin := 60.0 + _cue.size.x * 0.5
+	var start := screen_pos
+	if not Rect2(Vector2.ZERO, screen).grow(-margin).has_point(screen_pos):
+		var on_right := screen_pos.x >= screen.x * 0.5
+		start = Vector2(screen.x - margin if on_right else margin, clampf(screen_pos.y, margin, screen.y - margin))
+	_cue.place(start)
+	_cue.appear()
+	# It comes out of where she is: from the right it drifts left, and the other way round.
+	var direction := -1.0 if start.x >= screen.x * 0.5 else 1.0
+	var drift := create_tween()
+	drift.tween_property(_cue, "home:x", _cue.home.x + direction * cue_drift, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_cue_id += 1
+	var id := _cue_id
+	await get_tree().create_timer(2.0).timeout
+	if id == _cue_id:
+		_cue.vanish()

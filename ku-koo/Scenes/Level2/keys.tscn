@@ -35,7 +35,7 @@ shape = SubResource("Shape_body")
 
 [node name="Pickup" type="Area2D" parent="."]
 script = ExtResource("2_pickup")
-prompt = "apanhar as chaves"
+prompt = "pick up the keys"
 marker_offset = Vector2(0, -14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pickup"]

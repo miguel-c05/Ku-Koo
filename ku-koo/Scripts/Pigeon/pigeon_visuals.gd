@@ -37,6 +37,9 @@ const ONE_SHOT_ANIMS: Array[StringName] = [&"flap", &"land", &"pick_up", &"drop"
 ## Optional second sprite for hanging by the foot (frames anchored at the top
 ## of the string). Shown instead of animated_sprite while the state is HANG.
 @export var hang_sprite: AnimatedSprite2D
+@export var contact_shadow: CanvasItem
+## Feathers that burst out on a crash landing (0 = none).
+@export var crash_feathers: int = 7
 
 @export_group("Real art")
 ## Forward tilt used as a stand-in peck while there is no "peck" animation.
@@ -48,6 +51,8 @@ const ONE_SHOT_ANIMS: Array[StringName] = [&"flap", &"land", &"pick_up", &"drop"
 @export var frames_beak_position: Vector2 = Vector2(6, -29)
 ## Scale the walk animation speed with the real walking speed.
 @export var walk_anim_follows_speed: bool = true
+## Walk frames where a foot touches the ground (a footstep sound plays).
+@export var step_frames: PackedInt32Array = PackedInt32Array([3, 7])
 
 @export_group("Placeholder rig")
 @export var rig: Node2D
@@ -77,6 +82,8 @@ var _peck_tween: Tween
 var _puff_tween: Tween
 var _squash_tween: Tween
 var _wing_tween: Tween
+var _shadow_base_scale: Vector2 = Vector2.ONE
+var _pose: StringName = &""
 
 
 func _ready() -> void:
@@ -86,6 +93,7 @@ func _ready() -> void:
 	if animated_sprite:
 		animated_sprite.visible = _use_frames
 		animated_sprite.animation_finished.connect(_on_animation_finished)
+		animated_sprite.frame_changed.connect(_on_frame_changed)
 		_sprite_scale = animated_sprite.scale.abs()
 	if hang_sprite:
 		hang_sprite.visible = false
@@ -96,6 +104,8 @@ func _ready() -> void:
 		_head_rest = head.position
 	if body:
 		_body_rest = body.position
+	if contact_shadow:
+		_shadow_base_scale = (contact_shadow as Node2D).scale
 	pigeon.action.connect(_on_action)
 	pigeon.state_changed.connect(_on_state_changed)
 	# Children are ready before their parent, so fetch the component directly.
@@ -128,7 +138,7 @@ func _update_frames() -> void:
 			return
 	var facing := pigeon.facing
 	# Flip with the scale (not flip_h) so the pivot stays on the feet.
-	animated_sprite.scale = Vector2(_sprite_scale.x * facing, _sprite_scale.y)
+	animated_sprite.scale = Vector2(_sprite_scale.x * facing * _squash.x, _sprite_scale.y * _squash.y)
 	var tilt := deg_to_rad(peck_tilt_degrees) * _peck_amount
 	animated_sprite.rotation = tilt * facing
 	# Carried items follow the (tilting) beak.
@@ -140,6 +150,8 @@ func _update_frames() -> void:
 	else:
 		animated_sprite.speed_scale = 1.0
 
+	if _pose != &"":
+		return
 	if _one_shot_playing:
 		return
 	_play_frames(_current_loop_anim())
@@ -170,8 +182,25 @@ func _play_frames(anim: StringName) -> void:
 		animated_sprite.play(anim)
 
 
+func _on_frame_changed() -> void:
+	if not pigeon.steps_from_animation or animated_sprite.animation != &"walk":
+		return
+	if animated_sprite.frame in step_frames and pigeon.is_on_floor():
+		pigeon.action.emit(&"step")
+
+
 func _on_animation_finished() -> void:
 	_one_shot_playing = false
+
+
+## Holds one animation (e.g. "broken_wings") until called again with &"".
+func hold_pose(anim: StringName) -> void:
+	_pose = anim
+	if not _use_frames:
+		return
+	if anim != &"" and animated_sprite.sprite_frames.has_animation(anim):
+		_one_shot_playing = false
+		animated_sprite.play(anim)
 
 
 # --- Placeholder rig ---------------------------------------------------------
@@ -269,6 +298,17 @@ func _on_action(action_name: StringName) -> void:
 		if action_name in ONE_SHOT_ANIMS and animated_sprite.sprite_frames.has_animation(action_name):
 			_one_shot_playing = true
 			animated_sprite.play(action_name)
+		if action_name == &"crouch":
+			_play_squash(Vector2(1.15, 0.85), 0.1)
+		elif action_name == &"jump":
+			_play_squash(Vector2(0.85, 1.15), 0.18)
+		elif action_name == &"land":
+			_play_squash(Vector2(1.3, 0.7), 0.22)
+		elif action_name == &"crash_land":
+			_play_squash(Vector2(1.5, 0.5), 0.35)
+			CameraShake.kick(get_viewport().get_camera_2d(), 6.0, 0.35)
+			# A few feathers knocked loose by the hard landing.
+			FeatherBurst.spawn(pigeon.get_parent(), pigeon.global_position, crash_feathers)
 		return
 	match action_name:
 		&"jump":
@@ -294,3 +334,47 @@ func _on_cooed(_origin: Vector2, radius: float) -> void:
 		coo_ring.play(radius)
 	if bubble:
 		bubble.say(coo_text, 0.9)
+		
+func _physics_process(_delta: float) -> void:
+	_update_shadow()
+
+
+## The shadow stays centred under the feet; where the ground ends, the shader
+## cuts it off, exactly at the edge.
+func _update_shadow() -> void:
+	if contact_shadow == null:
+		return
+	var shadow := contact_shadow as Sprite2D
+	var grounded := pigeon.is_on_floor() and pigeon.state != Pigeon.State.HANG
+	shadow.visible = grounded
+	if not grounded:
+		return
+	var half := shadow.texture.get_width() * _shadow_base_scale.x * 0.5
+	var left_edge := _find_edge(-half)
+	var right_edge := _find_edge(half)
+	var mat := shadow.material as ShaderMaterial
+	if mat:
+		mat.set_shader_parameter(&"clip_left", (left_edge + half) / (2.0 * half))
+		mat.set_shader_parameter(&"clip_right", (right_edge + half) / (2.0 * half))
+
+
+## How far the ground reaches from the feet toward `limit` (pixels, - is left).
+func _find_edge(limit: float) -> float:
+	if _ground_under(limit):
+		return limit
+	var inside := 0.0
+	var outside := limit
+	for i in 6:
+		var mid := (inside + outside) * 0.5
+		if _ground_under(mid):
+			inside = mid
+		else:
+			outside = mid
+	return inside
+
+
+## True if there is something solid just under this point (dx from the feet).
+func _ground_under(dx: float) -> bool:
+	var from := pigeon.global_position + Vector2(dx, -2)
+	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 6), pigeon.collision_mask, [pigeon.get_rid()])
+	return not pigeon.get_world_2d().direct_space_state.intersect_ray(query).is_empty()

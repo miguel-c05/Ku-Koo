@@ -42,6 +42,10 @@ enum Phase { CHOP, PAUSE, LOOK, TURN_BACK, REACH }
 @export var impact_squash: float = 0.05
 ## How far the body sinks on impact, in the hunter's local pixels.
 @export var impact_sink: float = 4.0
+@export_group("Hearing")
+## A coo closer than this (pixels) gives the pigeon away: he stops, turns round
+## at once and catches it, in the light or in the shadow.
+@export var hearing_range: float = 300.0
 @export_group("")
 @export var active: bool = true
 ## Light zones this hunter watches (LightZone.zone_group).
@@ -57,6 +61,7 @@ var _reach: float = 0.0
 var _base_scale: Vector2 = Vector2.ONE
 var _base_position: Vector2 = Vector2.ZERO
 var _impact_tween: Tween
+var _heard_coo: bool = false
 
 
 func _ready() -> void:
@@ -65,6 +70,25 @@ func _ready() -> void:
 	_base_scale = scale
 	_base_position = position
 	_set_phase(Phase.CHOP, randf_range(chop_time.x, chop_time.y))
+	# The pigeon sets up its abilities after the hunter is ready.
+	_listen_for_coos.call_deferred()
+
+
+func _listen_for_coos() -> void:
+	if pigeon and pigeon.coo_ability:
+		pigeon.coo_ability.cooed.connect(_on_pigeon_cooed)
+
+
+## The pigeon cooed: if he is close enough to hear it, he turns round now.
+func _on_pigeon_cooed(origin: Vector2, _radius: float) -> void:
+	if not active or phase == Phase.REACH:
+		return
+	if origin.distance_to(global_position) > hearing_range:
+		return
+	_heard_coo = true
+	if phase != Phase.LOOK:
+		# A short stop, then he looks: no full warning beat this time.
+		_set_phase(Phase.PAUSE, 0.25)
 
 
 func _physics_process(delta: float) -> void:
@@ -89,7 +113,8 @@ func _physics_process(delta: float) -> void:
 				if turn_sound:
 					turn_sound.play_event()
 		Phase.LOOK:
-			if is_pigeon_visible():
+			if _heard_coo or is_pigeon_visible():
+				_heard_coo = false
 				_set_phase(Phase.REACH, 99.0)
 				caught_pigeon.emit(pigeon)
 			elif _timer <= 0.0:
@@ -124,6 +149,7 @@ func is_pigeon_visible() -> bool:
 
 ## After a catch: turn back to the block and start chopping again.
 func resume(_arg: Variant = null) -> void:
+	_heard_coo = false
 	_set_phase(Phase.TURN_BACK, turn_back_time + 0.6)
 
 
