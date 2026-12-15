@@ -2,7 +2,7 @@ class_name Level2Ilha
 extends LevelFlow
 ## Flow of level 2, the ilha (GDD, Level 2). No danger and no fail states:
 ## falling only sends the pigeon back to the ground.
-##   Part 1, the lane: drops from the butchery window into the mud; the first
+##   Part 1, the lane: starts on the muddy ground by the left wall; the first
 ##     two jumps under the open sky are failed flights; the pigeon looks at
 ##     its cut wings, and from then on Space works as the usual flap. At the
 ##     washing tank the woman shows how a shutter rope is looped on a hook.
@@ -130,8 +130,8 @@ func _physics_process(delta: float) -> void:
 
 # --- Part 1: out, the failed flight, the wings ------------------------------
 
-## Beat 1: from the light grey the butchery ended on, the pigeon drops out of
-## the window into the mud.
+## Beat 1: from the light grey the butchery ended on, the lane fades in with
+## the pigeon already standing in the mud.
 func _play_opening() -> void:
 	pigeon.input_enabled = false
 	pigeon.max_air_flaps = 0
@@ -140,9 +140,6 @@ func _play_opening() -> void:
 	var tween := create_tween()
 	tween.tween_interval(0.3)
 	tween.tween_property(fade, "modulate:a", 0.0, 1.4)
-	await _wait_until_landed()
-	if lane_mud:
-		lane_mud.splash(pigeon.global_position)
 	await tween.finished
 	fade.color = Color(0, 0, 0)
 	pigeon.input_enabled = true

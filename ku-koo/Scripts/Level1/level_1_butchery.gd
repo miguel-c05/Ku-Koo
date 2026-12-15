@@ -8,8 +8,9 @@ extends LevelFlow
 ##     nest. After the first catch the "stay in the shadow" prompt appears.
 ##   - Pushing the shutter open and stepping out ends the level, and the ilha
 ##     (level 2) loads.
-##   - Rooms and passages work as in [LevelFlow]. Hunters only work in the
-##     segment the pigeon is in.
+##   - All rooms are one segment (no door cuts): the camera scrolls across the
+##     whole house. Dark foreground posts hide the seams between paintings.
+##     Hunters only work in the segment the pigeon is in.
 
 ## Optional; every Hunter in the level is wired up anyway.
 @export var hunter: Hunter
