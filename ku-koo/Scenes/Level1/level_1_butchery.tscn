@@ -4,20 +4,31 @@
 [ext_resource type="Script" uid="uid://ddcvwuv7dsl28" path="res://Scripts/World/follow_camera.gd" id="camera"]
 [ext_resource type="AudioStream" uid="uid://byevci6hxwkf" path="res://Assets/Audios/Placeholders/caught_sting.wav" id="caught_sting"]
 [ext_resource type="AudioStream" uid="uid://dq0w3fw072qv2" path="res://Assets/Audios/Placeholders/cleaver_chop.wav" id="cleaver_chop"]
+[ext_resource type="Script" uid="uid://jses17okcn3l" path="res://Scripts/World/foreground_parallax.gd" id="fg_parallax"]
+[ext_resource type="Texture2D" uid="uid://btgr6kq58v4q1" path="res://Assets/Sprites/Level1/HangingAnimals/Haging pigeon_Png.png" id="fill_0"]
+[ext_resource type="Texture2D" uid="uid://br1ueiwk1up7t" path="res://Assets/Sprites/Level1/HangingAnimals/Rabbit_Hanging Animal.png" id="fill_1"]
+[ext_resource type="Texture2D" uid="uid://be6uqeuy1i4hp" path="res://Assets/Sprites/Level1/HangingAnimals/Birds_Hanging Animal.png" id="fill_2"]
+[ext_resource type="Texture2D" uid="uid://ca3212hhyysc0" path="res://Assets/Sprites/Level1/HangingAnimals/Lebre_Hanging Animal.png" id="fill_3"]
+[ext_resource type="Texture2D" uid="uid://ca53qhgyhbawa" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
+[ext_resource type="Texture2D" uid="uid://cyly6r7bua3y0" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
+[ext_resource type="Texture2D" uid="uid://7i72i6uqdq5m" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
 [ext_resource type="Script" uid="uid://ck2diw2tsr0dn" path="res://Scripts/World/fly_swarm.gd" id="flies"]
 [ext_resource type="Script" uid="uid://cogoqb527jdwi" path="res://Scripts/Level1/hiding_spot.gd" id="hide"]
+[ext_resource type="Script" uid="uid://bjc75flns6mr1" path="res://Scripts/World/hole_mask.gd" id="hole_mask"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/demo_hud.tscn" id="hud"]
 [ext_resource type="Script" uid="uid://ryo5tax1j3sj" path="res://Scripts/Level1/hunter.gd" id="hunter"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
 [ext_resource type="AudioStream" uid="uid://csam34jq2ssws" path="res://Assets/Audios/Placeholders/hunter_step.wav" id="hunter_step"]
 [ext_resource type="Script" uid="uid://b3umc254bux1e" path="res://Scripts/Level1/level_1_butchery.gd" id="level"]
 [ext_resource type="Script" uid="uid://dxy82sm06jetl" path="res://Scripts/Level1/light_zone.gd" id="light"]
 [ext_resource type="PackedScene" path="res://Scenes/World/partner_call.tscn" id="partner"]
-[ext_resource type="PackedScene" uid="uid://dm6eq8gu1shrx" path="res://Scenes/Pigeon/pigeon.tscn" id="pigeon"]
+[ext_resource type="PackedScene" path="res://Scenes/Pigeon/pigeon.tscn" id="pigeon"]
 [ext_resource type="Script" uid="uid://b5qwehklahti8" path="res://Scripts/World/instruction_prompt.gd" id="prompt"]
 [ext_resource type="Script" uid="uid://8h2ryvob5eny" path="res://Scripts/Level1/level_room.gd" id="room"]
 [ext_resource type="AudioStream" uid="uid://7g0cm4kun28j" path="res://Assets/Audios/Placeholders/rope_creak.wav" id="rope_creak"]
 [ext_resource type="Script" uid="uid://d1lk404keyfep" path="res://Scripts/World/room_shade.gd" id="shade"]
 [ext_resource type="AudioStream" uid="uid://bncew5nobwt2n" path="res://Assets/Audios/Placeholders/shutter_open.wav" id="shutter_open"]
+[ext_resource type="Shader" uid="uid://ba033r03raus2" path="res://Shaders/out_of_focus.gdshader" id="sh_focus"]
 [ext_resource type="Script" uid="uid://bdcbf2ghjqigi" path="res://Scripts/Audio/event_sound.gd" id="sound"]
 [ext_resource type="PackedScene" path="res://Scenes/Level1/stool.tscn" id="stool"]
 [ext_resource type="Script" uid="uid://c2juyxnhl5q55" path="res://Scripts/Level1/hanging_string.gd" id="string"]
@@ -25,55 +36,42 @@
 [ext_resource type="Script" uid="uid://lc3r4irgsl3h" path="res://Scripts/Level1/checkpoint_nest.gd" id="s_nest"]
 [ext_resource type="Script" uid="uid://82ph7mxqifp8" path="res://Scripts/Interaction/toggle_interactable.gd" id="toggle"]
 [ext_resource type="Script" uid="uid://dh02tmihdiocr" path="res://Scripts/World/trigger_zone.gd" id="trigger"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Barrels_props.png" id="t_barrel"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Crates_props.png" id="t_crate"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hanging Room_Dark.png" id="t_r1"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_r2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r4_beyond"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Entrance_Dark.png" id="t_r5"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Entrance_Light.png" id="t_r5_light"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_Normal.png" id="t_shutter"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Shutter_With Sparks.png" id="t_shutter_hint"]
-[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Level1/Hunter/hunter_frames.tres" id="hunter_frames"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
-[ext_resource type="Script" path="res://Scripts/World/hole_mask.gd" id="hole_mask"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway-Dark-sem objetos.png" id="t_hallway_empty"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Haging pigeon_Png.png" id="fill_0"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Rabbit_Hanging Animal.png" id="fill_1"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Birds_Hanging Animal.png" id="fill_2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/HangingAnimals/Lebre_Hanging Animal.png" id="fill_3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Broken Shelf.png" id="fill_5"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Wooden_Interior_Kit_Interior_Nice shelf.png" id="fill_6"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="fill_7"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
+[ext_resource type="Texture2D" uid="uid://by5uio3ollpxx" path="res://Assets/Sprites/Level1/Props/Barrels_props.png" id="t_barrel"]
+[ext_resource type="Texture2D" uid="uid://cb8a13mq3bop0" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
+[ext_resource type="Texture2D" uid="uid://e0ckraumir6" path="res://Assets/Sprites/Level1/Props/Crates_props.png" id="t_crate"]
+[ext_resource type="Texture2D" uid="uid://cwv86tj1g4axn" path="res://Assets/Sprites/Level1/Props/Door-double size .png" id="t_door_double"]
+[ext_resource type="Texture2D" uid="uid://d1lhgbim1lapf" path="res://Assets/Sprites/Level1/Rooms/Hallway-Dark-sem objetos.png" id="t_hallway_empty"]
+[ext_resource type="Texture2D" uid="uid://btcwu30he1n86" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
+[ext_resource type="Texture2D" uid="uid://de42cd4f2rlme" path="res://Assets/Sprites/Level1/Rooms/Hanging Room_Dark.png" id="t_r1"]
+[ext_resource type="Texture2D" uid="uid://ilcuv4y63x4p" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_r2"]
+[ext_resource type="Texture2D" uid="uid://bua4thraybn8b" path="res://Assets/Sprites/Level1/Rooms/Workroom_Dark.png" id="t_r4_beyond"]
+[ext_resource type="Texture2D" uid="uid://d1kyephxfrh7s" path="res://Assets/Sprites/Level1/Rooms/Entrance_Dark.png" id="t_r5"]
 [ext_resource type="Texture2D" uid="uid://2iabnn2bvop8" path="res://Assets/Sprites/Level2/Rooms/hall_part.png" id="t_seam_post"]
-[ext_resource type="Script" path="res://Scripts/World/foreground_parallax.gd" id="fg_parallax"]
-[ext_resource type="Shader" path="res://Shaders/out_of_focus.gdshader" id="sh_focus"]
+[ext_resource type="Texture2D" uid="uid://bafbbdfmqtdvw" path="res://Assets/Sprites/Level1/Props/Shutter_Normal.png" id="t_shutter"]
+[ext_resource type="Texture2D" uid="uid://bjtud3fstgvd2" path="res://Assets/Sprites/Level1/Props/Shutter_With Sparks.png" id="t_shutter_hint"]
+
+[sub_resource type="CircleShape2D" id="Shape_shutter"]
+radius = 16.0
 
 [sub_resource type="ShaderMaterial" id="Mat_out_of_focus"]
 shader = ExtResource("sh_focus")
 shader_parameter/radius = 6.0
 
-[sub_resource type="CircleShape2D" id="Shape_shutter"]
-radius = 16.0
-
-[node name="Level1Butchery" type="Node2D" unique_id=212977385 node_paths=PackedStringArray("pigeon", "camera", "partner", "first_nest", "fade", "end_label", "caught_sound", "daylight", "exit_point", "shutter_sprite", "first_room")]
+[node name="Level1Butchery" type="Node2D" unique_id=212977385 node_paths=PackedStringArray("caught_sound", "daylight", "exit_point", "shutter_sprite", "pigeon", "camera", "partner", "first_nest", "fade", "end_label", "first_room")]
 texture_filter = 2
 script = ExtResource("level")
-pigeon = NodePath("Pigeon")
-camera = NodePath("FollowCamera")
-partner = NodePath("PartnerCall")
-first_nest = NodePath("HangingRoom/CrateNest")
-fade = NodePath("Overlay/Fade")
-end_label = NodePath("Overlay/EndLabel")
 caught_sound = NodePath("HunterHallway/CaughtSound")
 daylight = NodePath("Entrance/Daylight")
 exit_point = NodePath("Entrance/ExitPoint")
 shutter_sprite = NodePath("Entrance/Shutter")
 shutter_texture = ExtResource("t_shutter")
 shutter_hint_texture = ExtResource("t_shutter_hint")
+pigeon = NodePath("Pigeon")
+camera = NodePath("FollowCamera")
+partner = NodePath("PartnerCall")
+first_nest = NodePath("HangingRoom/CrateNest")
+fade = NodePath("Overlay/Fade")
+end_label = NodePath("Overlay/EndLabel")
 first_room = NodePath("HangingRoom")
 next_level = "res://Scenes/Level2/level_2_ilha.tscn"
 
@@ -169,8 +167,8 @@ script = ExtResource("sound")
 
 [node name="HangingPigeon" type="Sprite2D" parent="HangingRoom" unique_id=1996395950]
 z_index = -49
-position = Vector2(208.27, -390.10)
-scale = Vector2(0.3780, 0.3780)
+position = Vector2(208.27, -390.1)
+scale = Vector2(0.378, 0.378)
 texture = ExtResource("fill_0")
 centered = false
 
@@ -354,7 +352,7 @@ one_way = true
 modulate = Color(0.68, 0.64, 0.6, 1)
 z_index = -5
 position = Vector2(529.79, -65.12)
-scale = Vector2(0.2700, 0.2700)
+scale = Vector2(0.27, 0.27)
 texture = ExtResource("t_crate")
 centered = false
 
@@ -368,7 +366,7 @@ floor_depth = 362.88
 z_index = -50
 position = Vector2(0, -362.88)
 scale = Vector2(0.378, 0.378)
-texture = ExtResource("t_r3")
+texture = ExtResource("t_r4_beyond")
 centered = false
 
 [node name="Floor" type="AnimatableBody2D" parent="WeaponsRoom" unique_id=1361602381]
@@ -387,11 +385,11 @@ show_placeholder = false
 position = Vector2(62.37, 0)
 
 [node name="Basket" type="Sprite2D" parent="WeaponsRoom" unique_id=1734592097]
-centered = false
 z_index = -5
 position = Vector2(529.71, -42.45)
-scale = Vector2(0.3000, 0.3000)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("t_basket")
+centered = false
 
 [node name="BasketTop" type="AnimatableBody2D" parent="WeaponsRoom" unique_id=1992880096]
 position = Vector2(533.66, -40)
@@ -414,14 +412,15 @@ script = ExtResource("room")
 room_size = Vector2(725.8, 408.2)
 floor_depth = 360.99
 
-[node name="Wall" type="Node2D" parent="HunterHallway"]
+[node name="Wall" type="Node2D" parent="HunterHallway" unique_id=1839651313]
+clip_children = 1
 z_index = -50
 position = Vector2(0, -360.99)
 script = ExtResource("hole_mask")
 size = Vector2(725.8, 408.24)
 holes = Array[Rect2]([Rect2(260, 77, 208, 281)])
 
-[node name="Painting" type="Sprite2D" parent="HunterHallway/Wall"]
+[node name="Painting" type="Sprite2D" parent="HunterHallway/Wall" unique_id=773948533]
 scale = Vector2(0.378, 0.378)
 texture = ExtResource("t_hallway_empty")
 centered = false
@@ -525,7 +524,7 @@ one_way = true
 modulate = Color(0.6, 0.5, 0.45, 1)
 z_index = -49
 position = Vector2(571.34, -231.03)
-scale = Vector2(0.4060, 0.4060)
+scale = Vector2(0.406, 0.406)
 texture = ExtResource("fill_6")
 centered = false
 
@@ -583,12 +582,12 @@ texture = ExtResource("t_basket")
 centered = false
 
 [node name="Barrel" type="Sprite2D" parent="HunterHallway" unique_id=1351270378]
-centered = false
 modulate = Color(0.6, 0.55, 0.52, 1)
 z_index = -5
 position = Vector2(482.59, -75.02)
-scale = Vector2(0.3100, 0.3100)
+scale = Vector2(0.31, 0.31)
 texture = ExtResource("t_barrel")
+centered = false
 
 [node name="BehindBarrel" type="Area2D" parent="HunterHallway" unique_id=1316296355]
 position = Vector2(512.19, 0)
@@ -648,12 +647,12 @@ z_index = -48
 [node name="LitRoom" type="Sprite2D" parent="Entrance/Daylight" unique_id=803849723]
 position = Vector2(0, -360.99)
 scale = Vector2(0.378, 0.378)
-texture = ExtResource("t_r5_light")
+texture = ExtResource("t_r5")
 centered = false
 
 [node name="Shaft" type="Sprite2D" parent="Entrance/Daylight" unique_id=298754627]
 modulate = Color(1, 1, 1, 0.5)
-position = Vector2(79.90, -247.59)
+position = Vector2(79.9, -247.59)
 scale = Vector2(0.2882, 0.2882)
 texture = ExtResource("fill_7")
 centered = false
@@ -725,54 +724,39 @@ script = ExtResource("sound")
 [node name="ExitPoint" type="Marker2D" parent="Entrance" unique_id=1506755858]
 position = Vector2(158, -164.43)
 
-[node name="SeamPosts" type="Node2D" parent="."]
+[node name="SeamPosts" type="Node2D" parent="." unique_id=789673241]
 z_index = 35
 
-[node name="Post1" type="Node2D" parent="SeamPosts"]
-position = Vector2(714.08, -150)
-script = ExtResource("fg_parallax")
-
-[node name="Art" type="Sprite2D" parent="SeamPosts/Post1"]
-modulate = Color(0.12, 0.1, 0.09, 1)
-material = SubResource("Mat_out_of_focus")
-position = Vector2(-1631.00, -458.00)
-scale = Vector2(1.0, 1.0)
-texture = ExtResource("t_seam_post")
-centered = false
-
-[node name="Post2" type="Node2D" parent="SeamPosts"]
+[node name="Post2" type="Node2D" parent="SeamPosts" unique_id=721038356]
 position = Vector2(1417.16, -150)
 script = ExtResource("fg_parallax")
 
-[node name="Art" type="Sprite2D" parent="SeamPosts/Post2"]
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post2" unique_id=1581991210]
 modulate = Color(0.12, 0.1, 0.09, 1)
 material = SubResource("Mat_out_of_focus")
-position = Vector2(-1631.00, -458.00)
-scale = Vector2(1.0, 1.0)
+position = Vector2(-1631, -458)
 texture = ExtResource("t_seam_post")
 centered = false
 
-[node name="Post3" type="Node2D" parent="SeamPosts"]
+[node name="Post3" type="Node2D" parent="SeamPosts" unique_id=909516783]
 position = Vector2(2120.24, -150)
 script = ExtResource("fg_parallax")
 
-[node name="Art" type="Sprite2D" parent="SeamPosts/Post3"]
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post3" unique_id=1795902167]
 modulate = Color(0.12, 0.1, 0.09, 1)
 material = SubResource("Mat_out_of_focus")
-position = Vector2(-1631.00, -458.00)
-scale = Vector2(1.0, 1.0)
+position = Vector2(-1631, -458)
 texture = ExtResource("t_seam_post")
 centered = false
 
-[node name="Post4" type="Node2D" parent="SeamPosts"]
+[node name="Post4" type="Node2D" parent="SeamPosts" unique_id=776237337]
 position = Vector2(2823.32, -150)
 script = ExtResource("fg_parallax")
 
-[node name="Art" type="Sprite2D" parent="SeamPosts/Post4"]
+[node name="Art" type="Sprite2D" parent="SeamPosts/Post4" unique_id=526150595]
 modulate = Color(0.12, 0.1, 0.09, 1)
 material = SubResource("Mat_out_of_focus")
-position = Vector2(-1631.00, -458.00)
-scale = Vector2(1.0, 1.0)
+position = Vector2(-1631, -458)
 texture = ExtResource("t_seam_post")
 centered = false
 
