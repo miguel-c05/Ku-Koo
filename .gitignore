@@ -23,3 +23,7 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+ku-koo/Assets/Sprites/Level1/Rooms/entrance_dark.png
+ku-koo/Assets/Sprites/Level1/Rooms/entrance_dark.png.import
+ku-koo/Assets/Sprites/Level1/Rooms/entrance_light.png
+ku-koo/Assets/Sprites/Level1/Rooms/entrance_light.png.import
