@@ -1,92 +1,92 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cqggdtnq6ph33"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Level2/house_front.tscn" id="5_pj1o1"]
-[ext_resource type="Script" path="res://Scripts/World/drop_shadow.gd" id="7_3b2wx"]
-[ext_resource type="Script" path="res://Scripts/World/actor.gd" id="actor"]
-[ext_resource type="Script" path="res://Scripts/World/anchored_sprite.gd" id="anchored"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/shutter_bang.wav" id="a_bang"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/broken_coo.wav" id="a_broken"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/cough.wav" id="a_cough"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/frantic_flaps.wav" id="a_flaps"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/gate_creak.wav" id="a_gate"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/keys_jingle.wav" id="a_jingle"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/lock_turn.wav" id="a_lock"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/mud_step.wav" id="a_mud_step"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/plates_wobble.wav" id="a_plates"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/gate_rattle.wav" id="a_rattle"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/roof_crack.wav" id="a_roof"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/shutter_open.wav" id="a_shutter"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/mud_splash.wav" id="a_splash"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/pulley_squeak.wav" id="a_squeak"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/Level2/washing.wav" id="a_wash"]
-[ext_resource type="Script" path="res://Scripts/World/placeholder_block.gd" id="block"]
-[ext_resource type="Script" path="res://Scripts/World/speech_bubble.gd" id="bubble"]
-[ext_resource type="Script" path="res://Scripts/World/follow_camera.gd" id="camera"]
+[ext_resource type="Script" uid="uid://bhww5kid5kq60" path="res://Scripts/World/drop_shadow.gd" id="7_3b2wx"]
+[ext_resource type="Script" uid="uid://taug5rj87nur" path="res://Scripts/World/actor.gd" id="actor"]
+[ext_resource type="Script" uid="uid://cm2d3lwmsf00s" path="res://Scripts/World/anchored_sprite.gd" id="anchored"]
+[ext_resource type="AudioStream" uid="uid://bjmnj2ulgoqtc" path="res://Assets/Audios/Placeholders/Level2/shutter_bang.wav" id="a_bang"]
+[ext_resource type="AudioStream" uid="uid://dafca8vwnms2b" path="res://Assets/Audios/Placeholders/Level2/broken_coo.wav" id="a_broken"]
+[ext_resource type="AudioStream" uid="uid://dlkpdnea8r1ne" path="res://Assets/Audios/Placeholders/Level2/cough.wav" id="a_cough"]
+[ext_resource type="AudioStream" uid="uid://drapaidvvd75a" path="res://Assets/Audios/Placeholders/Level2/frantic_flaps.wav" id="a_flaps"]
+[ext_resource type="AudioStream" uid="uid://htvd6gyeardo" path="res://Assets/Audios/Placeholders/Level2/gate_creak.wav" id="a_gate"]
+[ext_resource type="AudioStream" uid="uid://cwgypge4ddpdh" path="res://Assets/Audios/Placeholders/Level2/keys_jingle.wav" id="a_jingle"]
+[ext_resource type="AudioStream" uid="uid://dm4f2sholu0sx" path="res://Assets/Audios/Placeholders/Level2/lock_turn.wav" id="a_lock"]
+[ext_resource type="AudioStream" uid="uid://cibyw24v1pnqy" path="res://Assets/Audios/Placeholders/Level2/mud_step.wav" id="a_mud_step"]
+[ext_resource type="AudioStream" uid="uid://tretrpcf4fgq" path="res://Assets/Audios/Placeholders/Level2/plates_wobble.wav" id="a_plates"]
+[ext_resource type="AudioStream" uid="uid://drdortiyrhnja" path="res://Assets/Audios/Placeholders/Level2/gate_rattle.wav" id="a_rattle"]
+[ext_resource type="AudioStream" uid="uid://bke6hmf4pwvei" path="res://Assets/Audios/Placeholders/Level2/roof_crack.wav" id="a_roof"]
+[ext_resource type="AudioStream" uid="uid://bncew5nobwt2n" path="res://Assets/Audios/Placeholders/shutter_open.wav" id="a_shutter"]
+[ext_resource type="AudioStream" uid="uid://bwbsceektodok" path="res://Assets/Audios/Placeholders/Level2/mud_splash.wav" id="a_splash"]
+[ext_resource type="AudioStream" uid="uid://duoh78jj3oryy" path="res://Assets/Audios/Placeholders/Level2/pulley_squeak.wav" id="a_squeak"]
+[ext_resource type="AudioStream" uid="uid://bcrxl58h7kurk" path="res://Assets/Audios/Placeholders/Level2/washing.wav" id="a_wash"]
+[ext_resource type="Script" uid="uid://bsdhe333tqi5a" path="res://Scripts/World/placeholder_block.gd" id="block"]
+[ext_resource type="Script" uid="uid://csdd32doumyh6" path="res://Scripts/World/speech_bubble.gd" id="bubble"]
+[ext_resource type="Script" uid="uid://ddcvwuv7dsl28" path="res://Scripts/World/follow_camera.gd" id="camera"]
 [ext_resource type="PackedScene" path="res://Scenes/Level2/clog.tscn" id="clog"]
-[ext_resource type="Script" path="res://Scripts/Level1/swing_door.gd" id="door"]
-[ext_resource type="Script" path="res://Scripts/Level2/ilha_far_layer.gd" id="far"]
+[ext_resource type="Script" uid="uid://buvt2iuabr4dr" path="res://Scripts/Level1/swing_door.gd" id="door"]
+[ext_resource type="Script" uid="uid://bie6yui0kr1eu" path="res://Scripts/Level2/ilha_far_layer.gd" id="far"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/SrJoao/sr_joao_frames.tres" id="f_joao"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/SrJoao/sr_joao_window_frames.tres" id="f_joaowin"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/Neighbour/neighbour_frames.tres" id="f_neigh"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/PasserbyMan/passerby_man_frames.tres" id="f_pm"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/PasserbyWoman/passerby_woman_frames.tres" id="f_pw"]
 [ext_resource type="SpriteFrames" path="res://Assets/Sprites/Characters/TankWoman/tank_woman_frames.tres" id="f_tank"]
-[ext_resource type="Script" path="res://Scripts/Interaction/grab_interactable.gd" id="grab"]
+[ext_resource type="Script" uid="uid://cw247asaow2jc" path="res://Scripts/Interaction/grab_interactable.gd" id="grab"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/demo_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://Scenes/Level2/keys.tscn" id="keys"]
-[ext_resource type="Script" path="res://Scripts/World/laundry_line.gd" id="laundry"]
-[ext_resource type="Script" path="res://Scripts/Level2/level_2_ilha.gd" id="level"]
-[ext_resource type="Script" path="res://Scripts/Interaction/coo_listener.gd" id="listener"]
-[ext_resource type="Script" path="res://Scripts/World/wayfinding_marks.gd" id="marks"]
-[ext_resource type="Script" path="res://Scripts/Level2/mud_zone.gd" id="mud"]
-[ext_resource type="Script" path="res://Scripts/Level1/checkpoint_nest.gd" id="nest"]
+[ext_resource type="Script" uid="uid://c50ono8nl6fqu" path="res://Scripts/World/laundry_line.gd" id="laundry"]
+[ext_resource type="Script" uid="uid://beh74l6u1b5ef" path="res://Scripts/Level2/level_2_ilha.gd" id="level"]
+[ext_resource type="Script" uid="uid://cnolm7whibey4" path="res://Scripts/Interaction/coo_listener.gd" id="listener"]
+[ext_resource type="Script" uid="uid://cc77h8n5x5f6s" path="res://Scripts/World/wayfinding_marks.gd" id="marks"]
+[ext_resource type="Script" uid="uid://6o7nxytd8j5l" path="res://Scripts/Level2/mud_zone.gd" id="mud"]
+[ext_resource type="Script" uid="uid://lc3r4irgsl3h" path="res://Scripts/Level1/checkpoint_nest.gd" id="nest"]
 [ext_resource type="PackedScene" path="res://Scenes/World/partner_call.tscn" id="partner"]
-[ext_resource type="Script" path="res://Scripts/Level1/room_passage.gd" id="passage"]
-[ext_resource type="Script" path="res://Scripts/Level2/passerby.gd" id="passerby"]
-[ext_resource type="Script" path="res://Scripts/World/placeholder_art.gd" id="ph_art"]
+[ext_resource type="Script" uid="uid://b1alh5fb7emjj" path="res://Scripts/Level1/room_passage.gd" id="passage"]
+[ext_resource type="Script" uid="uid://oa5r5mkajyjg" path="res://Scripts/Level2/passerby.gd" id="passerby"]
+[ext_resource type="Script" uid="uid://ceeufjqmx7d68" path="res://Scripts/World/placeholder_art.gd" id="ph_art"]
 [ext_resource type="PackedScene" path="res://Scenes/Pigeon/pigeon.tscn" id="pigeon"]
-[ext_resource type="Script" path="res://Scripts/World/instruction_prompt.gd" id="prompt"]
-[ext_resource type="Script" path="res://Scripts/Interaction/item_receiver.gd" id="receiver"]
-[ext_resource type="Script" path="res://Scripts/Level1/level_room.gd" id="room"]
-[ext_resource type="Script" path="res://Scripts/Level2/shutter_rope.gd" id="rope"]
-[ext_resource type="Script" path="res://Scripts/World/room_shade.gd" id="shade"]
-[ext_resource type="Script" path="res://Scripts/Audio/event_sound.gd" id="sound"]
-[ext_resource type="Script" path="res://Scripts/UI/subtitles.gd" id="subs"]
-[ext_resource type="Script" path="res://Scripts/Interaction/toggle_interactable.gd" id="toggle"]
-[ext_resource type="Script" path="res://Scripts/World/trigger_zone.gd" id="trigger"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_1.png" id="t_awn1"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_2.png" id="t_awn2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Balconies/balcony.png" id="t_balcony_rest"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/balcony.png" id="t_balcony"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/cobbles.png" id="t_cobbles"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/FarLayer/far_layer_painting.png" id="t_far"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/wayfinding_marks.png" id="t_feather"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/gate.png" id="t_gate"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Rooms/hall_part.png" id="t_hallpart"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/mud.png" id="t_mud"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/puddles.png" id="t_puddle"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/roof_collapse.png" id="t_roofbroken"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_room_b"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Rooms/room_sr_j.png" id="t_room_joao"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="t_shaft"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Signs/sign_2.png" id="t_sign2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Sills/aacessorie1.png" id="t_sill1"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Sills/aacessorie3.png" id="t_sill3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/stairs.png" id="t_stairs"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/florest_steam.png" id="t_steam"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/steps.png" id="t_steps"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/tank_details.png" id="t_tank"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/toilet.png" id="t_toilet"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_2.png" id="t_wall2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_3.png" id="t_wall3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_4.png" id="t_wall4"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window1.png" id="t_win1"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window2.png" id="t_win2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window3.png" id="t_win3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Pigeon/Wingscut/broken_wings.png" id="t_wings"]
-[ext_resource type="Script" path="res://Scripts/Level2/wobbly_stack.gd" id="wobbly"]
+[ext_resource type="Script" uid="uid://b5qwehklahti8" path="res://Scripts/World/instruction_prompt.gd" id="prompt"]
+[ext_resource type="Script" uid="uid://b831rncb4ek51" path="res://Scripts/Interaction/item_receiver.gd" id="receiver"]
+[ext_resource type="Script" uid="uid://8h2ryvob5eny" path="res://Scripts/Level1/level_room.gd" id="room"]
+[ext_resource type="Script" uid="uid://5j1xww7w5ir6" path="res://Scripts/Level2/shutter_rope.gd" id="rope"]
+[ext_resource type="Script" uid="uid://d1lk404keyfep" path="res://Scripts/World/room_shade.gd" id="shade"]
+[ext_resource type="Script" uid="uid://bdcbf2ghjqigi" path="res://Scripts/Audio/event_sound.gd" id="sound"]
+[ext_resource type="Script" uid="uid://bhwo1q4j21uav" path="res://Scripts/UI/subtitles.gd" id="subs"]
+[ext_resource type="Script" uid="uid://82ph7mxqifp8" path="res://Scripts/Interaction/toggle_interactable.gd" id="toggle"]
+[ext_resource type="Script" uid="uid://dh02tmihdiocr" path="res://Scripts/World/trigger_zone.gd" id="trigger"]
+[ext_resource type="Texture2D" uid="uid://im3rq7nie1ig" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_1.png" id="t_awn1"]
+[ext_resource type="Texture2D" uid="uid://bqpd5hvwhlbma" path="res://Assets/Sprites/Level2/HouseFronts/Awnings/awnings_2.png" id="t_awn2"]
+[ext_resource type="Texture2D" uid="uid://su5yg0v6kbgr" path="res://Assets/Sprites/Level2/HouseFronts/balcony.png" id="t_balcony"]
+[ext_resource type="Texture2D" uid="uid://vyeskuwv67k5" path="res://Assets/Sprites/Level2/HouseFronts/Balconies/balcony.png" id="t_balcony_rest"]
+[ext_resource type="Texture2D" uid="uid://cb8a13mq3bop0" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="t_basket"]
+[ext_resource type="Texture2D" uid="uid://dj50wpag5t6pv" path="res://Assets/Sprites/Level2/Ground/cobbles.png" id="t_cobbles"]
+[ext_resource type="Texture2D" uid="uid://b0hwqjeruymmq" path="res://Assets/Sprites/Level2/FarLayer/far_layer_painting.png" id="t_far"]
+[ext_resource type="Texture2D" uid="uid://c0li65uah5agw" path="res://Assets/Sprites/Level2/Effects/wayfinding_marks.png" id="t_feather"]
+[ext_resource type="Texture2D" uid="uid://cro6xvapbf7fa" path="res://Assets/Sprites/Level2/HouseFronts/gate.png" id="t_gate"]
+[ext_resource type="Texture2D" uid="uid://2iabnn2bvop8" path="res://Assets/Sprites/Level2/Rooms/hall_part.png" id="t_hallpart"]
+[ext_resource type="Texture2D" uid="uid://c0i3l8s1xpad2" path="res://Assets/Sprites/Level2/Ground/mud.png" id="t_mud"]
+[ext_resource type="Texture2D" uid="uid://btcwu30he1n86" path="res://Assets/Sprites/Objects/Nests/Nest_Pigeon_Png.png" id="t_nest_drive"]
+[ext_resource type="Texture2D" uid="uid://dqxc1nnpt0na2" path="res://Assets/Sprites/Level2/Ground/puddles.png" id="t_puddle"]
+[ext_resource type="Texture2D" uid="uid://6rjbe0cu0jcy" path="res://Assets/Sprites/Level2/Effects/roof_collapse.png" id="t_roofbroken"]
+[ext_resource type="Texture2D" uid="uid://ilcuv4y63x4p" path="res://Assets/Sprites/Level1/Rooms/Hallway_Dark.png" id="t_room_b"]
+[ext_resource type="Texture2D" uid="uid://cw2rcdigglmtb" path="res://Assets/Sprites/Level2/Rooms/room_sr_j.png" id="t_room_joao"]
+[ext_resource type="Texture2D" uid="uid://7i72i6uqdq5m" path="res://Assets/Sprites/Level1/Effects/Light shaft with dust_Estatic.png" id="t_shaft"]
+[ext_resource type="Texture2D" uid="uid://j06xtg3bcb4d" path="res://Assets/Sprites/Level2/HouseFronts/Signs/sign_2.png" id="t_sign2"]
+[ext_resource type="Texture2D" uid="uid://xcp3pwl5hfay" path="res://Assets/Sprites/Level2/HouseFronts/Sills/aacessorie1.png" id="t_sill1"]
+[ext_resource type="Texture2D" uid="uid://cvncwthly85xp" path="res://Assets/Sprites/Level2/HouseFronts/Sills/aacessorie3.png" id="t_sill3"]
+[ext_resource type="Texture2D" uid="uid://byfs48cxmw87h" path="res://Assets/Sprites/Level2/HouseFronts/stairs.png" id="t_stairs"]
+[ext_resource type="Texture2D" uid="uid://clp2ivjtqusnv" path="res://Assets/Sprites/Level2/Effects/florest_steam.png" id="t_steam"]
+[ext_resource type="Texture2D" uid="uid://dtmrhx1in0ist" path="res://Assets/Sprites/Level2/Ground/steps.png" id="t_steps"]
+[ext_resource type="Texture2D" uid="uid://dlsykgaiasg2x" path="res://Assets/Sprites/Level2/HouseFronts/tank_details.png" id="t_tank"]
+[ext_resource type="Texture2D" uid="uid://b0c0hprxtf2tk" path="res://Assets/Sprites/Level2/HouseFronts/toilet.png" id="t_toilet"]
+[ext_resource type="Texture2D" uid="uid://biynw0v2fwy83" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_2.png" id="t_wall2"]
+[ext_resource type="Texture2D" uid="uid://drwfy2puoagtv" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_3.png" id="t_wall3"]
+[ext_resource type="Texture2D" uid="uid://ca325yuhwf5aj" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_4.png" id="t_wall4"]
+[ext_resource type="Texture2D" uid="uid://coubgu87nxwoq" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window1.png" id="t_win1"]
+[ext_resource type="Texture2D" uid="uid://cl82gw2yv8qr6" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window2.png" id="t_win2"]
+[ext_resource type="Texture2D" uid="uid://drty62ces5ine" path="res://Assets/Sprites/Level2/HouseFronts/Windows/window3.png" id="t_win3"]
+[ext_resource type="Texture2D" uid="uid://d080moy4rsnff" path="res://Assets/Sprites/Pigeon/Wingscut/broken_wings.png" id="t_wings"]
+[ext_resource type="Script" uid="uid://c87kg7fpy2qqj" path="res://Scripts/Level2/wobbly_stack.gd" id="wobbly"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
 size = Vector2(60, 60)
@@ -200,6 +200,11 @@ texture = ExtResource("t_awn1")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/Facades/House0/Awning" unique_id=2097595521]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(7.3529406, 10.294117)
+texture = ExtResource("t_awn1")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(5, 7)
 
@@ -209,6 +214,11 @@ texture = ExtResource("t_sign2")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/Facades/House0/Sign" unique_id=914352180]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(5.8823524, 7.3529406)
+texture = ExtResource("t_sign2")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(4, 5)
 
@@ -222,6 +232,11 @@ texture = ExtResource("t_sill3")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/Facades/House1/Sill1" unique_id=1154579637]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(4.411764, 7.3529406)
+texture = ExtResource("t_sill3")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(3, 5)
 
@@ -235,6 +250,11 @@ texture = ExtResource("t_sill1")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/Facades/House2/Sill0" unique_id=1347218159]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(4.411764, 7.3529406)
+texture = ExtResource("t_sill1")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(3, 5)
 
@@ -248,6 +268,11 @@ texture = ExtResource("t_awn2")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/Facades/House3/Awning2" unique_id=740632645]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(7.3529406, 10.294117)
+texture = ExtResource("t_awn2")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(5, 7)
 
@@ -256,19 +281,14 @@ position = Vector2(1272, -268)
 wall_texture = ExtResource("t_wall3")
 
 [node name="WomanHouse" type="Node2D" parent="Lane/Backdrop" unique_id=1815284438]
+z_index = -13
 position = Vector2(860, 0)
 
-[node name="Front" type="Polygon2D" parent="Lane/Backdrop/WomanHouse" unique_id=392153662]
+[node name="House2" parent="Lane/Backdrop/WomanHouse" unique_id=1755574784 instance=ExtResource("5_pj1o1")]
 z_index = -60
-position = Vector2(-860, 0)
-color = Color(0.39, 0.37, 0.34, 1)
-polygon = PackedVector2Array(860, 0, 1000, 0, 1000, -300, 860, -300)
-
-[node name="Soot" type="Polygon2D" parent="Lane/Backdrop/WomanHouse" unique_id=69105518]
-z_index = -59
-position = Vector2(-860, 0)
-color = Color(0.3, 0.28, 0.25, 1)
-polygon = PackedVector2Array(860, 0, 1000, 0, 1000, -40, 860, -40)
+position = Vector2(-130, -276)
+scale = Vector2(0.70239997, 0.70239997)
+wall_texture = ExtResource("t_wall3")
 
 [node name="JoaoHouse" type="Node2D" parent="Lane/Backdrop" unique_id=1366520321]
 position = Vector2(1700, 0)
@@ -277,28 +297,24 @@ position = Vector2(1700, 0)
 z_index = -62
 
 [node name="Wall0" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201801]
-z_index = 0
 position = Vector2(-92.2, -466)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall4")
 centered = false
 
 [node name="Wall1" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201802]
-z_index = 0
 position = Vector2(180.16, -466)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall2")
 centered = false
 
 [node name="Wall2" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201803]
-z_index = 0
-position = Vector2(443.0, -466)
+position = Vector2(443, -466)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall3")
 centered = false
 
 [node name="Wall3" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/UpperFloor" unique_id=1488201804]
-z_index = 0
 position = Vector2(709.24, -466)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall2")
@@ -308,28 +324,24 @@ centered = false
 z_index = -61
 
 [node name="Wall0" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201805]
-z_index = 0
 position = Vector2(-160.08, -268)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall3")
 centered = false
 
 [node name="Wall1" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201806]
-z_index = 0
 position = Vector2(106.16, -268)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall2")
 centered = false
 
 [node name="Wall2" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201807]
-z_index = 0
 position = Vector2(363.56, -268)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall4")
 centered = false
 
 [node name="Wall3" type="Sprite2D" parent="Lane/Backdrop/JoaoHouse/GroundFloor" unique_id=1488201808]
-z_index = 0
 position = Vector2(635.92, -268)
 scale = Vector2(0.68, 0.68)
 texture = ExtResource("t_wall3")
@@ -358,6 +370,11 @@ texture = ExtResource("t_wall4")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/LeftBuilding/WallLow" unique_id=1488201735]
+self_modulate = Color(0, 0, 0, 0.35)
+show_behind_parent = true
+position = Vector2(14.705881, 8.823528)
+texture = ExtResource("t_wall4")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(10, 6)
 opacity = 0.35
@@ -369,6 +386,11 @@ texture = ExtResource("t_wall3")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Backdrop/LeftBuilding/WallHigh" unique_id=1488201737]
+self_modulate = Color(0, 0, 0, 0.35)
+show_behind_parent = true
+position = Vector2(14.705881, 8.823528)
+texture = ExtResource("t_wall3")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(10, 6)
 opacity = 0.35
@@ -542,6 +564,11 @@ texture = ExtResource("t_basket")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Basket/Art" unique_id=1885839731]
+self_modulate = Color(0, 0, 0, 0.25)
+show_behind_parent = true
+position = Vector2(18.181818, 13.636364)
+texture = ExtResource("t_basket")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(4, 3)
 opacity = 0.25
@@ -572,8 +599,6 @@ script = ExtResource("passerby")
 pigeon = NodePath("../../../Pigeon")
 left_x = 90.0
 right_x = 720.0
-shoo_lines = PackedStringArray("Xô!", "Sai daí!")
-murmurs = PackedStringArray("Hm?", "Um pombo...", "Coitado.")
 bubble = NodePath("Bubble")
 sprite = NodePath("Sprite2D")
 voice = NodePath("Voice")
@@ -609,8 +634,6 @@ script = ExtResource("passerby")
 pigeon = NodePath("../../../Pigeon")
 left_x = 560.0
 right_x = 1300.0
-shoo_lines = PackedStringArray("Xô!", "Sai daí!")
-murmurs = PackedStringArray("Hm?", "Um pombo...", "Coitado.")
 bubble = NodePath("Bubble")
 sprite = NodePath("Sprite2D")
 voice = NodePath("Voice")
@@ -650,6 +673,11 @@ texture = ExtResource("t_tank")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Tank/Art" unique_id=1061647656]
+self_modulate = Color(0, 0, 0, 0.32)
+show_behind_parent = true
+position = Vector2(12.727272, 7.272727)
+texture = ExtResource("t_tank")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(7, 4)
 opacity = 0.32
@@ -700,7 +728,7 @@ script = ExtResource("sound")
 
 [node name="WomanWindow" type="Node2D" parent="Lane/WomanDemo" unique_id=1077010215]
 z_index = -55
-position = Vector2(697.2, -344.6)
+position = Vector2(688, -312)
 
 [node name="Frame" type="Sprite2D" parent="Lane/WomanDemo/WomanWindow" unique_id=1691332594]
 scale = Vector2(0.8, 0.8)
@@ -714,14 +742,19 @@ texture = ExtResource("t_win2")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/WomanDemo/WomanWindow/Shutter" unique_id=982044451]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(9.090909, 9.090909)
+texture = ExtResource("t_win2")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(5, 5)
 
 [node name="Pulley" type="Marker2D" parent="Lane/WomanDemo/WomanWindow" unique_id=1365009301]
-position = Vector2(243, 115.850006)
+position = Vector2(249, 114)
 
 [node name="Hook" type="Node2D" parent="Lane/WomanDemo/WomanWindow" unique_id=882303640]
-position = Vector2(170.79999, 241.8)
+position = Vector2(293, 179)
 script = ExtResource("ph_art")
 size = Vector2(8.16, 21.6)
 label = ""
@@ -729,10 +762,10 @@ cell = 3.0
 font_size = 7
 
 [node name="HookPoint" type="Marker2D" parent="Lane/WomanDemo/WomanWindow" unique_id=1622754488]
-position = Vector2(174.79999, 264.6)
+position = Vector2(297, 190)
 
 [node name="Rope" type="CharacterBody2D" parent="Lane/WomanDemo/WomanWindow" unique_id=1280361180 node_paths=PackedStringArray("shutter", "pulley", "hook", "squeak_sound")]
-position = Vector2(234.79999, 264.6)
+position = Vector2(249, 256)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("rope")
@@ -784,6 +817,11 @@ texture = ExtResource("t_toilet")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Annex/Art" unique_id=892297783]
+self_modulate = Color(0, 0, 0, 0.38)
+show_behind_parent = true
+position = Vector2(16.949154, 11.864407)
+texture = ExtResource("t_toilet")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(10, 7)
 opacity = 0.38
@@ -873,6 +911,11 @@ texture = ExtResource("t_gate")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Gate/GateArt/Sprite2D" unique_id=1622604326]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(20.689657, 17.24138)
+texture = ExtResource("t_gate")
+centered = false
 script = ExtResource("7_3b2wx")
 
 [node name="Door" type="AnimatableBody2D" parent="Lane/Gate" unique_id=765778663 node_paths=PackedStringArray("visual")]
@@ -909,6 +952,11 @@ texture = ExtResource("t_stairs")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Stairs/Art" unique_id=1179488191]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(13.636362, 10.60606)
+texture = ExtResource("t_stairs")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(9, 7)
 
@@ -948,6 +996,11 @@ texture = ExtResource("t_balcony")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Balcony/Art" unique_id=201561763]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(13.636362, 10.60606)
+texture = ExtResource("t_balcony")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(9, 7)
 
@@ -959,6 +1012,11 @@ texture = ExtResource("t_balcony_rest")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/Balcony/RestArt" unique_id=1488201796]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(12, 9.333334)
+texture = ExtResource("t_balcony_rest")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(9, 7)
 
@@ -1036,6 +1094,11 @@ texture = ExtResource("t_win2")
 centered = false
 
 [node name="DropShadow" type="Sprite2D" parent="Lane/JoaoWindow/Shutter" unique_id=631663986]
+self_modulate = Color(0, 0, 0, 0.3)
+show_behind_parent = true
+position = Vector2(9.090909, 9.090909)
+texture = ExtResource("t_win2")
+centered = false
 script = ExtResource("7_3b2wx")
 shadow_offset = Vector2(5, 5)
 
@@ -1698,8 +1761,8 @@ offset_right = 500.0
 offset_bottom = 67.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 50
 theme_override_colors/font_color = Color(0.85, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 50
 text = "Fim do Nível 2 · a ilha
 Segue-se: a fábrica"
 horizontal_alignment = 1
