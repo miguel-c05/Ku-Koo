@@ -1,19 +1,24 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bnsuyvyxfb72c"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_1.png" id="1_cut1"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_2.png" id="2_cut2"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_3.png" id="3_cut3"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_4.png" id="4_cut4"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_5.png" id="5_cut5"]
+[ext_resource type="Texture2D" uid="uid://8aqyx187csqu" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_1.png" id="1_cut1"]
+[ext_resource type="Texture2D" uid="uid://cmga03hfblw53" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_2.png" id="2_cut2"]
+[ext_resource type="Texture2D" uid="uid://dvakewb4r2ngh" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_3.png" id="3_cut3"]
+[ext_resource type="Texture2D" uid="uid://d2xwx7cyixes6" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_4.png" id="4_cut4"]
+[ext_resource type="Texture2D" uid="uid://tn58yifm21or" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_5.png" id="5_cut5"]
+[ext_resource type="Texture2D" uid="uid://wx7qfdpeqsby" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_6.png" id="6_cut6"]
+[ext_resource type="Texture2D" uid="uid://exywvemr8bil" path="res://Assets/Sprites/Level1/Hunter/Animation_Hunter_Cut_11.png" id="11_cut11"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 4.0,
+"duration": 3.0,
 "texture": ExtResource("3_cut3")
 }, {
-"duration": 4.0,
+"duration": 2.0,
 "texture": ExtResource("2_cut2")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_cut6")
 }, {
 "duration": 7.0,
 "texture": ExtResource("1_cut1")
@@ -21,42 +26,42 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_cut2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"chop",
 "speed": 9.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_cut4")
-}],
-"loop": false,
-"name": &"pause",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("5_cut5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"look",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_cut5")
-}, {
-"duration": 1.0,
 "texture": ExtResource("4_cut4")
 }],
-"loop": false,
-"name": &"turn",
+"loop": 0,
+"name": &"pause",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_cut11")
+}],
+"loop": 0,
+"name": &"reach",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("5_cut5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cut4")
 }],
-"loop": false,
-"name": &"reach",
+"loop": 0,
+"name": &"turn",
 "speed": 5.0
 }]

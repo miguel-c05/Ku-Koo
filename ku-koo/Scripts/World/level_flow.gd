@@ -39,6 +39,7 @@ func _ready() -> void:
 	_level_ready()
 	if first_room:
 		enter_room(first_room)
+		_light_rooms(true)
 	current_nest = first_nest
 	if current_nest:
 		current_nest.set_active(true)
@@ -82,6 +83,7 @@ func get_room_at(point: Vector2) -> LevelRoom:
 ## join up with it).
 func enter_room(room: LevelRoom) -> void:
 	current_room = room
+	_light_rooms()
 	if camera:
 		var r := get_segment_rect(room.segment)
 		camera.limit_left = int(round(r.position.x))
@@ -125,7 +127,25 @@ func _process(_delta: float) -> void:
 		var r := node as LevelRoom
 		if r.segment == current_room.segment and r.get_rect().has_point(pigeon.global_position + Vector2(0, -4)):
 			current_room = r
+			_light_rooms()
 			return
+
+
+## Only the room the pigeon is in is lit; every other room sinks into the dark,
+## and lights up again when the pigeon comes back. [param instant] skips the fade.
+func _light_rooms(instant: bool = false) -> void:
+	for node in find_children("*", "LevelRoom", true, false):
+		var room := node as LevelRoom
+		for child in room.get_children():
+			var shade := child as RoomShade
+			if shade == null or not shade.follows_pigeon:
+				continue
+			if instant:
+				shade.set_dark(room != current_room)
+			elif room == current_room:
+				shade.lighten()
+			else:
+				shade.darken()
 
 
 func _on_passage(passage: RoomPassage, _who: Pigeon) -> void:

@@ -18,7 +18,7 @@ collision_mask = 37
 script = ExtResource("1_push")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(-30.96, -35.11)
+position = Vector2(-30.96, -29)
 scale = Vector2(0.1481, 0.1481)
 texture = ExtResource("t_clog")
 centered = false
@@ -30,7 +30,7 @@ shape = SubResource("Shape_body")
 [node name="Grab" type="Area2D" parent="."]
 position = Vector2(0, -10)
 script = ExtResource("2_grab")
-prompt = "agarrar o tamanco"
+prompt = "grab the clog"
 marker_offset = Vector2(0, -28)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Grab"]

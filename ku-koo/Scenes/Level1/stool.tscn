@@ -30,7 +30,7 @@ shape = SubResource("Shape_body")
 [node name="Grab" type="Area2D" parent="."]
 position = Vector2(0, -12)
 script = ExtResource("2_grab")
-prompt = "agarrar o banco"
+prompt = "grab the stool"
 marker_offset = Vector2(0, -52)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Grab"]

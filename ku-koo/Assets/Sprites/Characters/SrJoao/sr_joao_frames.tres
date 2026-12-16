@@ -48,6 +48,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1")
+}],
+"loop": false,
+"name": &"get_up",
+"speed": 1.1
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("5")
 }, {
 "duration": 1.0,

@@ -34,7 +34,7 @@ func _on_action(action_name: StringName) -> void:
 	var player := _get_free_player()
 	player.stream = stream
 	player.volume_db = sound_bank.get_volume_db(action_name)
-	player.pitch_scale = 1.0 + randf_range(-sound_bank.pitch_variation, sound_bank.pitch_variation)
+	player.pitch_scale = sound_bank.get_pitch(action_name) + randf_range(-sound_bank.pitch_variation, sound_bank.pitch_variation)
 	player.play()
 
 

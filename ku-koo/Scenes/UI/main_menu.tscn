@@ -1,0 +1,617 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/main_menu.gd" id="1_r"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Pigeon/pigeon_frames.tres" id="2_r"]
+[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/partner_coo.wav" id="3_r"]
+[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/pigeon_coo.wav" id="4_r"]
+[ext_resource type="AudioStream" path="res://Assets/Audios/Placeholders/pigeon_peck.wav" id="5_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/FarLayer/skyclean.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/FarLayer/far_layer_painting.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/cobbles.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/wayfinding_marks.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_2.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_4.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_3.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_1.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_2.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="19_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_4.png" id="20_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="21_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_3.png" id="22_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="23_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_1.png" id="24_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="25_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Walls/wall_2.png" id="26_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/HouseFronts/Tiles/roof_tiles.png" id="27_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Ground/mud.png" id="28_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/crate.png" id="29_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/crate.png" id="30_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/Basket_props.png" id="31_r"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level1/Props/barrel.png" id="32_r"]
+[ext_resource type="Script" path="res://Scripts/World/laundry_line.gd" id="laundry_s"]
+[ext_resource type="Shader" path="res://Scripts/World/color_grade.gdshader" id="grade_sh"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/pigeon_illustration.png" id="t_illus"]
+[ext_resource type="Script" path="res://Scripts/World/wisp.gd" id="s_wisp"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Level2/Effects/florest_steam.png" id="t_steam"]
+
+[sub_resource type="Gradient" id="shade_grad"]
+offsets = PackedFloat32Array(0.46, 0.66, 1)
+colors = PackedColorArray(0.055, 0.043, 0.04, 0, 0.055, 0.043, 0.04, 0.8, 0.055, 0.043, 0.04, 0.85)
+
+[sub_resource type="GradientTexture2D" id="shade_tex"]
+gradient = SubResource("shade_grad")
+width = 256
+height = 4
+
+[sub_resource type="Gradient" id="vig_grad"]
+offsets = PackedFloat32Array(0.55, 1)
+colors = PackedColorArray(0.03, 0.02, 0.02, 0, 0.03, 0.02, 0.02, 0.6)
+
+[sub_resource type="GradientTexture2D" id="vig_tex"]
+gradient = SubResource("vig_grad")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.05, 1.05)
+
+[sub_resource type="ShaderMaterial" id="grade_mat"]
+shader = ExtResource("grade_sh")
+shader_parameter/saturation = 0.72
+shader_parameter/contrast = 1.03
+shader_parameter/brightness = 1.0
+shader_parameter/tint = Color(0.95, 0.97, 1.03, 1)
+shader_parameter/vignette = 0.0
+shader_parameter/vignette_start = 0.45
+shader_parameter/vignette_color = Color(0.03, 0.03, 0.04, 1)
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 0.1)
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+modulate = Color(0.74, 0.77, 0.82, 1)
+position = Vector2(-300, -160)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_r")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.35, 0.35)
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+modulate = Color(0.66, 0.66, 0.7, 1)
+position = Vector2(-260, -430)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("7_r")
+centered = false
+
+[node name="Street" type="Node2D" parent="."]
+
+[node name="ChimneySmoke" type="Sprite2D" parent="Street"]
+z_index = -1
+position = Vector2(900, 150)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 220.0
+drift = 60.0
+life = 8.0
+max_alpha = 0.35
+grow = 0.6
+
+[node name="ChimneySmoke2" type="Sprite2D" parent="Street"]
+z_index = -1
+position = Vector2(420, 430)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("t_steam")
+script = ExtResource("s_wisp")
+rise = 200.0
+drift = 50.0
+life = 9.0
+max_alpha = 0.3
+grow = 0.6
+
+[node name="Houses" type="Node2D" parent="Street"]
+
+[node name="Wall0" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(-419, 540)
+scale = Vector2(0.909091, 0.909091)
+texture = ExtResource("10_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 29, 393, 374)
+
+[node name="Roof0" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(-425.0, 469.7)
+scale = Vector2(0.8941, 0.8941)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall1" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(-65.7273, 540)
+scale = Vector2(0.899471, 0.899471)
+texture = ExtResource("12_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(12, 23, 399, 378)
+
+[node name="Roof1" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(-71.7, 469.3)
+scale = Vector2(0.8980, 0.8980)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall2" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(289.162, 540)
+scale = Vector2(0.899471, 0.899471)
+texture = ExtResource("14_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(6, 25, 397, 378)
+
+[node name="Roof2" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(283.2, 469.8)
+scale = Vector2(0.8937, 0.8937)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall3" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(642.252, 540)
+scale = Vector2(0.911528, 0.911528)
+texture = ExtResource("16_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 26, 400, 373)
+
+[node name="Upper3" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(642.252, 206)
+scale = Vector2(0.92, 0.899471)
+texture = ExtResource("14_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(6, 25, 397, 378)
+
+[node name="Roof3" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(636.3, 134.1)
+scale = Vector2(0.9119, 0.9119)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall4" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1002.86, 540)
+scale = Vector2(0.909091, 0.909091)
+texture = ExtResource("10_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 29, 393, 374)
+
+[node name="Roof4" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(996.9, 469.7)
+scale = Vector2(0.8941, 0.8941)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall5" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1356.14, 540)
+scale = Vector2(0.899471, 0.899471)
+texture = ExtResource("12_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(12, 23, 399, 378)
+
+[node name="Upper5" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1356.14, 206)
+scale = Vector2(0.899471, 0.899471)
+texture = ExtResource("14_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(6, 25, 397, 378)
+flip_h = true
+
+[node name="Roof5" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1350.1, 135.3)
+scale = Vector2(0.8980, 0.8980)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall6" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1711.02, 540)
+scale = Vector2(0.899471, 0.899471)
+texture = ExtResource("14_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(6, 25, 397, 378)
+
+[node name="Roof6" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1705.0, 469.8)
+scale = Vector2(0.8937, 0.8937)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall7" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(2064.11, 540)
+scale = Vector2(0.911528, 0.911528)
+texture = ExtResource("16_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 26, 400, 373)
+
+[node name="Roof7" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(2058.1, 468.1)
+scale = Vector2(0.9119, 0.9119)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Wall8" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(2424.73, 540)
+scale = Vector2(0.909091, 0.909091)
+texture = ExtResource("10_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 29, 393, 374)
+
+[node name="Roof8" type="Sprite2D" parent="Street/Houses"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(2418.7, 469.7)
+scale = Vector2(0.8941, 0.8941)
+texture = ExtResource("11_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 413, 92)
+
+[node name="Laundry" type="Node2D" parent="Street"]
+modulate = Color(0.72, 0.71, 0.7, 1)
+position = Vector2(170, 640)
+scale = Vector2(2.6, 2.6)
+script = ExtResource("laundry_s")
+length = 300.0
+sag = 22.0
+random_seed = 2
+wind = 1.4
+
+[node name="Cobbles" type="Sprite2D" parent="Street"]
+texture_repeat = 2
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(-500, 880)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16000, 1600)
+
+[node name="WallFoot" type="Polygon2D" parent="Street"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-500, 880, 2700, 880, 2700, 920, -500, 920)
+vertex_colors = PackedColorArray(0.04, 0.03, 0.02, 0.6, 0.04, 0.03, 0.02, 0.6, 0.04, 0.03, 0.02, 0, 0.04, 0.03, 0.02, 0)
+
+[node name="Mud" type="Sprite2D" parent="Street"]
+modulate = Color(0.75, 0.75, 0.75, 1)
+position = Vector2(330, 960)
+scale = Vector2(0.874636, 0.288066)
+texture = ExtResource("28_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(95, 19, 343, 243)
+
+[node name="Crate" type="Sprite2D" parent="Street"]
+modulate = Color(0.62, 0.62, 0.62, 1)
+position = Vector2(90, 770)
+scale = Vector2(0.769231, 0.769231)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(1, 1, 190, 195)
+
+[node name="CrateTop" type="Sprite2D" parent="Street"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(120, 662)
+scale = Vector2(0.564103, 0.564103)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(1, 1, 190, 195)
+
+[node name="Basket" type="Sprite2D" parent="Street"]
+modulate = Color(0.62, 0.62, 0.62, 1)
+position = Vector2(690, 830)
+scale = Vector2(0.684932, 0.684932)
+texture = ExtResource("31_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(11, 0, 161, 146)
+
+[node name="Barrel" type="Sprite2D" parent="Street"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(800, 750)
+scale = Vector2(0.817308, 0.817308)
+texture = ExtResource("32_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(1, 1, 158, 208)
+
+[node name="Pigeon" type="AnimatedSprite2D" parent="Street"]
+position = Vector2(524, 988)
+scale = Vector2(1.2, 1.2)
+sprite_frames = ExtResource("2_r")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-137, -205)
+
+[node name="PartnerVoice" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_r")
+volume_db = -6.0
+
+[node name="PigeonVoice" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_r")
+volume_db = -12.0
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_r")
+volume_db = -16.0
+pitch_scale = 1.3
+
+[node name="Shade" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Right" type="TextureRect" parent="Shade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("shade_tex")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="Shade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("vig_tex")
+expand_mode = 1
+
+[node name="Grade" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Screen" type="ColorRect" parent="Grade"]
+material = SubResource("grade_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Menu" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -760.0
+offset_right = -80.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/Menu/Column"]
+layout_mode = 2
+text = "Ku-Koo"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/Menu/Column"]
+layout_mode = 2
+text = "after a bird's call"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="UI/Menu/Column"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="UI/Menu/Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="Play" type="Button" parent="UI/Menu/Column/Buttons"]
+layout_mode = 2
+text = "Play"
+
+[node name="Continue" type="Button" parent="UI/Menu/Column/Buttons"]
+layout_mode = 2
+text = "Continue"
+
+[node name="Options" type="Button" parent="UI/Menu/Column/Buttons"]
+layout_mode = 2
+text = "Options"
+
+[node name="Credits" type="Button" parent="UI/Menu/Column/Buttons"]
+layout_mode = 2
+text = "Credits"
+
+[node name="Exit" type="Button" parent="UI/Menu/Column/Buttons"]
+layout_mode = 2
+text = "Exit"
+
+[node name="Bottom" type="Control" parent="UI/Menu/Column"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="Options" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -760.0
+offset_right = -80.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="UI/Options"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Heading" type="Label" parent="UI/Options/Column"]
+layout_mode = 2
+text = "Options"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="UI/Options/Column"]
+layout_mode = 2
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="UI/Options/Column"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Controls" type="GridContainer" parent="UI/Options/Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 36
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Gap2" type="Control" parent="UI/Options/Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="UI/Options/Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[node name="Credits" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -760.0
+offset_right = -80.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="UI/Credits"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="UI/Credits/Column"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+texture = ExtResource("t_illus")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="UI/Credits/Column"]
+layout_mode = 2
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="UI/Credits/Column"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Body" type="Label" parent="UI/Credits/Column"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Gap2" type="Control" parent="UI/Credits/Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="UI/Credits/Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[node name="Mark" type="TextureRect" parent="UI"]
+visible = false
+offset_right = 62.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("9_r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fade" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

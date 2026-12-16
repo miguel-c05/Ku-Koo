@@ -2,10 +2,10 @@ class_name Level2Ilha
 extends LevelFlow
 ## Flow of level 2, the ilha (GDD, Level 2). No danger and no fail states:
 ## falling only sends the pigeon back to the ground.
-##   Part 1, the lane: starts on the muddy ground by the left wall; the first
-##     two jumps under the open sky are failed flights; the pigeon looks at
-##     its cut wings, and from then on Space works as the usual flap. At the
-##     washing tank the woman shows how a shutter rope is looped on a hook.
+##   Part 1, the lane: starts close on the pigeon on the butchery sill, as
+##     Level 1 ended; two tries to fly end in crashes in the mud; the
+##     broken-wings pose; a zoom-out to the lane. At the washing tank the
+##     woman shows how a shutter rope is looped on a hook.
 ##   Part 2, the keys: the locked-out neighbour at the gate; the camera pans
 ##     to the keys on the shed roof; clog -> tank -> roof; drop the keys at
 ##     his feet and he unlocks the gate and goes home up the stairs.
@@ -65,6 +65,16 @@ extends LevelFlow
 
 @export_group("Part 4: the house")
 @export var joao_indoors: Actor
+## Seconds after the pigeon comes in before he stirs.
+@export var joao_wake_delay: float = 1.2
+## Where he lies on the bed, where he sits up on its edge, and where he
+## stands at the window (all in his room's own coordinates).
+@export var joao_in_bed: Vector2 = Vector2(150, -86)
+@export var joao_bedside: Vector2 = Vector2(95, 0)
+@export var joao_window_spot: Vector2 = Vector2(78, 0)
+## Where the woman's voice comes from while the pigeon is in his room (his
+## window: she calls up from the lane).
+@export var woman_voice_from: Node2D
 @export var kitchen_window: SwingDoor
 @export var roof_trigger: TriggerZone
 @export var rotten_roof: PlaceholderBlock
@@ -76,12 +86,55 @@ extends LevelFlow
 ## Wingscut/Broken wings.png), faded in over the game during beat 3.
 @export var wings_cut_in: CanvasItem
 
+@export_group("Sound")
+## Sounds in the lane are heard from the pigeon: full volume close by,
+## silent beyond this distance (world px).
+@export var sound_reach: float = 650.0
+## How quickly they fade with distance (1 = evenly, higher = drops off sooner).
+@export var sound_falloff: float = 1.6
+
+@export_group("Opening")
+## The colour Level 1 ends on; Level 2 fades in from it.
+@export var daylight_color: Color = Color(0.86, 0.87, 0.86)
+@export var open_fade_time: float = 1.6
+## Camera zoom on the sill, looking up at the sky (normal is the camera's own).
+@export var opening_zoom: float = 4.6
+## Closer once it is down in the mud, for the second try.
+@export var try_zoom: float = 6.0
+## Closest, on the broken-wings pose.
+@export var wings_zoom: float = 8.5
+@export var wings_look: float = 22.0
+## How far right of the pigeon the shot is centred, as a share of the view.
+@export_range(0.0, 0.45) var opening_offset: float = 0.22
+## How far above the pigeon the camera looks: at first, once it looks up at
+## the sky, while it is in the air, and on the ground.
+@export var start_look: float = 50.0
+@export var sky_look: float = 95.0
+@export var air_look: float = 50.0
+@export var ground_look: float = 60.0
+@export var camera_sharpness: float = 3.0
+@export var look_up_degrees: float = 16.0
+@export var look_up_time: float = 2.2
+@export var fly_text: String = "double press Space to fly"
+@export var fly_font_size: int = 44
+## Seconds after the top of the jump to still allow the flap.
+@export var flap_window: float = 0.15
+## Seconds the flap holds it up before the wings give out.
+@export var flap_hold: float = 0.3
+@export var wings_hold: float = 2.4
+@export var reveal_time: float = 2.6
+@export var koo_text: String = "ku-koo..."
+@export var koo_font_size: int = 56
+
 var flights_tried: int = 0
-var can_fly_test: bool = false
+var _jumped: bool = false
+var _cam_track: bool = false
+var _cam_look: float = 0.0
 var demonstration_done: bool = false
 var gate_seen: bool = false
 var keys_returned: bool = false
 var shutter_hooked: bool = false
+var _joao_up_done: bool = false
 
 var _base_zoom: Vector2
 var _shout_cooldown: float = 0.0
@@ -91,7 +144,18 @@ var _woman_washing: bool = true
 
 func _level_ready() -> void:
 	_base_zoom = camera.zoom
-	_ensure_muffled_bus()
+	AudioBuses.muffled()
+	for node in find_children("*", "AudioStreamPlayer2D", true, false):
+		var player := node as AudioStreamPlayer2D
+		if (partner and player == partner.voice) or pigeon.is_ancestor_of(player):
+			continue
+		player.max_distance = sound_reach
+		player.attenuation = sound_falloff
+	# Sr. João starts lying in bed, head on the pillow at the right.
+	if joao_indoors:
+		joao_indoors.idle_animation = &"lie"
+		joao_indoors.position = joao_in_bed
+		joao_indoors.face(-1)
 	pigeon.action.connect(_on_pigeon_action)
 	if demonstration_trigger:
 		demonstration_trigger.pigeon_entered.connect(_play_demonstration)
@@ -113,7 +177,8 @@ func _level_ready() -> void:
 	if joao_window_lit:
 		joao_window_lit.modulate.a = 0.0
 	if joao_at_window:
-		joao_at_window.modulate.a = 0.0
+		# Only his voice is used (shouting through the shutter); he is never seen there.
+		joao_at_window.visible = false
 	if room_light:
 		room_light.modulate.a = 0.0
 
@@ -126,24 +191,151 @@ func _level_started() -> void:
 
 func _physics_process(delta: float) -> void:
 	_shout_cooldown = maxf(_shout_cooldown - delta, 0.0)
+	if _cam_track:
+		_move_camera(1.0 - exp(-camera_sharpness * delta))
 
 
 # --- Part 1: out, the failed flight, the wings ------------------------------
 
-## Beat 1: from the light grey the butchery ended on, the lane fades in with
-## the pigeon already standing in the mud.
+## Beats 1-3, the opening. Level 1 ended washing to daylight as the pigeon
+## stepped out of the window; Level 2 starts from that same colour, close on
+## the pigeon on the butchery sill. It looks up at the sky and the prompt
+## to fly appears. Two tries: jump, flap, the camera rises with it, the wings
+## give out and it crashes into the mud. Then the broken-wings pose, and the
+## same slow zoom-out as Level 1. Only Space works until the zoom-out.
 func _play_opening() -> void:
 	pigeon.input_enabled = false
-	pigeon.max_air_flaps = 0
-	fade.color = Color(0.82, 0.84, 0.86)
+	pigeon.walk_locked = true
+	pigeon.forced_move = 0.0
+	pigeon.max_air_flaps = 1
+	pigeon.set_facing(1, true)
+	camera.following = false
+	camera.zoom = Vector2(opening_zoom, opening_zoom)
+	fade.color = daylight_color
 	fade.modulate.a = 1.0
-	var tween := create_tween()
-	tween.tween_interval(0.3)
-	tween.tween_property(fade, "modulate:a", 0.0, 1.4)
-	await tween.finished
+	_cam_look = start_look
+	_cam_track = true
+	_move_camera(1.0)
+	var open := create_tween()
+	open.tween_property(fade, "modulate:a", 0.0, open_fade_time).set_trans(Tween.TRANS_SINE)
+	await _wait(open_fade_time * 0.6)
+
+	# It looks up at the sky; the camera drifts up with its gaze.
+	var visuals := pigeon.get_node(^"Visuals") as Node2D
+	var look := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	look.tween_property(visuals, "rotation", deg_to_rad(-look_up_degrees) * pigeon.facing, look_up_time)
+	look.tween_property(self, "_cam_look", sky_look, look_up_time)
+	await look.finished
 	fade.color = Color(0, 0, 0)
+
+	for _try in failed_flights:
+		await _try_to_fly()
+	await _look_at_wings()
+
+
+## One failed flight: waits for the jump, lets the second press flap, then
+## the wings give out and it crashes into the mud.
+func _try_to_fly() -> void:
+	var words := _cloud(fly_text, fly_font_size, Vector2(0.5, 0.2))
+	_jumped = false
 	pigeon.input_enabled = true
-	can_fly_test = true
+	while not _jumped:
+		await get_tree().physics_frame
+	words.vanish()
+	get_tree().create_timer(2.0).timeout.connect(words.queue_free)
+	var visuals := pigeon.get_node(^"Visuals") as Node2D
+	create_tween().tween_property(visuals, "rotation", 0.0, 0.15)
+	pigeon.forced_move = 1.0
+	_cam_look = air_look
+	if frantic_flaps_sound:
+		frantic_flaps_sound.play_event()
+
+	# The second press flaps; without it, the try ends at the top of the jump.
+	var apex_wait := 0.0
+	while pigeon.flaps_used == 0 and apex_wait < flap_window:
+		if pigeon.velocity.y >= 0.0:
+			apex_wait += get_physics_process_delta_time()
+		await get_tree().physics_frame
+	if pigeon.flaps_used > 0:
+		await _wait(flap_hold)
+
+	# The wings give out.
+	pigeon.input_enabled = false
+	pigeon.start_crash()
+	pigeon.velocity.y = maxf(pigeon.velocity.y, 40.0)
+	await _wait_until_landed()
+	flights_tried += 1
+	pigeon.forced_move = 0.0
+	if lane_mud:
+		lane_mud.splash(pigeon.global_position)
+	_cam_look = ground_look
+	create_tween().tween_property(camera, "zoom", Vector2(try_zoom, try_zoom), 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await _wait(pigeon.crash_stun_time)
+
+
+## Beat 3: the broken-wings pose, a small broken coo; then the zoom-out and
+## the partner's coo, far to the right.
+func _look_at_wings() -> void:
+	pigeon.input_enabled = false
+	var visuals := pigeon.get_node(^"Visuals") as PigeonVisuals
+	visuals.hold_pose(&"broken_wings")
+	var close := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	close.tween_property(camera, "zoom", Vector2(wings_zoom, wings_zoom), 0.9)
+	close.tween_property(self, "_cam_look", wings_look, 0.9)
+	if broken_coo_sound:
+		broken_coo_sound.play_event()
+	await _wait(wings_hold)
+	visuals.hold_pose(&"")
+
+	# Out to the lane, the same way Level 1 opens out to the room.
+	_cam_track = false
+	var start_pos := camera.global_position
+	var start_zoom := camera.zoom
+	camera.zoom = _base_zoom
+	camera.snap_to_target()
+	var end_pos := camera.global_position
+	camera.zoom = start_zoom
+	camera.global_position = start_pos
+	var reveal := create_tween().set_parallel()
+	reveal.tween_property(camera, "zoom", _base_zoom, reveal_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	reveal.tween_property(camera, "global_position", end_pos, reveal_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await reveal.finished
+
+	# Her call, far away to the right.
+	if partner:
+		partner.call_out()
+	var words := _cloud(koo_text, koo_font_size, Vector2(0.84, 0.36))
+	camera.following = true
+	pigeon.walk_locked = false
+	pigeon.input_enabled = true
+	await _wait(2.2)
+	words.vanish()
+	get_tree().create_timer(2.0).timeout.connect(words.queue_free)
+
+
+## Cloud-style words on the screen (the same look as every prompt).
+func _cloud(text: String, font_size: int, screen_point: Vector2) -> CloudText:
+	var words := CloudText.new()
+	words.text = text
+	fade.get_parent().add_child(words)
+	words.set_style(font_size)
+	words.drift = Vector2(10, 6)
+	words.place(get_viewport().get_visible_rect().size * screen_point)
+	words.appear()
+	return words
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+## Keeps the opening shot on the pigeon: it sits low and left, the sky above.
+func _move_camera(weight: float) -> void:
+	var view := get_viewport().get_visible_rect().size / camera.zoom
+	var goal := pigeon.global_position + Vector2(view.x * opening_offset, -_cam_look)
+	# Never show below the ground.
+	goal.y = minf(goal.y, camera.limit_bottom - view.y * 0.5)
+	camera.global_position = camera.global_position.lerp(goal, weight)
 
 
 func _wait_until_landed() -> void:
@@ -153,66 +345,8 @@ func _wait_until_landed() -> void:
 
 
 func _on_pigeon_action(action_name: StringName) -> void:
-	if action_name == &"jump" and can_fly_test and flights_tried < failed_flights \
-			and current_room and current_room.segment == lane_segment:
-		_failed_flight()
-
-
-## Beat 2: the pigeon flaps, rises a little and falls into the mud.
-func _failed_flight() -> void:
-	flights_tried += 1
-	can_fly_test = false
-	if fly_prompt:
-		fly_prompt.complete()
-	if frantic_flaps_sound:
-		frantic_flaps_sound.play_event()
-	pigeon.velocity.y = -360.0
-	for i in 3:
-		await get_tree().create_timer(0.13).timeout
-		pigeon.action.emit(&"flap")
-		pigeon.velocity.y = minf(pigeon.velocity.y, -170.0 + i * 70.0)
-	await get_tree().create_timer(0.12).timeout
-	pigeon.velocity.y = 240.0
-	await _wait_until_landed()
-	if lane_mud:
-		lane_mud.splash(pigeon.global_position)
-	if flights_tried >= failed_flights:
-		_look_at_wings()
-	else:
-		can_fly_test = true
-
-
-## Beat 3: the pigeon turns its head and looks at its wings, a small broken
-## coo; then the partner's coo, far to the right. Placeholder: the art has no
-## "look at the wings" animation yet, so the pigeon looks back and droops.
-func _look_at_wings() -> void:
-	pigeon.input_enabled = false
-	camera.following = false
-	await get_tree().create_timer(0.5).timeout
-	var visuals := pigeon.get_node(^"Visuals") as Node2D
-	var facing := pigeon.facing
-	pigeon.set_facing(-facing)
-	var tween := create_tween()
-	tween.tween_property(visuals, "rotation", deg_to_rad(12.0) * -facing, 0.5).set_trans(Tween.TRANS_SINE)
-	if wings_cut_in:
-		tween.parallel().tween_property(wings_cut_in, "modulate:a", 1.0, 0.5)
-	await tween.finished
-	if broken_coo_sound:
-		broken_coo_sound.play_event()
-	await get_tree().create_timer(1.6).timeout
-	if wings_cut_in:
-		create_tween().tween_property(wings_cut_in, "modulate:a", 0.0, 0.5)
-	pigeon.set_facing(facing)
-	tween = create_tween()
-	tween.tween_property(visuals, "rotation", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
-	await get_tree().create_timer(0.6).timeout
-	if partner:
-		partner.call_out()
-	await get_tree().create_timer(1.0).timeout
-	# From here on Space is the usual flap (a double jump), for the whole game.
-	pigeon.max_air_flaps = 1
-	camera.following = true
-	pigeon.input_enabled = true
+	if action_name == &"jump":
+		_jumped = true
 
 
 ## Beat 5: the woman finishes washing, walks to her window, pulls the rope,
@@ -403,31 +537,40 @@ func _senhor_joao_moment() -> void:
 		create_tween().tween_property(room_light, "modulate:a", 1.0, 1.5)
 	if joao_window_lit:
 		create_tween().tween_property(joao_window_lit, "modulate:a", 1.0, 1.2)
-	var zoom := create_tween()
-	zoom.tween_property(camera, "zoom", _base_zoom * wide_zoom_factor, 1.5).set_trans(Tween.TRANS_SINE)
-	await get_tree().create_timer(1.2).timeout
-	if joao_at_window:
-		joao_at_window.cough()
-		await get_tree().create_timer(1.0).timeout
-		# Sits up, gets up and comes to the window.
-		var sprite := joao_at_window.sprite
-		var rest := sprite.position
-		sprite.position.y += 50.0
-		var rise := create_tween()
-		rise.tween_property(joao_at_window, "modulate:a", 1.0, 0.8)
-		rise.parallel().tween_property(sprite, "position:y", rest.y, 1.6).set_trans(Tween.TRANS_SINE)
-		await rise.finished
-		# A deep breath at the window.
-		var breath := create_tween()
-		breath.tween_property(joao_at_window, "scale", Vector2(1.04, 1.06), 1.0).set_trans(Tween.TRANS_SINE)
-		breath.tween_property(joao_at_window, "scale", Vector2.ONE, 1.0).set_trans(Tween.TRANS_SINE)
-		await breath.finished
+
+
+## Beat 14, once the pigeon is inside his room: Sr. João coughs, sits up,
+## gets out of bed and walks to the window; a deep breath; the woman calls
+## up from the tank and he answers. The player keeps control.
+func _joao_gets_up() -> void:
+	_joao_up_done = true
+	# No coo reactions while he gets up and talks.
+	joao_indoors.react_to_coo = false
+	var room := joao_indoors.get_parent() as Node2D
+	await get_tree().create_timer(joao_wake_delay).timeout
+	joao_indoors.cough()
+	await get_tree().create_timer(1.4).timeout
+	# Sits up on the edge of the bed (feet on the floor), then stands.
+	joao_indoors.position = joao_bedside
+	joao_indoors.idle_animation = &"idle"
+	joao_indoors.play_pose(&"get_up", 2.8)
+	await get_tree().create_timer(2.8).timeout
+	# A few steps to the window, and he looks out of it (left).
+	await joao_indoors.walk_to(room.to_global(joao_window_spot), joao_indoors.walk_speed * 0.5)
+	joao_indoors.face(-1)
+	# A deep breath of the fresh air.
+	var breath := create_tween()
+	breath.tween_property(joao_indoors, "scale", Vector2(1.03, 1.05), 1.0).set_trans(Tween.TRANS_SINE)
+	breath.tween_property(joao_indoors, "scale", Vector2.ONE, 1.0).set_trans(Tween.TRANS_SINE)
+	await breath.finished
 	if woman:
-		await woman.say("Então, Sr. João, está melhor?", "So, Senhor João, feeling better?", 3.0)
-	if joao_at_window:
-		await joao_at_window.say("Melhor, sim.", "Better, yes.", 2.4)
-	zoom = create_tween()
-	zoom.tween_property(camera, "zoom", _base_zoom, 1.5).set_trans(Tween.TRANS_SINE)
+		await woman.say("Então, Sr. João, está melhor?", "So, Senhor João, feeling better?", 3.0, woman_voice_from)
+	await joao_indoors.say("Melhor, sim.", "Better, yes.", 2.4)
+	# Up and well again: from now on he turns to look at a coo.
+	joao_indoors.coo_turns = true
+	joao_indoors.coo_coughs = false
+	joao_indoors.coo_lines = PackedStringArray(["Obrigado, pombo.", "Thank you, pigeon."])
+	joao_indoors.react_to_coo = true
 
 
 # --- Part 4: the house and the roof -----------------------------------------
@@ -437,7 +580,9 @@ func _on_room_entered(room: LevelRoom) -> void:
 		return
 	# Her coo is clearer outdoors than in the butchery, muffled again inside.
 	var indoors := room.segment == house_segment
-	partner.voice.bus = &"Muffled" if indoors else &"Master"
+	if joao_indoors and room == joao_indoors.get_parent() and shutter_hooked and not _joao_up_done:
+		_joao_gets_up()
+	partner.voice.bus = AudioBuses.muffled() if indoors else AudioBuses.far()
 	if camera and _base_zoom != Vector2.ZERO and indoors:
 		camera.zoom = _base_zoom
 
@@ -480,21 +625,9 @@ func _roof_collapse(_who: Pigeon = null) -> void:
 	tween.tween_property(fade, "modulate:a", 1.0, 0.8)
 	if end_label:
 		end_label.add_theme_color_override(&"font_color", Color(0.85, 0.82, 0.78))
-		tween.tween_property(end_label, "modulate:a", 1.0, 0.6)
+		end_label.position.y += 10.0
+		tween.tween_property(end_label, "modulate:a", 1.0, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(end_label, "position:y", end_label.position.y - 10.0, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	level_completed.emit()
 	go_to_next_level()
-
-
-## A bus with a low-pass filter for sounds heard through walls.
-static func _ensure_muffled_bus() -> void:
-	if AudioServer.get_bus_index(&"Muffled") != -1:
-		return
-	AudioServer.add_bus()
-	var idx := AudioServer.bus_count - 1
-	AudioServer.set_bus_name(idx, &"Muffled")
-	AudioServer.set_bus_send(idx, &"Master")
-	AudioServer.set_bus_volume_db(idx, -5.0)
-	var lowpass := AudioEffectLowPassFilter.new()
-	lowpass.cutoff_hz = 800.0
-	AudioServer.add_bus_effect(idx, lowpass)
